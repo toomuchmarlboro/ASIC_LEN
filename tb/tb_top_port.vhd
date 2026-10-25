@@ -20,7 +20,16 @@ use ieee.numeric_std.all;
 library ref;
 
 entity tb_top_port is
-    generic (G_STOP_US : integer := 12000; G_TRACE_I2C : boolean := false);
+    generic (G_STOP_US : integer := 12000; G_TRACE_I2C : boolean := false;
+             -- patches 0004/0005 change reset-release and I2C sampling timing
+             -- on purpose, so bit-exact equality no longer holds; with
+             -- G_EXPECT_EQUAL false the run reports instead of failing.
+             G_EXPECT_EQUAL : boolean := true;
+             -- SDATA here is a free-running LFSR, not slaved to the frame the
+             -- chip emits, so a frame-phase shift changes which bits land in
+             -- which slot. Set false to hold SDATA at '0' and take the audio
+             -- payload out of the comparison.
+             G_SDATA_LFSR : boolean := true);
 end entity tb_top_port;
 
 architecture sim of tb_top_port is
@@ -57,6 +66,10 @@ architecture sim of tb_top_port is
 
     signal o_ref, o_dut : std_logic_vector(N_OUT - 1 downto 0);
 
+    -- first edge of each design's frame pulse and of the ADC reset release,
+    -- to measure the shift patch 0004 introduces on purpose
+    signal t_lr_ref, t_lr_dut, t_adc_ref, t_adc_dut : time := 0 ns;
+
 begin
 
     clk24    <= not clk24    after 20.345 ns;    -- 24.576 MHz, same as the PLL model
@@ -90,8 +103,13 @@ begin
         if falling_edge(clk24) then
             la := la(14 downto 0) & (la(15) xor la(13) xor la(12) xor la(10));
             lb := lb(14 downto 0) & (lb(15) xor lb(14) xor lb(12) xor lb(3));
-            sdata_a <= la(0);
-            sdata_b <= lb(0);
+            if G_SDATA_LFSR then
+                sdata_a <= la(0);
+                sdata_b <= lb(0);
+            else
+                sdata_a <= '0';
+                sdata_b <= '0';
+            end if;
         end if;
     end process;
 
@@ -168,9 +186,16 @@ begin
         end if;
     end process trace;
 
+    t_meas_lr_ref : process begin wait until rising_edge(r_lrclk); t_lr_ref <= now; wait; end process;
+    t_meas_lr_dut : process begin wait until rising_edge(d_lrclk); t_lr_dut <= now; wait; end process;
+    t_meas_ad_ref : process begin wait until rising_edge(r_adc_rst); t_adc_ref <= now; wait; end process;
+    t_meas_ad_dut : process begin wait until rising_edge(d_adc_rst); t_adc_dut <= now; wait; end process;
+
     check : process
         type cnt_t is array (0 to N_OUT - 1) of integer;
         variable toggles : cnt_t := (others => 0);
+        variable toggles_d : cnt_t := (others => 0);
+        variable prev_d  : std_logic_vector(N_OUT - 1 downto 0) := (others => 'U');
         variable prev    : std_logic_vector(N_OUT - 1 downto 0) := (others => 'U');
         variable samples, errors : integer := 0;
         variable idle    : integer := 0;
@@ -192,8 +217,12 @@ begin
                 if now > 1 us and prev(N_OUT - 1 - i) /= o_ref(N_OUT - 1 - i) then
                     toggles(i) := toggles(i) + 1;
                 end if;
+                if now > 1 us and prev_d(N_OUT - 1 - i) /= o_dut(N_OUT - 1 - i) then
+                    toggles_d(i) := toggles_d(i) + 1;
+                end if;
             end loop;
-            prev := o_ref;
+            prev   := o_ref;
+            prev_d := o_dut;
             exit when now >= G_STOP_US * 1 us;
         end loop;
 
@@ -201,11 +230,28 @@ begin
         report "samples compared    : " & integer'image(samples);
         report "mismatches          : " & integer'image(errors);
         for i in 0 to N_OUT - 1 loop
-            report "toggles " & NAMES(i) & ": " & integer'image(toggles(i));
+            if toggles(i) = toggles_d(i) then
+                report "toggles " & NAMES(i) & ": ref=" & integer'image(toggles(i)) &
+                       "  dut=" & integer'image(toggles_d(i));
+            else
+                report "toggles " & NAMES(i) & ": ref=" & integer'image(toggles(i)) &
+                       "  dut=" & integer'image(toggles_d(i)) & "   <-- DIFFERS";
+            end if;
         end loop;
-        assert errors = 0 report "EQUIVALENCE FAIL: patched top differs from the PLL original"
-            severity failure;
-        report "EQUIVALENCE PASS";
+        report "first lrclk_out edge : ref=" & time'image(t_lr_ref) &
+               "  dut=" & time'image(t_lr_dut) &
+               "  shift=" & time'image(t_lr_dut - t_lr_ref);
+        report "adc_rst_n release    : ref=" & time'image(t_adc_ref) &
+               "  dut=" & time'image(t_adc_dut) &
+               "  shift=" & time'image(t_adc_dut - t_adc_ref);
+
+        if G_EXPECT_EQUAL then
+            assert errors = 0 report "EQUIVALENCE FAIL: patched top differs from the PLL original"
+                severity failure;
+            report "EQUIVALENCE PASS";
+        else
+            report "REPORT ONLY: bit-exact equality not expected, compare the toggle counts";
+        end if;
         std.env.stop;
     end process check;
 

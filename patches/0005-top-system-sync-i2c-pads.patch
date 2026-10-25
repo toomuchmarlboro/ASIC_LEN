@@ -1,0 +1,46 @@
+--- a/top_system.vhd
++++ b/top_system.vhd
+@@ -507,6 +507,14 @@
+     signal i2c_sda_stuck    : std_logic;
+     signal i2c_rd_mode_int  : std_logic;
+     signal m_scl_o, m_sda_o, m_scl_i, m_sda_i : std_logic;
++    -- [ASIC] Two flops on each I2C pad input. The bus is open drain, driven by
++    -- four ADCs and pulled up by a resistor, so these pins are asynchronous to
++    -- rmii_ref_clk with slow edges. i2c_master samples them straight into
++    -- clocked processes; on an FPGA the 250-clock bit time hides the
++    -- metastability window, on silicon it is a real exposure.
++    -- See notes/integration.md, crossing 7.
++    signal scl_i_meta, scl_i_sync : std_logic;
++    signal sda_i_meta, sda_i_sync : std_logic;
+     signal i2c_scl_drv_ok, i2c_sda_drv_ok, i2c_st_done : std_logic;
+     signal i2c_recovered : std_logic;
+     signal dbg_status2_int : std_logic_vector(7 downto 0);
+@@ -887,8 +895,26 @@
+     i2c_sda_o  <= '0';
+     i2c_sda_oe <= '1' when ((not C_I2C_SWAP) and m_sda_o = '0')
+                         or (C_I2C_SWAP and m_scl_o = '0') else '0';
+-    m_scl_i <= i2c_sda_i when C_I2C_SWAP else i2c_scl_i;
+-    m_sda_i <= i2c_scl_i when C_I2C_SWAP else i2c_sda_i;
++    -- [ASIC] synchronise the pad level into the rmii domain before it is used.
++    -- Reset to '1', the idle (released) level of an open-drain bus, so the
++    -- master never sees a false "line stuck low" out of reset.
++    process(rmii_ref_clk, sys_rst)
++    begin
++        if sys_rst = '1' then
++            scl_i_meta <= '1';
++            scl_i_sync <= '1';
++            sda_i_meta <= '1';
++            sda_i_sync <= '1';
++        elsif rising_edge(rmii_ref_clk) then
++            scl_i_meta <= to_x01(i2c_scl_i);
++            scl_i_sync <= scl_i_meta;
++            sda_i_meta <= to_x01(i2c_sda_i);
++            sda_i_sync <= sda_i_meta;
++        end if;
++    end process;
++
++    m_scl_i <= sda_i_sync when C_I2C_SWAP else scl_i_sync;
++    m_sda_i <= scl_i_sync when C_I2C_SWAP else sda_i_sync;
+ 
+     -- Count SDATA transitions over a 65536-cycle window in the audio clock
+     -- domain: 2.7 ms at 24.576 MHz, 3.5 ms at 18.432 MHz, 5.3 ms at 12.288 MHz.

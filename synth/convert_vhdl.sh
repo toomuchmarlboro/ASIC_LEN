@@ -19,7 +19,9 @@ mkdir -p "$W"; cd "$W"; rm -f *.vhd *.v *.cf
 
 patch -s -o t1.vhd "$L/top_system.vhd" "$ROOT/patches/0001-top-system-remove-pll.patch"
 patch -s -o t2.vhd t1.vhd "$ROOT/patches/0002-top-system-split-tristates.patch"
-patch -s -o top_asic.vhd t2.vhd "$ROOT/patches/0003-top-system-bind-async-fifo.patch"
+patch -s -o t3.vhd t2.vhd "$ROOT/patches/0003-top-system-bind-async-fifo.patch"
+patch -s -o t4.vhd t3.vhd "$ROOT/patches/0004-top-system-reset-release-sync.patch"
+patch -s -o top_asic.vhd t4.vhd "$ROOT/patches/0005-top-system-sync-i2c-pads.patch"
 
 ghdl -a --std=08 "$L/net_pkg.vhd" "$L/decim_coef_pkg.vhd" "$L/crc32.vhd" \
     "$L/tdm8_master.vhd" "$L/tdm8_rx.vhd" "$L/tdm16_merge.vhd" "$L/decimator.vhd" \
@@ -47,7 +49,7 @@ n = 0
 for part in re.split(r'(?m)^(?=module [A-Za-z0-9_]+\s*$)', src)[1:]:
     mod = re.match(r'module ([A-Za-z0-9_]+)', part).group(1)
     vhd = vhd_of.get(mod, mod + '.vhd')
-    extra = (" with patches/0001..0003 applied," if mod == 'top_system' else ",")
+    extra = (" with patches/0001..0005 applied," if mod == 'top_system' else ",")
     hdr = ("// DO NOT EDIT. Regenerate with synth/convert_vhdl.sh; see notes/conversion.md.\n"
            f"// Generated from legacy/rtl/{vhd}{extra}\n"
            "// by `ghdl --synth --std=08 --latches --out=verilog top_system`, which converts\n"

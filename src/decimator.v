@@ -56,1657 +56,1657 @@ module decimator
   reg vout_r;
   reg sat1_r;
   reg sat2_r;
-  wire n977;
-  wire [31:0] n981;
-  wire [31:0] n983;
-  wire [30:0] n984;
-  wire [31:0] n985;
-  wire [31:0] n986;
-  wire [8:0] n987;
-  wire [8:0] n1000;
-  wire [8:0] n1002;
-  wire [31:0] n1005;
-  wire n1007;
-  wire n1010;
-  wire n1011;
-  wire [4:0] n1013;
-  wire [31:0] n1014;
-  wire [31:0] n1016;
-  wire [3:0] n1017;
-  wire [4:0] n1018;
-  wire n1019;
-  wire n1021;
-  wire [3:0] n1022;
-  wire n1024;
-  wire n1025;
-  wire n1026;
-  wire n1027;
-  wire [3:0] n1028;
-  wire n1031;
-  wire [8:0] n1032;
-  wire [23:0] n1033;
-  wire n1035;
-  wire [4:0] n1036;
-  wire n1037;
-  wire n1040;
-  wire [3:0] n1042;
-  wire n1044;
-  wire [8:0] n1046;
-  wire [23:0] n1047;
-  wire n1049;
-  wire [4:0] n1102;
-  wire [4:0] n1103;
-  wire [1:0] n1105;
-  wire n1107;
-  wire [3:0] n1109;
-  wire [3:0] n1111;
-  wire [44:0] n1113;
-  wire n1115;
-  wire [31:0] n1116;
-  wire n1118;
-  wire [31:0] n1119;
-  wire [31:0] n1121;
-  wire [30:0] n1127;
-  wire [4:0] n1128;
-  wire [4:0] n1129;
-  wire [30:0] n1130;
-  wire [31:0] n1131;
-  wire [31:0] n1132;
-  wire [31:0] n1133;
-  wire [31:0] n1135;
-  wire [31:0] n1141;
-  wire [30:0] n1142;
-  wire [4:0] n1143;
-  wire [4:0] n1144;
-  wire [30:0] n1145;
-  wire [31:0] n1146;
-  wire [31:0] n1147;
-  wire [8:0] n1148;
-  wire [8:0] n1153;
-  wire n1168;
-  wire n1171;
-  wire [31:0] n1172;
-  wire [31:0] n1174;
-  wire [3:0] n1175;
-  wire n1178;
-  wire [3:0] n1179;
-  wire [23:0] n1180;
-  wire [23:0] n1181;
-  wire [19:0] n1182;
-  wire n1183;
-  wire [24:0] n1186;
-  wire [24:0] n1187;
-  wire [24:0] n1188;
-  wire [24:0] n1189;
-  wire [24:0] n1190;
-  wire [44:0] n1191;
-  wire [44:0] n1192;
-  wire [44:0] n1193;
-  wire [44:0] n1194;
-  wire [31:0] n1195;
-  wire [31:0] n1197;
-  wire [5:0] n1198;
-  wire [31:0] n1199;
-  wire n1201;
-  wire [1:0] n1203;
-  wire [5:0] n1205;
-  wire n1206;
-  wire [5:0] n1207;
-  wire [44:0] n1208;
-  wire n1212;
-  wire [44:0] n1221;
-  wire [44:0] n1223;
-  wire n1226;
+  wire n1034;
+  wire [31:0] n1038;
+  wire [31:0] n1040;
+  wire [30:0] n1041;
+  wire [31:0] n1042;
+  wire [31:0] n1043;
+  wire [8:0] n1044;
+  wire [8:0] n1057;
+  wire [8:0] n1059;
+  wire [31:0] n1062;
+  wire n1064;
+  wire n1067;
+  wire n1068;
+  wire [4:0] n1070;
+  wire [31:0] n1071;
+  wire [31:0] n1073;
+  wire [3:0] n1074;
+  wire [4:0] n1075;
+  wire n1076;
+  wire n1078;
+  wire [3:0] n1079;
+  wire n1081;
+  wire n1082;
+  wire n1083;
+  wire n1084;
+  wire [3:0] n1085;
+  wire n1088;
+  wire [8:0] n1089;
+  wire [23:0] n1090;
+  wire n1092;
+  wire [4:0] n1093;
+  wire n1094;
+  wire n1097;
+  wire [3:0] n1099;
+  wire n1101;
+  wire [8:0] n1103;
+  wire [23:0] n1104;
+  wire n1106;
+  wire [4:0] n1159;
+  wire [4:0] n1160;
+  wire [1:0] n1162;
+  wire n1164;
+  wire [3:0] n1166;
+  wire [3:0] n1168;
+  wire [44:0] n1170;
+  wire n1172;
+  wire [31:0] n1173;
+  wire n1175;
+  wire [31:0] n1176;
+  wire [31:0] n1178;
+  wire [30:0] n1184;
+  wire [4:0] n1185;
+  wire [4:0] n1186;
+  wire [30:0] n1187;
+  wire [31:0] n1188;
+  wire [31:0] n1189;
+  wire [31:0] n1190;
+  wire [31:0] n1192;
+  wire [31:0] n1198;
+  wire [30:0] n1199;
+  wire [4:0] n1200;
+  wire [4:0] n1201;
+  wire [30:0] n1202;
+  wire [31:0] n1203;
+  wire [31:0] n1204;
+  wire [8:0] n1205;
+  wire [8:0] n1210;
+  wire n1225;
   wire n1228;
-  wire n1229;
-  wire n1231;
-  wire [31:0] n1232;
-  wire [31:0] n1234;
-  wire [30:0] n1235;
-  wire [31:0] n1236;
-  wire [31:0] n1237;
-  wire [11:0] n1238;
-  wire [44:0] n1247;
+  wire [31:0] n1229;
+  wire [31:0] n1231;
+  wire [3:0] n1232;
+  wire n1235;
+  wire [3:0] n1236;
+  wire [23:0] n1237;
+  wire [23:0] n1238;
+  wire [19:0] n1239;
+  wire n1240;
+  wire [24:0] n1243;
+  wire [24:0] n1244;
+  wire [24:0] n1245;
+  wire [24:0] n1246;
+  wire [24:0] n1247;
+  wire [44:0] n1248;
   wire [44:0] n1249;
-  wire n1252;
-  localparam [44:0] n1253 = 45'b000000000000000000000011111111111111111111111;
-  wire [23:0] n1254;
-  wire n1256;
-  localparam [44:0] n1257 = 45'b000000000000000000000011111111111111111111111;
-  wire [23:0] n1258;
-  wire [23:0] n1259;
-  wire [23:0] n1260;
-  wire [23:0] n1261;
-  wire [23:0] n1262;
-  wire [31:0] n1263;
-  wire n1265;
-  wire n1267;
-  wire [7:0] n1269;
-  wire [7:0] n1271;
-  wire [31:0] n1272;
-  wire [31:0] n1274;
-  wire [3:0] n1275;
-  wire [7:0] n1276;
-  wire [1:0] n1279;
-  wire [3:0] n1280;
+  wire [44:0] n1250;
+  wire [44:0] n1251;
+  wire [31:0] n1252;
+  wire [31:0] n1254;
+  wire [5:0] n1255;
+  wire [31:0] n1256;
+  wire n1258;
+  wire [1:0] n1260;
+  wire [5:0] n1262;
+  wire n1263;
+  wire [5:0] n1264;
+  wire [44:0] n1265;
+  wire n1269;
+  wire [44:0] n1278;
+  wire [44:0] n1280;
   wire n1283;
   wire n1285;
-  wire [2:0] n1286;
-  reg [7:0] n1288;
-  reg [4:0] n1290;
-  reg n1294;
-  reg [11:0] n1297;
-  reg [23:0] n1299;
-  reg [1:0] n1301;
-  reg n1304;
-  reg [5:0] n1306;
-  reg [3:0] n1308;
-  reg [3:0] n1311;
-  reg [44:0] n1314;
-  reg [23:0] n1316;
-  reg [23:0] n1318;
-  reg [19:0] n1320;
-  reg n1322;
-  reg n1325;
-  reg n1328;
-  wire n1398;
-  wire n1399;
-  wire n1402;
-  wire n1421;
-  wire [7:0] n1423;
-  wire [7:0] n1425;
-  wire [7:0] n1426;
-  wire [1:0] n1428;
-  wire n1430;
-  wire [3:0] n1432;
-  wire [5:0] n1434;
-  wire [44:0] n1436;
-  wire n1438;
-  wire [31:0] n1439;
-  wire n1441;
-  wire [30:0] n1442;
-  wire [31:0] n1443;
-  wire [6:0] n1444;
-  wire [31:0] n1450;
-  wire [30:0] n1451;
-  wire [31:0] n1452;
-  wire [6:0] n1453;
-  wire [31:0] n1459;
-  wire [31:0] n1460;
-  wire n1462;
-  wire [31:0] n1464;
-  wire [31:0] n1465;
-  wire n1467;
-  wire [31:0] n1469;
-  wire [31:0] n1470;
-  wire [31:0] n1471;
-  wire [31:0] n1473;
-  wire [31:0] n1474;
-  wire [31:0] n1475;
-  wire [31:0] n1477;
-  wire [31:0] n1478;
-  wire [11:0] n1479;
-  wire [11:0] n1484;
-  wire [6:0] n1489;
-  wire [6:0] n1495;
-  wire n1501;
-  wire n1504;
-  wire [31:0] n1505;
+  wire n1286;
+  wire n1288;
+  wire [31:0] n1289;
+  wire [31:0] n1291;
+  wire [30:0] n1292;
+  wire [31:0] n1293;
+  wire [31:0] n1294;
+  wire [11:0] n1295;
+  wire [44:0] n1304;
+  wire [44:0] n1306;
+  wire n1309;
+  localparam [44:0] n1310 = 45'b000000000000000000000011111111111111111111111;
+  wire [23:0] n1311;
+  wire n1313;
+  localparam [44:0] n1314 = 45'b000000000000000000000011111111111111111111111;
+  wire [23:0] n1315;
+  wire [23:0] n1316;
+  wire [23:0] n1317;
+  wire [23:0] n1318;
+  wire [23:0] n1319;
+  wire [31:0] n1320;
+  wire n1322;
+  wire n1324;
+  wire [7:0] n1326;
+  wire [7:0] n1328;
+  wire [31:0] n1329;
+  wire [31:0] n1331;
+  wire [3:0] n1332;
+  wire [7:0] n1333;
+  wire [1:0] n1336;
+  wire [3:0] n1337;
+  wire n1340;
+  wire n1342;
+  wire [2:0] n1343;
+  reg [7:0] n1345;
+  reg [4:0] n1347;
+  reg n1351;
+  reg [11:0] n1354;
+  reg [23:0] n1356;
+  reg [1:0] n1358;
+  reg n1361;
+  reg [5:0] n1363;
+  reg [3:0] n1365;
+  reg [3:0] n1368;
+  reg [44:0] n1371;
+  reg [23:0] n1373;
+  reg [23:0] n1375;
+  reg [19:0] n1377;
+  reg n1379;
+  reg n1382;
+  reg n1385;
+  wire n1455;
+  wire n1456;
+  wire n1459;
+  wire n1478;
+  wire [7:0] n1480;
+  wire [7:0] n1482;
+  wire [7:0] n1483;
+  wire [1:0] n1485;
+  wire n1487;
+  wire [3:0] n1489;
+  wire [5:0] n1491;
+  wire [44:0] n1493;
+  wire n1495;
+  wire [31:0] n1496;
+  wire n1498;
+  wire [30:0] n1499;
+  wire [31:0] n1500;
+  wire [6:0] n1501;
   wire [31:0] n1507;
-  wire [5:0] n1508;
-  wire n1511;
-  wire [5:0] n1512;
-  wire [23:0] n1513;
-  wire [23:0] n1514;
-  wire [19:0] n1515;
-  wire n1516;
-  wire [24:0] n1521;
-  wire [24:0] n1522;
-  wire [24:0] n1523;
-  wire [24:0] n1524;
-  wire [24:0] n1525;
-  wire [44:0] n1526;
-  wire [44:0] n1527;
-  wire [44:0] n1528;
-  wire [44:0] n1529;
+  wire [30:0] n1508;
+  wire [31:0] n1509;
+  wire [6:0] n1510;
+  wire [31:0] n1516;
+  wire [31:0] n1517;
+  wire n1519;
+  wire [31:0] n1521;
+  wire [31:0] n1522;
+  wire n1524;
+  wire [31:0] n1526;
+  wire [31:0] n1527;
+  wire [31:0] n1528;
   wire [31:0] n1530;
+  wire [31:0] n1531;
   wire [31:0] n1532;
-  wire [5:0] n1533;
   wire [31:0] n1534;
-  wire n1536;
-  wire [1:0] n1538;
-  wire [5:0] n1540;
-  wire n1541;
-  wire [5:0] n1542;
-  wire [44:0] n1543;
-  wire n1547;
-  wire [44:0] n1556;
-  wire [44:0] n1558;
+  wire [31:0] n1535;
+  wire [11:0] n1536;
+  wire [11:0] n1541;
+  wire [6:0] n1546;
+  wire [6:0] n1552;
+  wire n1558;
   wire n1561;
-  wire n1563;
-  wire n1564;
-  wire n1566;
-  wire [8:0] n1579;
-  wire [8:0] n1581;
-  wire [44:0] n1591;
-  wire [44:0] n1593;
-  wire n1596;
-  localparam [44:0] n1597 = 45'b000000000000000000000011111111111111111111111;
-  wire [23:0] n1598;
-  wire n1600;
-  localparam [44:0] n1601 = 45'b000000000000000000000011111111111111111111111;
-  wire [23:0] n1602;
-  wire [23:0] n1603;
-  wire [23:0] n1604;
-  wire [23:0] n1605;
-  wire [23:0] n1606;
-  wire [31:0] n1608;
-  wire n1610;
-  wire [31:0] n1611;
-  wire [31:0] n1613;
-  wire [3:0] n1614;
-  wire [1:0] n1617;
-  wire [3:0] n1618;
+  wire [31:0] n1562;
+  wire [31:0] n1564;
+  wire [5:0] n1565;
+  wire n1568;
+  wire [5:0] n1569;
+  wire [23:0] n1570;
+  wire [23:0] n1571;
+  wire [19:0] n1572;
+  wire n1573;
+  wire [24:0] n1578;
+  wire [24:0] n1579;
+  wire [24:0] n1580;
+  wire [24:0] n1581;
+  wire [24:0] n1582;
+  wire [44:0] n1583;
+  wire [44:0] n1584;
+  wire [44:0] n1585;
+  wire [44:0] n1586;
+  wire [31:0] n1587;
+  wire [31:0] n1589;
+  wire [5:0] n1590;
+  wire [31:0] n1591;
+  wire n1593;
+  wire [1:0] n1595;
+  wire [5:0] n1597;
+  wire n1598;
+  wire [5:0] n1599;
+  wire [44:0] n1600;
+  wire n1604;
+  wire [44:0] n1613;
+  wire [44:0] n1615;
+  wire n1618;
+  wire n1620;
   wire n1621;
   wire n1623;
-  wire [2:0] n1624;
-  reg [7:0] n1626;
-  reg [1:0] n1628;
-  reg n1631;
-  reg [5:0] n1633;
-  reg [3:0] n1635;
-  reg [5:0] n1638;
-  reg [44:0] n1641;
-  reg [23:0] n1643;
-  reg [23:0] n1645;
-  reg [19:0] n1647;
-  reg n1649;
-  reg [383:0] n1651;
-  reg n1654;
-  reg n1657;
-  reg [4:0] n1736;
-  reg [7:0] n1737;
-  reg [4:0] n1738;
-  reg [7:0] n1739;
-  reg n1740;
-  wire n1741;
-  reg n1742;
-  wire n1743;
-  wire n1744;
-  wire [383:0] n1745;
-  reg [383:0] n1746;
-  reg n1747;
-  reg [3:0] n1748;
-  reg n1749;
-  reg [8:0] n1750;
-  reg [23:0] n1751;
-  reg n1752;
-  reg [11:0] n1753;
-  reg [23:0] n1754;
-  reg [1:0] n1755;
-  reg n1756;
-  reg [5:0] n1757;
-  reg [3:0] n1758;
-  reg [3:0] n1759;
-  reg [44:0] n1760;
-  wire n1761;
-  wire [23:0] n1762;
-  reg [23:0] n1763;
-  wire n1764;
-  wire [23:0] n1765;
-  reg [23:0] n1766;
-  wire n1767;
-  wire [19:0] n1768;
-  reg [19:0] n1769;
-  wire n1770;
-  wire n1771;
-  reg n1772;
-  reg n1773;
-  reg n1774;
-  reg [1:0] n1775;
-  reg n1776;
-  reg [5:0] n1777;
-  reg [3:0] n1778;
-  reg [5:0] n1779;
-  reg [44:0] n1780;
-  wire n1781;
-  wire [23:0] n1782;
-  reg [23:0] n1783;
-  wire n1784;
-  wire [23:0] n1785;
-  reg [23:0] n1786;
-  wire n1787;
-  wire [19:0] n1788;
-  reg [19:0] n1789;
-  wire n1790;
-  wire n1791;
-  reg n1792;
-  reg n1793;
-  wire n1794;
-  wire [383:0] n1795;
-  reg [383:0] n1796;
+  wire [8:0] n1636;
+  wire [8:0] n1638;
+  wire [44:0] n1648;
+  wire [44:0] n1650;
+  wire n1653;
+  localparam [44:0] n1654 = 45'b000000000000000000000011111111111111111111111;
+  wire [23:0] n1655;
+  wire n1657;
+  localparam [44:0] n1658 = 45'b000000000000000000000011111111111111111111111;
+  wire [23:0] n1659;
+  wire [23:0] n1660;
+  wire [23:0] n1661;
+  wire [23:0] n1662;
+  wire [23:0] n1663;
+  wire [31:0] n1665;
+  wire n1667;
+  wire [31:0] n1668;
+  wire [31:0] n1670;
+  wire [3:0] n1671;
+  wire [1:0] n1674;
+  wire [3:0] n1675;
+  wire n1678;
+  wire n1680;
+  wire [2:0] n1681;
+  reg [7:0] n1683;
+  reg [1:0] n1685;
+  reg n1688;
+  reg [5:0] n1690;
+  reg [3:0] n1692;
+  reg [5:0] n1695;
+  reg [44:0] n1698;
+  reg [23:0] n1700;
+  reg [23:0] n1702;
+  reg [19:0] n1704;
+  reg n1706;
+  reg [383:0] n1708;
+  reg n1711;
+  reg n1714;
+  reg [4:0] n1793;
+  reg [7:0] n1794;
+  reg [4:0] n1795;
+  reg [7:0] n1796;
   reg n1797;
-  reg n1798;
+  wire n1798;
   reg n1799;
-  wire [31:0] n1802; // mem_rd
-  wire [31:0] n1803; // mem_rd
-  wire [31:0] n1804; // mem_rd
-  wire [23:0] n1806; // mem_rd
-  wire [23:0] n1809; // mem_rd
-  wire [19:0] n1813; // mem_rd
-  wire [31:0] n1816; // mem_rd
-  wire [31:0] n1817; // mem_rd
-  wire [31:0] n1818; // mem_rd
-  wire [23:0] n1820; // mem_rd
-  wire [23:0] n1821; // mem_rd
-  wire [19:0] n1825; // mem_rd
-  wire [12287:0] n1827;
-  wire [23:0] n1828;
-  wire [3:0] n1829;
-  wire n1830;
-  wire n1831;
-  wire n1832;
-  wire n1833;
-  wire n1834;
-  wire n1835;
-  wire n1836;
-  wire n1837;
+  wire n1800;
+  wire n1801;
+  wire [383:0] n1802;
+  reg [383:0] n1803;
+  reg n1804;
+  reg [3:0] n1805;
+  reg n1806;
+  reg [8:0] n1807;
+  reg [23:0] n1808;
+  reg n1809;
+  reg [11:0] n1810;
+  reg [23:0] n1811;
+  reg [1:0] n1812;
+  reg n1813;
+  reg [5:0] n1814;
+  reg [3:0] n1815;
+  reg [3:0] n1816;
+  reg [44:0] n1817;
+  wire n1818;
+  wire [23:0] n1819;
+  reg [23:0] n1820;
+  wire n1821;
+  wire [23:0] n1822;
+  reg [23:0] n1823;
+  wire n1824;
+  wire [19:0] n1825;
+  reg [19:0] n1826;
+  wire n1827;
+  wire n1828;
+  reg n1829;
+  reg n1830;
+  reg n1831;
+  reg [1:0] n1832;
+  reg n1833;
+  reg [5:0] n1834;
+  reg [3:0] n1835;
+  reg [5:0] n1836;
+  reg [44:0] n1837;
   wire n1838;
-  wire n1839;
-  wire n1840;
+  wire [23:0] n1839;
+  reg [23:0] n1840;
   wire n1841;
-  wire n1842;
-  wire n1843;
+  wire [23:0] n1842;
+  reg [23:0] n1843;
   wire n1844;
-  wire n1845;
-  wire n1846;
+  wire [19:0] n1845;
+  reg [19:0] n1846;
   wire n1847;
   wire n1848;
-  wire n1849;
-  wire n1850;
+  reg n1849;
+  reg n1850;
   wire n1851;
-  wire n1852;
-  wire n1853;
-  wire n1854;
-  wire n1855;
-  wire n1856;
-  wire n1857;
-  wire n1858;
-  wire n1859;
-  wire n1860;
-  wire n1861;
-  wire n1862;
-  wire n1863;
-  wire n1864;
-  wire n1865;
-  wire [23:0] n1866;
-  wire [23:0] n1867;
-  wire [23:0] n1868;
-  wire [23:0] n1869;
-  wire [23:0] n1870;
-  wire [23:0] n1871;
-  wire [23:0] n1872;
-  wire [23:0] n1873;
-  wire [23:0] n1874;
-  wire [23:0] n1875;
-  wire [23:0] n1876;
-  wire [23:0] n1877;
-  wire [23:0] n1878;
-  wire [23:0] n1879;
-  wire [23:0] n1880;
-  wire [23:0] n1881;
-  wire [23:0] n1882;
-  wire [23:0] n1883;
-  wire [23:0] n1884;
+  wire [383:0] n1852;
+  reg [383:0] n1853;
+  reg n1854;
+  reg n1855;
+  reg n1856;
+  wire [31:0] n1859; // mem_rd
+  wire [31:0] n1860; // mem_rd
+  wire [31:0] n1861; // mem_rd
+  wire [23:0] n1863; // mem_rd
+  wire [23:0] n1866; // mem_rd
+  wire [19:0] n1870; // mem_rd
+  wire [31:0] n1873; // mem_rd
+  wire [31:0] n1874; // mem_rd
+  wire [31:0] n1875; // mem_rd
+  wire [23:0] n1877; // mem_rd
+  wire [23:0] n1878; // mem_rd
+  wire [19:0] n1882; // mem_rd
+  wire [12287:0] n1884;
   wire [23:0] n1885;
-  wire [23:0] n1886;
-  wire [23:0] n1887;
-  wire [23:0] n1888;
-  wire [23:0] n1889;
-  wire [23:0] n1890;
-  wire [23:0] n1891;
-  wire [23:0] n1892;
-  wire [23:0] n1893;
-  wire [23:0] n1894;
-  wire [23:0] n1895;
-  wire [23:0] n1896;
-  wire [23:0] n1897;
-  wire [383:0] n1898;
+  wire [3:0] n1886;
+  wire n1887;
+  wire n1888;
+  wire n1889;
+  wire n1890;
+  wire n1891;
+  wire n1892;
+  wire n1893;
+  wire n1894;
+  wire n1895;
+  wire n1896;
+  wire n1897;
+  wire n1898;
+  wire n1899;
+  wire n1900;
+  wire n1901;
+  wire n1902;
+  wire n1903;
+  wire n1904;
+  wire n1905;
+  wire n1906;
+  wire n1907;
+  wire n1908;
+  wire n1909;
+  wire n1910;
+  wire n1911;
+  wire n1912;
+  wire n1913;
+  wire n1914;
+  wire n1915;
+  wire n1916;
+  wire n1917;
+  wire n1918;
+  wire n1919;
+  wire n1920;
+  wire n1921;
+  wire n1922;
+  wire [23:0] n1923;
+  wire [23:0] n1924;
+  wire [23:0] n1925;
+  wire [23:0] n1926;
+  wire [23:0] n1927;
+  wire [23:0] n1928;
+  wire [23:0] n1929;
+  wire [23:0] n1930;
+  wire [23:0] n1931;
+  wire [23:0] n1932;
+  wire [23:0] n1933;
+  wire [23:0] n1934;
+  wire [23:0] n1935;
+  wire [23:0] n1936;
+  wire [23:0] n1937;
+  wire [23:0] n1938;
+  wire [23:0] n1939;
+  wire [23:0] n1940;
+  wire [23:0] n1941;
+  wire [23:0] n1942;
+  wire [23:0] n1943;
+  wire [23:0] n1944;
+  wire [23:0] n1945;
+  wire [23:0] n1946;
+  wire [23:0] n1947;
+  wire [23:0] n1948;
+  wire [23:0] n1949;
+  wire [23:0] n1950;
+  wire [23:0] n1951;
+  wire [23:0] n1952;
+  wire [23:0] n1953;
+  wire [23:0] n1954;
+  wire [383:0] n1955;
   assign data_out = out_reg; //(module output)
   assign valid_out = vout_r; //(module output)
-  assign saturated = n977; //(module output)
+  assign saturated = n1034; //(module output)
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:149:12 */
   always @*
-    wp1 = n1736; // (isignal)
+    wp1 = n1793; // (isignal)
   initial
     wp1 = 5'b00000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:150:12 */
   always @*
-    wp2 = n1737; // (isignal)
+    wp2 = n1794; // (isignal)
   initial
     wp2 = 8'b00000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:154:12 */
   always @*
-    rp1 = n1738; // (isignal)
+    rp1 = n1795; // (isignal)
   initial
     rp1 = 5'b00000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:155:12 */
   always @*
-    rp2 = n1739; // (isignal)
+    rp2 = n1796; // (isignal)
   initial
     rp2 = 8'b00000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:159:12 */
   always @*
-    ph1 = n1740; // (isignal)
+    ph1 = n1797; // (isignal)
   initial
     ph1 = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:160:12 */
   always @*
-    ph2 = n1742; // (isignal)
+    ph2 = n1799; // (isignal)
   initial
     ph2 = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:163:12 */
   always @*
-    in_reg = n1746; // (isignal)
+    in_reg = n1803; // (isignal)
   initial
     in_reg = 384'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:164:12 */
   always @*
-    wr_busy = n1747; // (isignal)
+    wr_busy = n1804; // (isignal)
   initial
     wr_busy = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:165:12 */
   always @*
-    wr_ch = n1748; // (isignal)
+    wr_ch = n1805; // (isignal)
   initial
     wr_ch = 4'b0000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:166:12 */
   always @*
-    wr1_en = n1749; // (isignal)
+    wr1_en = n1806; // (isignal)
   initial
     wr1_en = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:167:12 */
   always @*
-    wr1_addr = n1750; // (isignal)
+    wr1_addr = n1807; // (isignal)
   initial
     wr1_addr = 9'b000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:168:12 */
   always @*
-    wr1_data = n1751; // (isignal)
+    wr1_data = n1808; // (isignal)
   initial
     wr1_data = 24'b000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:169:12 */
   always @*
-    wr2_en = n1752; // (isignal)
+    wr2_en = n1809; // (isignal)
   initial
     wr2_en = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:170:12 */
   always @*
-    wr2_addr = n1753; // (isignal)
+    wr2_addr = n1810; // (isignal)
   initial
     wr2_addr = 12'b000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:171:12 */
   always @*
-    wr2_data = n1754; // (isignal)
+    wr2_data = n1811; // (isignal)
   initial
     wr2_data = 24'b000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:175:12 */
   always @*
-    st1 = n1755; // (isignal)
+    st1 = n1812; // (isignal)
   initial
     st1 = 2'b00;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:176:12 */
   always @*
-    v1_a = n1756; // (isignal)
+    v1_a = n1813; // (isignal)
   initial
     v1_a = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:177:12 */
   always @*
-    cnt1 = n1757; // (isignal)
+    cnt1 = n1814; // (isignal)
   initial
     cnt1 = 6'b000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:178:12 */
   always @*
-    ch1 = n1758; // (isignal)
+    ch1 = n1815; // (isignal)
   initial
     ch1 = 4'b0000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:179:12 */
   always @*
-    tap1 = n1759; // (isignal)
+    tap1 = n1816; // (isignal)
   initial
     tap1 = 4'b0000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:180:12 */
   always @*
-    acc1 = n1760; // (isignal)
+    acc1 = n1817; // (isignal)
   initial
     acc1 = 45'b000000000000000000000000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:181:12 */
   always @*
-    a1_a = n1763; // (isignal)
+    a1_a = n1820; // (isignal)
   initial
     a1_a = 24'b000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:181:18 */
   always @*
-    a1_b = n1766; // (isignal)
+    a1_b = n1823; // (isignal)
   initial
     a1_b = 24'b000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:182:12 */
   always @*
-    cf1 = n1769; // (isignal)
+    cf1 = n1826; // (isignal)
   initial
     cf1 = 20'b00000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:183:12 */
   always @*
-    mid1 = n1772; // (isignal)
+    mid1 = n1829; // (isignal)
   initial
     mid1 = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:184:12 */
   always @*
-    vld1 = n1773; // (isignal)
+    vld1 = n1830; // (isignal)
   initial
     vld1 = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:185:12 */
   always @*
-    e1_go = n1774; // (isignal)
+    e1_go = n1831; // (isignal)
   initial
     e1_go = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:189:12 */
   always @*
-    st2 = n1775; // (isignal)
+    st2 = n1832; // (isignal)
   initial
     st2 = 2'b00;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:190:12 */
   always @*
-    v2_a = n1776; // (isignal)
+    v2_a = n1833; // (isignal)
   initial
     v2_a = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:191:12 */
   always @*
-    cnt2 = n1777; // (isignal)
+    cnt2 = n1834; // (isignal)
   initial
     cnt2 = 6'b000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:192:12 */
   always @*
-    ch2 = n1778; // (isignal)
+    ch2 = n1835; // (isignal)
   initial
     ch2 = 4'b0000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:193:12 */
   always @*
-    tap2 = n1779; // (isignal)
+    tap2 = n1836; // (isignal)
   initial
     tap2 = 6'b000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:194:12 */
   always @*
-    acc2 = n1780; // (isignal)
+    acc2 = n1837; // (isignal)
   initial
     acc2 = 45'b000000000000000000000000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:195:12 */
   always @*
-    a2_a = n1783; // (isignal)
+    a2_a = n1840; // (isignal)
   initial
     a2_a = 24'b000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:195:18 */
   always @*
-    a2_b = n1786; // (isignal)
+    a2_b = n1843; // (isignal)
   initial
     a2_b = 24'b000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:196:12 */
   always @*
-    cf2 = n1789; // (isignal)
+    cf2 = n1846; // (isignal)
   initial
     cf2 = 20'b00000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:197:12 */
   always @*
-    mid2 = n1792; // (isignal)
+    mid2 = n1849; // (isignal)
   initial
     mid2 = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:198:12 */
   always @*
-    e2_go = n1793; // (isignal)
+    e2_go = n1850; // (isignal)
   initial
     e2_go = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:200:12 */
   always @*
-    out_reg = n1796; // (isignal)
+    out_reg = n1853; // (isignal)
   initial
     out_reg = 384'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:201:12 */
   always @*
-    vout_r = n1797; // (isignal)
+    vout_r = n1854; // (isignal)
   initial
     vout_r = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:207:12 */
   always @*
-    sat1_r = n1798; // (isignal)
+    sat1_r = n1855; // (isignal)
   initial
     sat1_r = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:208:12 */
   always @*
-    sat2_r = n1799; // (isignal)
+    sat2_r = n1856; // (isignal)
   initial
     sat2_r = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:259:25 */
-  assign n977 = sat1_r | sat2_r;
+  assign n1034 = sat1_r | sat2_r;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:291:34 */
-  assign n981 = {28'b0, wr_ch};  // uext
+  assign n1038 = {28'b0, wr_ch};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:291:34 */
-  assign n983 = $signed(n981) * $signed(32'b00000000000000000000000000100000); // smul
+  assign n1040 = $signed(n1038) * $signed(32'b00000000000000000000000000100000); // smul
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:291:40 */
-  assign n984 = {26'b0, wp1};  // uext
+  assign n1041 = {26'b0, wp1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:291:38 */
-  assign n985 = {1'b0, n984};  // uext
+  assign n1042 = {1'b0, n1041};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:291:38 */
-  assign n986 = n983 + n985;
+  assign n1043 = n1040 + n1042;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:291:29 */
-  assign n987 = n986[8:0];  // trunc
+  assign n1044 = n1043[8:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:292:35 */
-  assign n1000 = {5'b0, wr_ch};  // uext
+  assign n1057 = {5'b0, wr_ch};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:292:35 */
-  assign n1002 = 9'b000001111 - n1000;
+  assign n1059 = 9'b000001111 - n1057;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:294:26 */
-  assign n1005 = {28'b0, wr_ch};  // uext
+  assign n1062 = {28'b0, wr_ch};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:294:26 */
-  assign n1007 = n1005 == 32'b00000000000000000000000000001111;
+  assign n1064 = n1062 == 32'b00000000000000000000000000001111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:297:21 */
-  assign n1010 = ph1 ? 1'b1 : 1'b0;
+  assign n1067 = ph1 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:300:28 */
-  assign n1011 = ~ph1;
+  assign n1068 = ~ph1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:301:32 */
-  assign n1013 = wp1 + 5'b00001;
+  assign n1070 = wp1 + 5'b00001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:303:36 */
-  assign n1014 = {28'b0, wr_ch};  // uext
+  assign n1071 = {28'b0, wr_ch};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:303:36 */
-  assign n1016 = n1014 + 32'b00000000000000000000000000000001;
+  assign n1073 = n1071 + 32'b00000000000000000000000000000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:303:30 */
-  assign n1017 = n1016[3:0];  // trunc
+  assign n1074 = n1073[3:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1018 = n1025 ? n1013 : wp1;
+  assign n1075 = n1082 ? n1070 : wp1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1019 = n1026 ? n1011 : ph1;
+  assign n1076 = n1083 ? n1068 : ph1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1021 = n1027 ? 1'b0 : wr_busy;
+  assign n1078 = n1084 ? 1'b0 : wr_busy;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:294:17 */
-  assign n1022 = n1007 ? wr_ch : n1017;
+  assign n1079 = n1064 ? wr_ch : n1074;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:294:17 */
-  assign n1024 = n1007 ? n1010 : 1'b0;
+  assign n1081 = n1064 ? n1067 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1025 = n1007 & wr_busy;
+  assign n1082 = n1064 & wr_busy;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1026 = n1007 & wr_busy;
+  assign n1083 = n1064 & wr_busy;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1027 = n1007 & wr_busy;
+  assign n1084 = n1064 & wr_busy;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1028 = wr_busy ? n1022 : wr_ch;
+  assign n1085 = wr_busy ? n1079 : wr_ch;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1031 = wr_busy ? 1'b1 : 1'b0;
+  assign n1088 = wr_busy ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1032 = wr_busy ? n987 : wr1_addr;
+  assign n1089 = wr_busy ? n1044 : wr1_addr;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1033 = wr_busy ? n1828 : wr1_data;
+  assign n1090 = wr_busy ? n1885 : wr1_data;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:289:13 */
-  assign n1035 = wr_busy ? n1024 : 1'b0;
+  assign n1092 = wr_busy ? n1081 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:285:13 */
-  assign n1036 = valid_in ? wp1 : n1018;
+  assign n1093 = valid_in ? wp1 : n1075;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:285:13 */
-  assign n1037 = valid_in ? ph1 : n1019;
+  assign n1094 = valid_in ? ph1 : n1076;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:285:13 */
-  assign n1040 = valid_in ? 1'b1 : n1021;
+  assign n1097 = valid_in ? 1'b1 : n1078;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:285:13 */
-  assign n1042 = valid_in ? 4'b0000 : n1028;
+  assign n1099 = valid_in ? 4'b0000 : n1085;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:285:13 */
-  assign n1044 = valid_in ? 1'b0 : n1031;
+  assign n1101 = valid_in ? 1'b0 : n1088;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:285:13 */
-  assign n1046 = valid_in ? wr1_addr : n1032;
+  assign n1103 = valid_in ? wr1_addr : n1089;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:285:13 */
-  assign n1047 = valid_in ? wr1_data : n1033;
+  assign n1104 = valid_in ? wr1_data : n1090;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:285:13 */
-  assign n1049 = valid_in ? 1'b0 : n1035;
+  assign n1106 = valid_in ? 1'b0 : n1092;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:353:37 */
-  assign n1102 = wp1 - 5'b00001;
+  assign n1159 = wp1 - 5'b00001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:349:21 */
-  assign n1103 = e1_go ? n1102 : rp1;
+  assign n1160 = e1_go ? n1159 : rp1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:349:21 */
-  assign n1105 = e1_go ? 2'b01 : st1;
+  assign n1162 = e1_go ? 2'b01 : st1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:349:21 */
-  assign n1107 = e1_go ? 1'b0 : v1_a;
+  assign n1164 = e1_go ? 1'b0 : v1_a;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:349:21 */
-  assign n1109 = e1_go ? 4'b0000 : ch1;
+  assign n1166 = e1_go ? 4'b0000 : ch1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:349:21 */
-  assign n1111 = e1_go ? 4'b0000 : tap1;
+  assign n1168 = e1_go ? 4'b0000 : tap1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:349:21 */
-  assign n1113 = e1_go ? 45'b000000000000000000000000000000000000000000000 : acc1;
+  assign n1170 = e1_go ? 45'b000000000000000000000000000000000000000000000 : acc1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:348:17 */
-  assign n1115 = st1 == 2'b00;
+  assign n1172 = st1 == 2'b00;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:367:29 */
-  assign n1116 = {28'b0, tap1};  // uext
+  assign n1173 = {28'b0, tap1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:367:29 */
-  assign n1118 = $signed(n1116) < $signed(32'b00000000000000000000000000001000);
+  assign n1175 = $signed(n1173) < $signed(32'b00000000000000000000000000001000);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:34 */
-  assign n1119 = {28'b0, ch1};  // uext
+  assign n1176 = {28'b0, ch1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:34 */
-  assign n1121 = $signed(n1119) * $signed(32'b00000000000000000000000000100000); // smul
+  assign n1178 = $signed(n1176) * $signed(32'b00000000000000000000000000100000); // smul
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:69 */
-  assign n1127 = n1804[30:0];  // trunc
+  assign n1184 = n1861[30:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:57 */
-  assign n1128 = n1127[4:0];  // trunc
+  assign n1185 = n1184[4:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:55 */
-  assign n1129 = rp1 - n1128;
+  assign n1186 = rp1 - n1185;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:40 */
-  assign n1130 = {26'b0, n1129};  // uext
+  assign n1187 = {26'b0, n1186};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:38 */
-  assign n1131 = {1'b0, n1130};  // uext
+  assign n1188 = {1'b0, n1187};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:38 */
-  assign n1132 = n1121 + n1131;
+  assign n1189 = n1178 + n1188;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:34 */
-  assign n1133 = {28'b0, ch1};  // uext
+  assign n1190 = {28'b0, ch1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:34 */
-  assign n1135 = $signed(n1133) * $signed(32'b00000000000000000000000000100000); // smul
+  assign n1192 = $signed(n1190) * $signed(32'b00000000000000000000000000100000); // smul
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:76 */
-  assign n1141 = 32'b00000000000000000000000000011010 - n1803;
+  assign n1198 = 32'b00000000000000000000000000011010 - n1860;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:69 */
-  assign n1142 = n1141[30:0];  // trunc
+  assign n1199 = n1198[30:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:57 */
-  assign n1143 = n1142[4:0];  // trunc
+  assign n1200 = n1199[4:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:55 */
-  assign n1144 = rp1 - n1143;
+  assign n1201 = rp1 - n1200;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:40 */
-  assign n1145 = {26'b0, n1144};  // uext
+  assign n1202 = {26'b0, n1201};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:38 */
-  assign n1146 = {1'b0, n1145};  // uext
+  assign n1203 = {1'b0, n1202};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:38 */
-  assign n1147 = n1135 + n1146;
+  assign n1204 = n1192 + n1203;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:370:47 */
-  assign n1148 = n1132[8:0];  // trunc
+  assign n1205 = n1189[8:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:371:47 */
-  assign n1153 = n1147[8:0];  // trunc
+  assign n1210 = n1204[8:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:373:41 */
-  assign n1168 = n1802 == 32'b00000000000000000000000000001101;
+  assign n1225 = n1859 == 32'b00000000000000000000000000001101;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:373:25 */
-  assign n1171 = n1168 ? 1'b1 : 1'b0;
+  assign n1228 = n1225 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:379:38 */
-  assign n1172 = {28'b0, tap1};  // uext
+  assign n1229 = {28'b0, tap1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:379:38 */
-  assign n1174 = n1172 + 32'b00000000000000000000000000000001;
+  assign n1231 = n1229 + 32'b00000000000000000000000000000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:379:33 */
-  assign n1175 = n1174[3:0];  // trunc
+  assign n1232 = n1231[3:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:367:21 */
-  assign n1178 = n1118 ? 1'b1 : 1'b0;
+  assign n1235 = n1175 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:367:21 */
-  assign n1179 = n1118 ? n1175 : tap1;
+  assign n1236 = n1175 ? n1232 : tap1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:367:21 */
-  assign n1180 = n1118 ? n1806 : a1_a;
+  assign n1237 = n1175 ? n1863 : a1_a;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:367:21 */
-  assign n1181 = n1118 ? n1809 : a1_b;
+  assign n1238 = n1175 ? n1866 : a1_b;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:367:21 */
-  assign n1182 = n1118 ? n1813 : cf1;
+  assign n1239 = n1175 ? n1870 : cf1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:367:21 */
-  assign n1183 = n1118 ? n1171 : mid1;
+  assign n1240 = n1175 ? n1228 : mid1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:395:36 */
-  assign n1186 = {{1{a1_a[23]}}, a1_a}; // sext
+  assign n1243 = {{1{a1_a[23]}}, a1_a}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:397:36 */
-  assign n1187 = {{1{a1_a[23]}}, a1_a}; // sext
+  assign n1244 = {{1{a1_a[23]}}, a1_a}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:397:57 */
-  assign n1188 = {{1{a1_b[23]}}, a1_b}; // sext
+  assign n1245 = {{1{a1_b[23]}}, a1_b}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:397:55 */
-  assign n1189 = n1187 + n1188;
+  assign n1246 = n1244 + n1245;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:394:25 */
-  assign n1190 = mid1 ? n1186 : n1189;
+  assign n1247 = mid1 ? n1243 : n1246;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:399:37 */
-  assign n1191 = {{20{n1190[24]}}, n1190}; // sext
+  assign n1248 = {{20{n1247[24]}}, n1247}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:399:37 */
-  assign n1192 = {{25{cf1[19]}}, cf1}; // sext
+  assign n1249 = {{25{cf1[19]}}, cf1}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:399:37 */
-  assign n1193 = $signed(n1191) * $signed(n1192); // smul
+  assign n1250 = $signed(n1248) * $signed(n1249); // smul
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:400:38 */
-  assign n1194 = acc1 + n1193;
+  assign n1251 = acc1 + n1250;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:401:38 */
-  assign n1195 = {26'b0, cnt1};  // uext
+  assign n1252 = {26'b0, cnt1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:401:38 */
-  assign n1197 = n1195 + 32'b00000000000000000000000000000001;
+  assign n1254 = n1252 + 32'b00000000000000000000000000000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:401:33 */
-  assign n1198 = n1197[5:0];  // trunc
+  assign n1255 = n1254[5:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:402:33 */
-  assign n1199 = {26'b0, cnt1};  // uext
+  assign n1256 = {26'b0, cnt1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:402:33 */
-  assign n1201 = n1199 == 32'b00000000000000000000000000000111;
+  assign n1258 = n1256 == 32'b00000000000000000000000000000111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:393:21 */
-  assign n1203 = n1206 ? 2'b10 : st1;
+  assign n1260 = n1263 ? 2'b10 : st1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:402:25 */
-  assign n1205 = n1201 ? 6'b000000 : n1198;
+  assign n1262 = n1258 ? 6'b000000 : n1255;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:393:21 */
-  assign n1206 = n1201 & v1_a;
+  assign n1263 = n1258 & v1_a;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:393:21 */
-  assign n1207 = v1_a ? n1205 : cnt1;
+  assign n1264 = v1_a ? n1262 : cnt1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:393:21 */
-  assign n1208 = v1_a ? n1194 : acc1;
+  assign n1265 = v1_a ? n1251 : acc1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:365:17 */
-  assign n1212 = st1 == 2'b01;
+  assign n1269 = st1 == 2'b01;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:250:28 */
-  assign n1221 = acc1 + 45'b000000000000000000000000001000000000000000000;
+  assign n1278 = acc1 + 45'b000000000000000000000000001000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:250:14 */
-  assign n1223 = $signed(n1221) >>> 31'b0000000000000000000000000010011;
+  assign n1280 = $signed(n1278) >>> 31'b0000000000000000000000000010011;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:252:19 */
-  assign n1226 = $signed(n1223) > $signed(45'b000000000000000000000011111111111111111111111);
+  assign n1283 = $signed(n1280) > $signed(45'b000000000000000000000011111111111111111111111);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:252:32 */
-  assign n1228 = $signed(n1223) < $signed(45'b111111111111111111111100000000000000000000001);
+  assign n1285 = $signed(n1280) < $signed(45'b111111111111111111111100000000000000000000001);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:252:26 */
-  assign n1229 = n1226 | n1228;
+  assign n1286 = n1283 | n1285;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:409:21 */
-  assign n1231 = n1229 ? 1'b1 : sat1_r;
+  assign n1288 = n1286 ? 1'b1 : sat1_r;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:413:36 */
-  assign n1232 = {28'b0, ch1};  // uext
+  assign n1289 = {28'b0, ch1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:413:36 */
-  assign n1234 = $signed(n1232) * $signed(32'b00000000000000000000000010101011); // smul
+  assign n1291 = $signed(n1289) * $signed(32'b00000000000000000000000010101011); // smul
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:413:42 */
-  assign n1235 = {23'b0, wp2};  // uext
+  assign n1292 = {23'b0, wp2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:413:40 */
-  assign n1236 = {1'b0, n1235};  // uext
+  assign n1293 = {1'b0, n1292};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:413:40 */
-  assign n1237 = n1234 + n1236;
+  assign n1294 = n1291 + n1293;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:413:33 */
-  assign n1238 = n1237[11:0];  // trunc
+  assign n1295 = n1294[11:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:235:28 */
-  assign n1247 = acc1 + 45'b000000000000000000000000001000000000000000000;
+  assign n1304 = acc1 + 45'b000000000000000000000000001000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:235:14 */
-  assign n1249 = $signed(n1247) >>> 31'b0000000000000000000000000010011;
+  assign n1306 = $signed(n1304) >>> 31'b0000000000000000000000000010011;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:237:14 */
-  assign n1252 = $signed(n1249) > $signed(45'b000000000000000000000011111111111111111111111);
+  assign n1309 = $signed(n1306) > $signed(45'b000000000000000000000011111111111111111111111);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:238:23 */
-  assign n1254 = n1253[23:0]; // extract
+  assign n1311 = n1310[23:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:239:17 */
-  assign n1256 = $signed(n1249) < $signed(45'b111111111111111111111100000000000000000000001);
+  assign n1313 = $signed(n1306) < $signed(45'b111111111111111111111100000000000000000000001);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:240:31 */
-  assign n1258 = n1257[23:0]; // extract
+  assign n1315 = n1314[23:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:240:27 */
-  assign n1259 = -n1258;
+  assign n1316 = -n1315;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:242:21 */
-  assign n1260 = n1249[23:0]; // extract
+  assign n1317 = n1306[23:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:239:9 */
-  assign n1261 = n1256 ? n1259 : n1260;
+  assign n1318 = n1313 ? n1316 : n1317;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:237:9 */
-  assign n1262 = n1252 ? n1254 : n1261;
+  assign n1319 = n1309 ? n1311 : n1318;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:419:28 */
-  assign n1263 = {28'b0, ch1};  // uext
+  assign n1320 = {28'b0, ch1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:419:28 */
-  assign n1265 = n1263 == 32'b00000000000000000000000000001111;
+  assign n1322 = n1320 == 32'b00000000000000000000000000001111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:422:32 */
-  assign n1267 = wp2 == 8'b10101010;
+  assign n1324 = wp2 == 8'b10101010;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:425:40 */
-  assign n1269 = wp2 + 8'b00000001;
+  assign n1326 = wp2 + 8'b00000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:422:25 */
-  assign n1271 = n1267 ? 8'b00000000 : n1269;
+  assign n1328 = n1324 ? 8'b00000000 : n1326;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:429:36 */
-  assign n1272 = {28'b0, ch1};  // uext
+  assign n1329 = {28'b0, ch1};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:429:36 */
-  assign n1274 = n1272 + 32'b00000000000000000000000000000001;
+  assign n1331 = n1329 + 32'b00000000000000000000000000000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:429:32 */
-  assign n1275 = n1274[3:0];  // trunc
+  assign n1332 = n1331[3:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:419:21 */
-  assign n1276 = n1265 ? n1271 : wp2;
+  assign n1333 = n1322 ? n1328 : wp2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:419:21 */
-  assign n1279 = n1265 ? 2'b00 : 2'b01;
+  assign n1336 = n1322 ? 2'b00 : 2'b01;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:419:21 */
-  assign n1280 = n1265 ? ch1 : n1275;
+  assign n1337 = n1322 ? ch1 : n1332;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:419:21 */
-  assign n1283 = n1265 ? 1'b1 : 1'b0;
+  assign n1340 = n1322 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:408:17 */
-  assign n1285 = st1 == 2'b10;
+  assign n1342 = st1 == 2'b10;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
-  assign n1286 = {n1285, n1212, n1115};
+  assign n1343 = {n1342, n1269, n1172};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1288 = n1276;
-      3'b010: n1288 = wp2;
-      3'b001: n1288 = wp2;
-      default: n1288 = 8'bX;
+    case (n1343)
+      3'b100: n1345 = n1333;
+      3'b010: n1345 = wp2;
+      3'b001: n1345 = wp2;
+      default: n1345 = 8'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1290 = rp1;
-      3'b010: n1290 = rp1;
-      3'b001: n1290 = n1103;
-      default: n1290 = 5'bX;
+    case (n1343)
+      3'b100: n1347 = rp1;
+      3'b010: n1347 = rp1;
+      3'b001: n1347 = n1160;
+      default: n1347 = 5'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1294 = 1'b1;
-      3'b010: n1294 = 1'b0;
-      3'b001: n1294 = 1'b0;
-      default: n1294 = 1'bX;
+    case (n1343)
+      3'b100: n1351 = 1'b1;
+      3'b010: n1351 = 1'b0;
+      3'b001: n1351 = 1'b0;
+      default: n1351 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1297 = n1238;
-      3'b010: n1297 = wr2_addr;
-      3'b001: n1297 = wr2_addr;
-      default: n1297 = 12'bX;
+    case (n1343)
+      3'b100: n1354 = n1295;
+      3'b010: n1354 = wr2_addr;
+      3'b001: n1354 = wr2_addr;
+      default: n1354 = 12'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1299 = n1262;
-      3'b010: n1299 = wr2_data;
-      3'b001: n1299 = wr2_data;
-      default: n1299 = 24'bX;
+    case (n1343)
+      3'b100: n1356 = n1319;
+      3'b010: n1356 = wr2_data;
+      3'b001: n1356 = wr2_data;
+      default: n1356 = 24'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1301 = n1279;
-      3'b010: n1301 = n1203;
-      3'b001: n1301 = n1105;
-      default: n1301 = 2'bX;
+    case (n1343)
+      3'b100: n1358 = n1336;
+      3'b010: n1358 = n1260;
+      3'b001: n1358 = n1162;
+      default: n1358 = 2'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1304 = 1'b0;
-      3'b010: n1304 = n1178;
-      3'b001: n1304 = n1107;
-      default: n1304 = 1'bX;
+    case (n1343)
+      3'b100: n1361 = 1'b0;
+      3'b010: n1361 = n1235;
+      3'b001: n1361 = n1164;
+      default: n1361 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1306 = cnt1;
-      3'b010: n1306 = n1207;
-      3'b001: n1306 = cnt1;
-      default: n1306 = 6'bX;
+    case (n1343)
+      3'b100: n1363 = cnt1;
+      3'b010: n1363 = n1264;
+      3'b001: n1363 = cnt1;
+      default: n1363 = 6'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1308 = n1280;
-      3'b010: n1308 = ch1;
-      3'b001: n1308 = n1109;
-      default: n1308 = 4'bX;
+    case (n1343)
+      3'b100: n1365 = n1337;
+      3'b010: n1365 = ch1;
+      3'b001: n1365 = n1166;
+      default: n1365 = 4'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1311 = 4'b0000;
-      3'b010: n1311 = n1179;
-      3'b001: n1311 = n1111;
-      default: n1311 = 4'bX;
+    case (n1343)
+      3'b100: n1368 = 4'b0000;
+      3'b010: n1368 = n1236;
+      3'b001: n1368 = n1168;
+      default: n1368 = 4'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1314 = 45'b000000000000000000000000000000000000000000000;
-      3'b010: n1314 = n1208;
-      3'b001: n1314 = n1113;
-      default: n1314 = 45'bX;
+    case (n1343)
+      3'b100: n1371 = 45'b000000000000000000000000000000000000000000000;
+      3'b010: n1371 = n1265;
+      3'b001: n1371 = n1170;
+      default: n1371 = 45'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1316 = a1_a;
-      3'b010: n1316 = n1180;
-      3'b001: n1316 = a1_a;
-      default: n1316 = 24'bX;
+    case (n1343)
+      3'b100: n1373 = a1_a;
+      3'b010: n1373 = n1237;
+      3'b001: n1373 = a1_a;
+      default: n1373 = 24'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1318 = a1_b;
-      3'b010: n1318 = n1181;
-      3'b001: n1318 = a1_b;
-      default: n1318 = 24'bX;
+    case (n1343)
+      3'b100: n1375 = a1_b;
+      3'b010: n1375 = n1238;
+      3'b001: n1375 = a1_b;
+      default: n1375 = 24'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1320 = cf1;
-      3'b010: n1320 = n1182;
-      3'b001: n1320 = cf1;
-      default: n1320 = 20'bX;
+    case (n1343)
+      3'b100: n1377 = cf1;
+      3'b010: n1377 = n1239;
+      3'b001: n1377 = cf1;
+      default: n1377 = 20'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1322 = mid1;
-      3'b010: n1322 = n1183;
-      3'b001: n1322 = mid1;
-      default: n1322 = 1'bX;
+    case (n1343)
+      3'b100: n1379 = mid1;
+      3'b010: n1379 = n1240;
+      3'b001: n1379 = mid1;
+      default: n1379 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1325 = n1283;
-      3'b010: n1325 = 1'b0;
-      3'b001: n1325 = 1'b0;
-      default: n1325 = 1'bX;
+    case (n1343)
+      3'b100: n1382 = n1340;
+      3'b010: n1382 = 1'b0;
+      3'b001: n1382 = 1'b0;
+      default: n1382 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:347:13 */
   always @*
-    case (n1286)
-      3'b100: n1328 = n1231;
-      3'b010: n1328 = sat1_r;
-      3'b001: n1328 = sat1_r;
-      default: n1328 = 1'bX;
+    case (n1343)
+      3'b100: n1385 = n1288;
+      3'b010: n1385 = sat1_r;
+      3'b001: n1385 = sat1_r;
+      default: n1385 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:445:17 */
-  assign n1398 = ph2 ? 1'b1 : 1'b0;
+  assign n1455 = ph2 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:448:24 */
-  assign n1399 = ~ph2;
+  assign n1456 = ~ph2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:444:13 */
-  assign n1402 = vld1 ? n1398 : 1'b0;
+  assign n1459 = vld1 ? n1455 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:486:32 */
-  assign n1421 = wp2 == 8'b00000000;
+  assign n1478 = wp2 == 8'b00000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:489:40 */
-  assign n1423 = wp2 - 8'b00000001;
+  assign n1480 = wp2 - 8'b00000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:486:25 */
-  assign n1425 = n1421 ? 8'b10101010 : n1423;
+  assign n1482 = n1478 ? 8'b10101010 : n1480;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:481:21 */
-  assign n1426 = e2_go ? n1425 : rp2;
+  assign n1483 = e2_go ? n1482 : rp2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:481:21 */
-  assign n1428 = e2_go ? 2'b01 : st2;
+  assign n1485 = e2_go ? 2'b01 : st2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:481:21 */
-  assign n1430 = e2_go ? 1'b0 : v2_a;
+  assign n1487 = e2_go ? 1'b0 : v2_a;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:481:21 */
-  assign n1432 = e2_go ? 4'b0000 : ch2;
+  assign n1489 = e2_go ? 4'b0000 : ch2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:481:21 */
-  assign n1434 = e2_go ? 6'b000000 : tap2;
+  assign n1491 = e2_go ? 6'b000000 : tap2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:481:21 */
-  assign n1436 = e2_go ? 45'b000000000000000000000000000000000000000000000 : acc2;
+  assign n1493 = e2_go ? 45'b000000000000000000000000000000000000000000000 : acc2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:480:17 */
-  assign n1438 = st2 == 2'b00;
+  assign n1495 = st2 == 2'b00;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:501:29 */
-  assign n1439 = {26'b0, tap2};  // uext
+  assign n1496 = {26'b0, tap2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:501:29 */
-  assign n1441 = $signed(n1439) < $signed(32'b00000000000000000000000000101100);
+  assign n1498 = $signed(n1496) < $signed(32'b00000000000000000000000000101100);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:502:31 */
-  assign n1442 = {23'b0, rp2};  // uext
+  assign n1499 = {23'b0, rp2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:502:47 */
-  assign n1443 = {1'b0, n1442};  // uext
+  assign n1500 = {1'b0, n1499};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:502:56 */
-  assign n1444 = {1'b0, tap2};  // uext
+  assign n1501 = {1'b0, tap2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:502:47 */
-  assign n1450 = n1443 - n1818;
+  assign n1507 = n1500 - n1875;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:503:31 */
-  assign n1451 = {23'b0, rp2};  // uext
+  assign n1508 = {23'b0, rp2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:503:47 */
-  assign n1452 = {1'b0, n1451};  // uext
+  assign n1509 = {1'b0, n1508};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:503:66 */
-  assign n1453 = {1'b0, tap2};  // uext
+  assign n1510 = {1'b0, tap2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:503:57 */
-  assign n1459 = 32'b00000000000000000000000010101010 - n1817;
+  assign n1516 = 32'b00000000000000000000000010101010 - n1874;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:503:47 */
-  assign n1460 = n1452 - n1459;
+  assign n1517 = n1509 - n1516;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:504:31 */
-  assign n1462 = $signed(n1450) < $signed(32'b00000000000000000000000000000000);
+  assign n1519 = $signed(n1507) < $signed(32'b00000000000000000000000000000000);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:504:49 */
-  assign n1464 = n1450 + 32'b00000000000000000000000010101011;
+  assign n1521 = n1507 + 32'b00000000000000000000000010101011;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:504:25 */
-  assign n1465 = n1462 ? n1464 : n1450;
+  assign n1522 = n1519 ? n1521 : n1507;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:505:31 */
-  assign n1467 = $signed(n1460) < $signed(32'b00000000000000000000000000000000);
+  assign n1524 = $signed(n1517) < $signed(32'b00000000000000000000000000000000);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:505:49 */
-  assign n1469 = n1460 + 32'b00000000000000000000000010101011;
+  assign n1526 = n1517 + 32'b00000000000000000000000010101011;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:505:25 */
-  assign n1470 = n1467 ? n1469 : n1460;
+  assign n1527 = n1524 ? n1526 : n1517;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:506:34 */
-  assign n1471 = {28'b0, ch2};  // uext
+  assign n1528 = {28'b0, ch2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:506:34 */
-  assign n1473 = $signed(n1471) * $signed(32'b00000000000000000000000010101011); // smul
+  assign n1530 = $signed(n1528) * $signed(32'b00000000000000000000000010101011); // smul
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:506:38 */
-  assign n1474 = n1473 + n1465;
+  assign n1531 = n1530 + n1522;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:507:34 */
-  assign n1475 = {28'b0, ch2};  // uext
+  assign n1532 = {28'b0, ch2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:507:34 */
-  assign n1477 = $signed(n1475) * $signed(32'b00000000000000000000000010101011); // smul
+  assign n1534 = $signed(n1532) * $signed(32'b00000000000000000000000010101011); // smul
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:507:38 */
-  assign n1478 = n1477 + n1470;
+  assign n1535 = n1534 + n1527;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:508:45 */
-  assign n1479 = n1474[11:0];  // trunc
+  assign n1536 = n1531[11:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:509:45 */
-  assign n1484 = n1478[11:0];  // trunc
+  assign n1541 = n1535[11:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:510:41 */
-  assign n1489 = {1'b0, tap2};  // uext
+  assign n1546 = {1'b0, tap2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:511:35 */
-  assign n1495 = {1'b0, tap2};  // uext
+  assign n1552 = {1'b0, tap2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:511:41 */
-  assign n1501 = n1816 == 32'b00000000000000000000000001010101;
+  assign n1558 = n1873 == 32'b00000000000000000000000001010101;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:511:25 */
-  assign n1504 = n1501 ? 1'b1 : 1'b0;
+  assign n1561 = n1558 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:517:38 */
-  assign n1505 = {26'b0, tap2};  // uext
+  assign n1562 = {26'b0, tap2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:517:38 */
-  assign n1507 = n1505 + 32'b00000000000000000000000000000001;
+  assign n1564 = n1562 + 32'b00000000000000000000000000000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:517:33 */
-  assign n1508 = n1507[5:0];  // trunc
+  assign n1565 = n1564[5:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:501:21 */
-  assign n1511 = n1441 ? 1'b1 : 1'b0;
+  assign n1568 = n1498 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:501:21 */
-  assign n1512 = n1441 ? n1508 : tap2;
+  assign n1569 = n1498 ? n1565 : tap2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:501:21 */
-  assign n1513 = n1441 ? n1821 : a2_a;
+  assign n1570 = n1498 ? n1878 : a2_a;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:501:21 */
-  assign n1514 = n1441 ? n1820 : a2_b;
+  assign n1571 = n1498 ? n1877 : a2_b;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:501:21 */
-  assign n1515 = n1441 ? n1825 : cf2;
+  assign n1572 = n1498 ? n1882 : cf2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:501:21 */
-  assign n1516 = n1441 ? n1504 : mid2;
+  assign n1573 = n1498 ? n1561 : mid2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:528:36 */
-  assign n1521 = {{1{a2_a[23]}}, a2_a}; // sext
+  assign n1578 = {{1{a2_a[23]}}, a2_a}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:530:36 */
-  assign n1522 = {{1{a2_a[23]}}, a2_a}; // sext
+  assign n1579 = {{1{a2_a[23]}}, a2_a}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:530:57 */
-  assign n1523 = {{1{a2_b[23]}}, a2_b}; // sext
+  assign n1580 = {{1{a2_b[23]}}, a2_b}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:530:55 */
-  assign n1524 = n1522 + n1523;
+  assign n1581 = n1579 + n1580;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:527:25 */
-  assign n1525 = mid2 ? n1521 : n1524;
+  assign n1582 = mid2 ? n1578 : n1581;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:532:37 */
-  assign n1526 = {{20{n1525[24]}}, n1525}; // sext
+  assign n1583 = {{20{n1582[24]}}, n1582}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:532:37 */
-  assign n1527 = {{25{cf2[19]}}, cf2}; // sext
+  assign n1584 = {{25{cf2[19]}}, cf2}; // sext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:532:37 */
-  assign n1528 = $signed(n1526) * $signed(n1527); // smul
+  assign n1585 = $signed(n1583) * $signed(n1584); // smul
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:533:38 */
-  assign n1529 = acc2 + n1528;
+  assign n1586 = acc2 + n1585;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:534:38 */
-  assign n1530 = {26'b0, cnt2};  // uext
+  assign n1587 = {26'b0, cnt2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:534:38 */
-  assign n1532 = n1530 + 32'b00000000000000000000000000000001;
+  assign n1589 = n1587 + 32'b00000000000000000000000000000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:534:33 */
-  assign n1533 = n1532[5:0];  // trunc
+  assign n1590 = n1589[5:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:535:33 */
-  assign n1534 = {26'b0, cnt2};  // uext
+  assign n1591 = {26'b0, cnt2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:535:33 */
-  assign n1536 = n1534 == 32'b00000000000000000000000000101011;
+  assign n1593 = n1591 == 32'b00000000000000000000000000101011;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:526:21 */
-  assign n1538 = n1541 ? 2'b10 : st2;
+  assign n1595 = n1598 ? 2'b10 : st2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:535:25 */
-  assign n1540 = n1536 ? 6'b000000 : n1533;
+  assign n1597 = n1593 ? 6'b000000 : n1590;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:526:21 */
-  assign n1541 = n1536 & v2_a;
+  assign n1598 = n1593 & v2_a;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:526:21 */
-  assign n1542 = v2_a ? n1540 : cnt2;
+  assign n1599 = v2_a ? n1597 : cnt2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:526:21 */
-  assign n1543 = v2_a ? n1529 : acc2;
+  assign n1600 = v2_a ? n1586 : acc2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:499:17 */
-  assign n1547 = st2 == 2'b01;
+  assign n1604 = st2 == 2'b01;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:250:28 */
-  assign n1556 = acc2 + 45'b000000000000000000000000001000000000000000000;
+  assign n1613 = acc2 + 45'b000000000000000000000000001000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:250:14 */
-  assign n1558 = $signed(n1556) >>> 31'b0000000000000000000000000010011;
+  assign n1615 = $signed(n1613) >>> 31'b0000000000000000000000000010011;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:252:19 */
-  assign n1561 = $signed(n1558) > $signed(45'b000000000000000000000011111111111111111111111);
+  assign n1618 = $signed(n1615) > $signed(45'b000000000000000000000011111111111111111111111);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:252:32 */
-  assign n1563 = $signed(n1558) < $signed(45'b111111111111111111111100000000000000000000001);
+  assign n1620 = $signed(n1615) < $signed(45'b111111111111111111111100000000000000000000001);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:252:26 */
-  assign n1564 = n1561 | n1563;
+  assign n1621 = n1618 | n1620;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:542:21 */
-  assign n1566 = n1564 ? 1'b1 : sat2_r;
+  assign n1623 = n1621 ? 1'b1 : sat2_r;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:28 */
-  assign n1579 = {5'b0, ch2};  // uext
+  assign n1636 = {5'b0, ch2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:28 */
-  assign n1581 = 9'b000001111 - n1579;
+  assign n1638 = 9'b000001111 - n1636;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:235:28 */
-  assign n1591 = acc2 + 45'b000000000000000000000000001000000000000000000;
+  assign n1648 = acc2 + 45'b000000000000000000000000001000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:235:14 */
-  assign n1593 = $signed(n1591) >>> 31'b0000000000000000000000000010011;
+  assign n1650 = $signed(n1648) >>> 31'b0000000000000000000000000010011;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:237:14 */
-  assign n1596 = $signed(n1593) > $signed(45'b000000000000000000000011111111111111111111111);
+  assign n1653 = $signed(n1650) > $signed(45'b000000000000000000000011111111111111111111111);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:238:23 */
-  assign n1598 = n1597[23:0]; // extract
+  assign n1655 = n1654[23:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:239:17 */
-  assign n1600 = $signed(n1593) < $signed(45'b111111111111111111111100000000000000000000001);
+  assign n1657 = $signed(n1650) < $signed(45'b111111111111111111111100000000000000000000001);
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:240:31 */
-  assign n1602 = n1601[23:0]; // extract
+  assign n1659 = n1658[23:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:240:27 */
-  assign n1603 = -n1602;
+  assign n1660 = -n1659;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:242:21 */
-  assign n1604 = n1593[23:0]; // extract
+  assign n1661 = n1650[23:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:239:9 */
-  assign n1605 = n1600 ? n1603 : n1604;
+  assign n1662 = n1657 ? n1660 : n1661;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:237:9 */
-  assign n1606 = n1596 ? n1598 : n1605;
+  assign n1663 = n1653 ? n1655 : n1662;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:551:28 */
-  assign n1608 = {28'b0, ch2};  // uext
+  assign n1665 = {28'b0, ch2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:551:28 */
-  assign n1610 = n1608 == 32'b00000000000000000000000000001111;
+  assign n1667 = n1665 == 32'b00000000000000000000000000001111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:555:36 */
-  assign n1611 = {28'b0, ch2};  // uext
+  assign n1668 = {28'b0, ch2};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:555:36 */
-  assign n1613 = n1611 + 32'b00000000000000000000000000000001;
+  assign n1670 = n1668 + 32'b00000000000000000000000000000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:555:32 */
-  assign n1614 = n1613[3:0];  // trunc
+  assign n1671 = n1670[3:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:551:21 */
-  assign n1617 = n1610 ? 2'b00 : 2'b01;
+  assign n1674 = n1667 ? 2'b00 : 2'b01;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:551:21 */
-  assign n1618 = n1610 ? ch2 : n1614;
+  assign n1675 = n1667 ? ch2 : n1671;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:551:21 */
-  assign n1621 = n1610 ? 1'b1 : 1'b0;
+  assign n1678 = n1667 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:541:17 */
-  assign n1623 = st2 == 2'b10;
+  assign n1680 = st2 == 2'b10;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
-  assign n1624 = {n1623, n1547, n1438};
+  assign n1681 = {n1680, n1604, n1495};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1626 = rp2;
-      3'b010: n1626 = rp2;
-      3'b001: n1626 = n1426;
-      default: n1626 = 8'bX;
+    case (n1681)
+      3'b100: n1683 = rp2;
+      3'b010: n1683 = rp2;
+      3'b001: n1683 = n1483;
+      default: n1683 = 8'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1628 = n1617;
-      3'b010: n1628 = n1538;
-      3'b001: n1628 = n1428;
-      default: n1628 = 2'bX;
+    case (n1681)
+      3'b100: n1685 = n1674;
+      3'b010: n1685 = n1595;
+      3'b001: n1685 = n1485;
+      default: n1685 = 2'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1631 = 1'b0;
-      3'b010: n1631 = n1511;
-      3'b001: n1631 = n1430;
-      default: n1631 = 1'bX;
+    case (n1681)
+      3'b100: n1688 = 1'b0;
+      3'b010: n1688 = n1568;
+      3'b001: n1688 = n1487;
+      default: n1688 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1633 = cnt2;
-      3'b010: n1633 = n1542;
-      3'b001: n1633 = cnt2;
-      default: n1633 = 6'bX;
+    case (n1681)
+      3'b100: n1690 = cnt2;
+      3'b010: n1690 = n1599;
+      3'b001: n1690 = cnt2;
+      default: n1690 = 6'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1635 = n1618;
-      3'b010: n1635 = ch2;
-      3'b001: n1635 = n1432;
-      default: n1635 = 4'bX;
+    case (n1681)
+      3'b100: n1692 = n1675;
+      3'b010: n1692 = ch2;
+      3'b001: n1692 = n1489;
+      default: n1692 = 4'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1638 = 6'b000000;
-      3'b010: n1638 = n1512;
-      3'b001: n1638 = n1434;
-      default: n1638 = 6'bX;
+    case (n1681)
+      3'b100: n1695 = 6'b000000;
+      3'b010: n1695 = n1569;
+      3'b001: n1695 = n1491;
+      default: n1695 = 6'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1641 = 45'b000000000000000000000000000000000000000000000;
-      3'b010: n1641 = n1543;
-      3'b001: n1641 = n1436;
-      default: n1641 = 45'bX;
+    case (n1681)
+      3'b100: n1698 = 45'b000000000000000000000000000000000000000000000;
+      3'b010: n1698 = n1600;
+      3'b001: n1698 = n1493;
+      default: n1698 = 45'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1643 = a2_a;
-      3'b010: n1643 = n1513;
-      3'b001: n1643 = a2_a;
-      default: n1643 = 24'bX;
+    case (n1681)
+      3'b100: n1700 = a2_a;
+      3'b010: n1700 = n1570;
+      3'b001: n1700 = a2_a;
+      default: n1700 = 24'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1645 = a2_b;
-      3'b010: n1645 = n1514;
-      3'b001: n1645 = a2_b;
-      default: n1645 = 24'bX;
+    case (n1681)
+      3'b100: n1702 = a2_b;
+      3'b010: n1702 = n1571;
+      3'b001: n1702 = a2_b;
+      default: n1702 = 24'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1647 = cf2;
-      3'b010: n1647 = n1515;
-      3'b001: n1647 = cf2;
-      default: n1647 = 20'bX;
+    case (n1681)
+      3'b100: n1704 = cf2;
+      3'b010: n1704 = n1572;
+      3'b001: n1704 = cf2;
+      default: n1704 = 20'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1649 = mid2;
-      3'b010: n1649 = n1516;
-      3'b001: n1649 = mid2;
-      default: n1649 = 1'bX;
+    case (n1681)
+      3'b100: n1706 = mid2;
+      3'b010: n1706 = n1573;
+      3'b001: n1706 = mid2;
+      default: n1706 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1651 = n1898;
-      3'b010: n1651 = out_reg;
-      3'b001: n1651 = out_reg;
-      default: n1651 = 384'bX;
+    case (n1681)
+      3'b100: n1708 = n1955;
+      3'b010: n1708 = out_reg;
+      3'b001: n1708 = out_reg;
+      default: n1708 = 384'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1654 = n1621;
-      3'b010: n1654 = 1'b0;
-      3'b001: n1654 = 1'b0;
-      default: n1654 = 1'bX;
+    case (n1681)
+      3'b100: n1711 = n1678;
+      3'b010: n1711 = 1'b0;
+      3'b001: n1711 = 1'b0;
+      default: n1711 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:479:13 */
   always @*
-    case (n1624)
-      3'b100: n1657 = n1566;
-      3'b010: n1657 = sat2_r;
-      3'b001: n1657 = sat2_r;
-      default: n1657 = 1'bX;
+    case (n1681)
+      3'b100: n1714 = n1623;
+      3'b010: n1714 = sat2_r;
+      3'b001: n1714 = sat2_r;
+      default: n1714 = 1'bX;
     endcase
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
   always @(posedge clk or posedge rst)
     if (rst)
-      n1736 <= 5'b00000;
+      n1793 <= 5'b00000;
     else
-      n1736 <= n1036;
+      n1793 <= n1093;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
   always @(posedge clk or posedge rst)
     if (rst)
-      n1737 <= 8'b00000000;
+      n1794 <= 8'b00000000;
     else
-      n1737 <= n1288;
+      n1794 <= n1345;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
   always @(posedge clk or posedge rst)
     if (rst)
-      n1738 <= 5'b00000;
+      n1795 <= 5'b00000;
     else
-      n1738 <= n1290;
+      n1795 <= n1347;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
   always @(posedge clk or posedge rst)
     if (rst)
-      n1739 <= 8'b00000000;
+      n1796 <= 8'b00000000;
     else
-      n1739 <= n1626;
+      n1796 <= n1683;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1740 <= 1'b0;
-    else
-      n1740 <= n1037;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:442:9 */
-  assign n1741 = vld1 ? n1399 : ph2;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:442:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1742 <= 1'b0;
-    else
-      n1742 <= n1741;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:163:12 */
-  assign n1743 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:163:12 */
-  assign n1744 = valid_in & n1743;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  assign n1745 = n1744 ? data_in : in_reg;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  always @(posedge clk)
-    n1746 <= n1745;
-  initial
-    n1746 = 384'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1747 <= 1'b0;
-    else
-      n1747 <= n1040;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1748 <= 4'b0000;
-    else
-      n1748 <= n1042;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1749 <= 1'b0;
-    else
-      n1749 <= n1044;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1750 <= 9'b000000000;
-    else
-      n1750 <= n1046;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1751 <= 24'b000000000000000000000000;
-    else
-      n1751 <= n1047;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1752 <= 1'b0;
-    else
-      n1752 <= n1294;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1753 <= 12'b000000000000;
-    else
-      n1753 <= n1297;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1754 <= 24'b000000000000000000000000;
-    else
-      n1754 <= n1299;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1755 <= 2'b00;
-    else
-      n1755 <= n1301;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1756 <= 1'b0;
-    else
-      n1756 <= n1304;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1757 <= 6'b000000;
-    else
-      n1757 <= n1306;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1758 <= 4'b0000;
-    else
-      n1758 <= n1308;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1759 <= 4'b0000;
-    else
-      n1759 <= n1311;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1760 <= 45'b000000000000000000000000000000000000000000000;
-    else
-      n1760 <= n1314;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:181:12 */
-  assign n1761 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  assign n1762 = n1761 ? n1316 : a1_a;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk)
-    n1763 <= n1762;
-  initial
-    n1763 = 24'b000000000000000000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:181:18 */
-  assign n1764 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  assign n1765 = n1764 ? n1318 : a1_b;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk)
-    n1766 <= n1765;
-  initial
-    n1766 = 24'b000000000000000000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:182:12 */
-  assign n1767 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  assign n1768 = n1767 ? n1320 : cf1;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk)
-    n1769 <= n1768;
-  initial
-    n1769 = 20'b00000000000000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:183:12 */
-  assign n1770 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  assign n1771 = n1770 ? n1322 : mid1;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk)
-    n1772 <= n1771;
-  initial
-    n1772 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1773 <= 1'b0;
-    else
-      n1773 <= n1325;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1774 <= 1'b0;
-    else
-      n1774 <= n1049;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1775 <= 2'b00;
-    else
-      n1775 <= n1628;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1776 <= 1'b0;
-    else
-      n1776 <= n1631;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1777 <= 6'b000000;
-    else
-      n1777 <= n1633;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1778 <= 4'b0000;
-    else
-      n1778 <= n1635;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1779 <= 6'b000000;
-    else
-      n1779 <= n1638;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1780 <= 45'b000000000000000000000000000000000000000000000;
-    else
-      n1780 <= n1641;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:195:12 */
-  assign n1781 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  assign n1782 = n1781 ? n1643 : a2_a;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk)
-    n1783 <= n1782;
-  initial
-    n1783 = 24'b000000000000000000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:195:18 */
-  assign n1784 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  assign n1785 = n1784 ? n1645 : a2_b;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk)
-    n1786 <= n1785;
-  initial
-    n1786 = 24'b000000000000000000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:196:12 */
-  assign n1787 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  assign n1788 = n1787 ? n1647 : cf2;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk)
-    n1789 <= n1788;
-  initial
-    n1789 = 20'b00000000000000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:197:12 */
-  assign n1790 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  assign n1791 = n1790 ? n1649 : mid2;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk)
-    n1792 <= n1791;
-  initial
-    n1792 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:442:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1793 <= 1'b0;
-    else
-      n1793 <= n1402;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:200:12 */
-  assign n1794 = ~rst;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  assign n1795 = n1794 ? n1651 : out_reg;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
-  always @(posedge clk)
-    n1796 <= n1795;
-  initial
-    n1796 = 384'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
   always @(posedge clk or posedge rst)
     if (rst)
       n1797 <= 1'b0;
     else
-      n1797 <= n1654;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n1798 <= 1'b0;
-    else
-      n1798 <= n1328;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+      n1797 <= n1094;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:442:9 */
+  assign n1798 = vld1 ? n1456 : ph2;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:442:9 */
   always @(posedge clk or posedge rst)
     if (rst)
       n1799 <= 1'b0;
     else
-      n1799 <= n1657;
+      n1799 <= n1798;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:163:12 */
+  assign n1800 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:163:12 */
+  assign n1801 = valid_in & n1800;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
+  assign n1802 = n1801 ? data_in : in_reg;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
+  always @(posedge clk)
+    n1803 <= n1802;
+  initial
+    n1803 = 384'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1804 <= 1'b0;
+    else
+      n1804 <= n1097;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1805 <= 4'b0000;
+    else
+      n1805 <= n1099;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1806 <= 1'b0;
+    else
+      n1806 <= n1101;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1807 <= 9'b000000000;
+    else
+      n1807 <= n1103;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1808 <= 24'b000000000000000000000000;
+    else
+      n1808 <= n1104;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1809 <= 1'b0;
+    else
+      n1809 <= n1351;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1810 <= 12'b000000000000;
+    else
+      n1810 <= n1354;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1811 <= 24'b000000000000000000000000;
+    else
+      n1811 <= n1356;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1812 <= 2'b00;
+    else
+      n1812 <= n1358;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1813 <= 1'b0;
+    else
+      n1813 <= n1361;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1814 <= 6'b000000;
+    else
+      n1814 <= n1363;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1815 <= 4'b0000;
+    else
+      n1815 <= n1365;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1816 <= 4'b0000;
+    else
+      n1816 <= n1368;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1817 <= 45'b000000000000000000000000000000000000000000000;
+    else
+      n1817 <= n1371;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:181:12 */
+  assign n1818 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  assign n1819 = n1818 ? n1373 : a1_a;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk)
+    n1820 <= n1819;
+  initial
+    n1820 = 24'b000000000000000000000000;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:181:18 */
+  assign n1821 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  assign n1822 = n1821 ? n1375 : a1_b;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk)
+    n1823 <= n1822;
+  initial
+    n1823 = 24'b000000000000000000000000;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:182:12 */
+  assign n1824 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  assign n1825 = n1824 ? n1377 : cf1;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk)
+    n1826 <= n1825;
+  initial
+    n1826 = 20'b00000000000000000000;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:183:12 */
+  assign n1827 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  assign n1828 = n1827 ? n1379 : mid1;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk)
+    n1829 <= n1828;
+  initial
+    n1829 = 1'b0;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1830 <= 1'b0;
+    else
+      n1830 <= n1382;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:281:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1831 <= 1'b0;
+    else
+      n1831 <= n1106;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1832 <= 2'b00;
+    else
+      n1832 <= n1685;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1833 <= 1'b0;
+    else
+      n1833 <= n1688;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1834 <= 6'b000000;
+    else
+      n1834 <= n1690;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1835 <= 4'b0000;
+    else
+      n1835 <= n1692;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1836 <= 6'b000000;
+    else
+      n1836 <= n1695;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1837 <= 45'b000000000000000000000000000000000000000000000;
+    else
+      n1837 <= n1698;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:195:12 */
+  assign n1838 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  assign n1839 = n1838 ? n1700 : a2_a;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk)
+    n1840 <= n1839;
+  initial
+    n1840 = 24'b000000000000000000000000;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:195:18 */
+  assign n1841 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  assign n1842 = n1841 ? n1702 : a2_b;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk)
+    n1843 <= n1842;
+  initial
+    n1843 = 24'b000000000000000000000000;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:196:12 */
+  assign n1844 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  assign n1845 = n1844 ? n1704 : cf2;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk)
+    n1846 <= n1845;
+  initial
+    n1846 = 20'b00000000000000000000;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:197:12 */
+  assign n1847 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  assign n1848 = n1847 ? n1706 : mid2;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk)
+    n1849 <= n1848;
+  initial
+    n1849 = 1'b0;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:442:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1850 <= 1'b0;
+    else
+      n1850 <= n1459;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:200:12 */
+  assign n1851 = ~rst;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  assign n1852 = n1851 ? n1708 : out_reg;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk)
+    n1853 <= n1852;
+  initial
+    n1853 = 384'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1854 <= 1'b0;
+    else
+      n1854 <= n1711;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:343:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1855 <= 1'b0;
+    else
+      n1855 <= n1385;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:476:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n1856 <= 1'b0;
+    else
+      n1856 <= n1714;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:76 */
-  reg [31:0] n1800[14:0] ; // memory
+  reg [31:0] n1857[14:0] ; // memory
   initial begin
-    n1800[14] = 32'b00000000000000000000000000011010;
-    n1800[13] = 32'b00000000000000000000000000011000;
-    n1800[12] = 32'b00000000000000000000000000010110;
-    n1800[11] = 32'b00000000000000000000000000010100;
-    n1800[10] = 32'b00000000000000000000000000010010;
-    n1800[9] = 32'b00000000000000000000000000010000;
-    n1800[8] = 32'b00000000000000000000000000001110;
-    n1800[7] = 32'b00000000000000000000000000001101;
-    n1800[6] = 32'b00000000000000000000000000001100;
-    n1800[5] = 32'b00000000000000000000000000001010;
-    n1800[4] = 32'b00000000000000000000000000001000;
-    n1800[3] = 32'b00000000000000000000000000000110;
-    n1800[2] = 32'b00000000000000000000000000000100;
-    n1800[1] = 32'b00000000000000000000000000000010;
-    n1800[0] = 32'b00000000000000000000000000000000;
+    n1857[14] = 32'b00000000000000000000000000011010;
+    n1857[13] = 32'b00000000000000000000000000011000;
+    n1857[12] = 32'b00000000000000000000000000010110;
+    n1857[11] = 32'b00000000000000000000000000010100;
+    n1857[10] = 32'b00000000000000000000000000010010;
+    n1857[9] = 32'b00000000000000000000000000010000;
+    n1857[8] = 32'b00000000000000000000000000001110;
+    n1857[7] = 32'b00000000000000000000000000001101;
+    n1857[6] = 32'b00000000000000000000000000001100;
+    n1857[5] = 32'b00000000000000000000000000001010;
+    n1857[4] = 32'b00000000000000000000000000001000;
+    n1857[3] = 32'b00000000000000000000000000000110;
+    n1857[2] = 32'b00000000000000000000000000000100;
+    n1857[1] = 32'b00000000000000000000000000000010;
+    n1857[0] = 32'b00000000000000000000000000000000;
     end
-  assign n1802 = n1800[tap1];
-  assign n1803 = n1800[tap1];
-  assign n1804 = n1800[tap1];
+  assign n1859 = n1857[tap1];
+  assign n1860 = n1857[tap1];
+  assign n1861 = n1857[tap1];
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:373:35 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:369:85 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:368:76 */
@@ -2226,7 +2226,7 @@ module decimator
     ram1_a[1] = 24'b000000000000000000000000;
     ram1_a[0] = 24'b000000000000000000000000;
     end
-  assign n1806 = ram1_a[n1148];
+  assign n1863 = ram1_a[n1205];
   always @(posedge clk)
     if (wr1_en)
       ram1_a[wr1_addr] <= wr1_data;
@@ -2748,127 +2748,127 @@ module decimator
     ram1_b[1] = 24'b000000000000000000000000;
     ram1_b[0] = 24'b000000000000000000000000;
     end
-  assign n1809 = ram1_b[n1153];
+  assign n1866 = ram1_b[n1210];
   always @(posedge clk)
     if (wr1_en)
       ram1_b[wr1_addr] <= wr1_data;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:371:47 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:315:24 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:372:41 */
-  reg [19:0] n1811[14:0] ; // memory
+  reg [19:0] n1868[14:0] ; // memory
   initial begin
-    n1811[14] = 20'b00000000000000000100;
-    n1811[13] = 20'b11111111111100001001;
-    n1811[12] = 20'b00000000100000000100;
-    n1811[11] = 20'b11111101101111111001;
-    n1811[10] = 20'b00000111010010010011;
-    n1811[9] = 20'b11101011100001111011;
-    n1811[8] = 20'b01001110111111101000;
-    n1811[7] = 20'b01111111111111111111;
-    n1811[6] = 20'b01001110111111101000;
-    n1811[5] = 20'b11101011100001111011;
-    n1811[4] = 20'b00000111010010010011;
-    n1811[3] = 20'b11111101101111111001;
-    n1811[2] = 20'b00000000100000000100;
-    n1811[1] = 20'b11111111111100001001;
-    n1811[0] = 20'b00000000000000000100;
+    n1868[14] = 20'b00000000000000000100;
+    n1868[13] = 20'b11111111111100001001;
+    n1868[12] = 20'b00000000100000000100;
+    n1868[11] = 20'b11111101101111111001;
+    n1868[10] = 20'b00000111010010010011;
+    n1868[9] = 20'b11101011100001111011;
+    n1868[8] = 20'b01001110111111101000;
+    n1868[7] = 20'b01111111111111111111;
+    n1868[6] = 20'b01001110111111101000;
+    n1868[5] = 20'b11101011100001111011;
+    n1868[4] = 20'b00000111010010010011;
+    n1868[3] = 20'b11111101101111111001;
+    n1868[2] = 20'b00000000100000000100;
+    n1868[1] = 20'b11111111111100001001;
+    n1868[0] = 20'b00000000000000000100;
     end
-  assign n1813 = n1811[tap1];
+  assign n1870 = n1868[tap1];
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:372:41 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:502:56 */
-  reg [31:0] n1814[86:0] ; // memory
+  reg [31:0] n1871[86:0] ; // memory
   initial begin
-    n1814[86] = 32'b00000000000000000000000010101010;
-    n1814[85] = 32'b00000000000000000000000010101000;
-    n1814[84] = 32'b00000000000000000000000010100110;
-    n1814[83] = 32'b00000000000000000000000010100100;
-    n1814[82] = 32'b00000000000000000000000010100010;
-    n1814[81] = 32'b00000000000000000000000010100000;
-    n1814[80] = 32'b00000000000000000000000010011110;
-    n1814[79] = 32'b00000000000000000000000010011100;
-    n1814[78] = 32'b00000000000000000000000010011010;
-    n1814[77] = 32'b00000000000000000000000010011000;
-    n1814[76] = 32'b00000000000000000000000010010110;
-    n1814[75] = 32'b00000000000000000000000010010100;
-    n1814[74] = 32'b00000000000000000000000010010010;
-    n1814[73] = 32'b00000000000000000000000010010000;
-    n1814[72] = 32'b00000000000000000000000010001110;
-    n1814[71] = 32'b00000000000000000000000010001100;
-    n1814[70] = 32'b00000000000000000000000010001010;
-    n1814[69] = 32'b00000000000000000000000010001000;
-    n1814[68] = 32'b00000000000000000000000010000110;
-    n1814[67] = 32'b00000000000000000000000010000100;
-    n1814[66] = 32'b00000000000000000000000010000010;
-    n1814[65] = 32'b00000000000000000000000010000000;
-    n1814[64] = 32'b00000000000000000000000001111110;
-    n1814[63] = 32'b00000000000000000000000001111100;
-    n1814[62] = 32'b00000000000000000000000001111010;
-    n1814[61] = 32'b00000000000000000000000001111000;
-    n1814[60] = 32'b00000000000000000000000001110110;
-    n1814[59] = 32'b00000000000000000000000001110100;
-    n1814[58] = 32'b00000000000000000000000001110010;
-    n1814[57] = 32'b00000000000000000000000001110000;
-    n1814[56] = 32'b00000000000000000000000001101110;
-    n1814[55] = 32'b00000000000000000000000001101100;
-    n1814[54] = 32'b00000000000000000000000001101010;
-    n1814[53] = 32'b00000000000000000000000001101000;
-    n1814[52] = 32'b00000000000000000000000001100110;
-    n1814[51] = 32'b00000000000000000000000001100100;
-    n1814[50] = 32'b00000000000000000000000001100010;
-    n1814[49] = 32'b00000000000000000000000001100000;
-    n1814[48] = 32'b00000000000000000000000001011110;
-    n1814[47] = 32'b00000000000000000000000001011100;
-    n1814[46] = 32'b00000000000000000000000001011010;
-    n1814[45] = 32'b00000000000000000000000001011000;
-    n1814[44] = 32'b00000000000000000000000001010110;
-    n1814[43] = 32'b00000000000000000000000001010101;
-    n1814[42] = 32'b00000000000000000000000001010100;
-    n1814[41] = 32'b00000000000000000000000001010010;
-    n1814[40] = 32'b00000000000000000000000001010000;
-    n1814[39] = 32'b00000000000000000000000001001110;
-    n1814[38] = 32'b00000000000000000000000001001100;
-    n1814[37] = 32'b00000000000000000000000001001010;
-    n1814[36] = 32'b00000000000000000000000001001000;
-    n1814[35] = 32'b00000000000000000000000001000110;
-    n1814[34] = 32'b00000000000000000000000001000100;
-    n1814[33] = 32'b00000000000000000000000001000010;
-    n1814[32] = 32'b00000000000000000000000001000000;
-    n1814[31] = 32'b00000000000000000000000000111110;
-    n1814[30] = 32'b00000000000000000000000000111100;
-    n1814[29] = 32'b00000000000000000000000000111010;
-    n1814[28] = 32'b00000000000000000000000000111000;
-    n1814[27] = 32'b00000000000000000000000000110110;
-    n1814[26] = 32'b00000000000000000000000000110100;
-    n1814[25] = 32'b00000000000000000000000000110010;
-    n1814[24] = 32'b00000000000000000000000000110000;
-    n1814[23] = 32'b00000000000000000000000000101110;
-    n1814[22] = 32'b00000000000000000000000000101100;
-    n1814[21] = 32'b00000000000000000000000000101010;
-    n1814[20] = 32'b00000000000000000000000000101000;
-    n1814[19] = 32'b00000000000000000000000000100110;
-    n1814[18] = 32'b00000000000000000000000000100100;
-    n1814[17] = 32'b00000000000000000000000000100010;
-    n1814[16] = 32'b00000000000000000000000000100000;
-    n1814[15] = 32'b00000000000000000000000000011110;
-    n1814[14] = 32'b00000000000000000000000000011100;
-    n1814[13] = 32'b00000000000000000000000000011010;
-    n1814[12] = 32'b00000000000000000000000000011000;
-    n1814[11] = 32'b00000000000000000000000000010110;
-    n1814[10] = 32'b00000000000000000000000000010100;
-    n1814[9] = 32'b00000000000000000000000000010010;
-    n1814[8] = 32'b00000000000000000000000000010000;
-    n1814[7] = 32'b00000000000000000000000000001110;
-    n1814[6] = 32'b00000000000000000000000000001100;
-    n1814[5] = 32'b00000000000000000000000000001010;
-    n1814[4] = 32'b00000000000000000000000000001000;
-    n1814[3] = 32'b00000000000000000000000000000110;
-    n1814[2] = 32'b00000000000000000000000000000100;
-    n1814[1] = 32'b00000000000000000000000000000010;
-    n1814[0] = 32'b00000000000000000000000000000000;
+    n1871[86] = 32'b00000000000000000000000010101010;
+    n1871[85] = 32'b00000000000000000000000010101000;
+    n1871[84] = 32'b00000000000000000000000010100110;
+    n1871[83] = 32'b00000000000000000000000010100100;
+    n1871[82] = 32'b00000000000000000000000010100010;
+    n1871[81] = 32'b00000000000000000000000010100000;
+    n1871[80] = 32'b00000000000000000000000010011110;
+    n1871[79] = 32'b00000000000000000000000010011100;
+    n1871[78] = 32'b00000000000000000000000010011010;
+    n1871[77] = 32'b00000000000000000000000010011000;
+    n1871[76] = 32'b00000000000000000000000010010110;
+    n1871[75] = 32'b00000000000000000000000010010100;
+    n1871[74] = 32'b00000000000000000000000010010010;
+    n1871[73] = 32'b00000000000000000000000010010000;
+    n1871[72] = 32'b00000000000000000000000010001110;
+    n1871[71] = 32'b00000000000000000000000010001100;
+    n1871[70] = 32'b00000000000000000000000010001010;
+    n1871[69] = 32'b00000000000000000000000010001000;
+    n1871[68] = 32'b00000000000000000000000010000110;
+    n1871[67] = 32'b00000000000000000000000010000100;
+    n1871[66] = 32'b00000000000000000000000010000010;
+    n1871[65] = 32'b00000000000000000000000010000000;
+    n1871[64] = 32'b00000000000000000000000001111110;
+    n1871[63] = 32'b00000000000000000000000001111100;
+    n1871[62] = 32'b00000000000000000000000001111010;
+    n1871[61] = 32'b00000000000000000000000001111000;
+    n1871[60] = 32'b00000000000000000000000001110110;
+    n1871[59] = 32'b00000000000000000000000001110100;
+    n1871[58] = 32'b00000000000000000000000001110010;
+    n1871[57] = 32'b00000000000000000000000001110000;
+    n1871[56] = 32'b00000000000000000000000001101110;
+    n1871[55] = 32'b00000000000000000000000001101100;
+    n1871[54] = 32'b00000000000000000000000001101010;
+    n1871[53] = 32'b00000000000000000000000001101000;
+    n1871[52] = 32'b00000000000000000000000001100110;
+    n1871[51] = 32'b00000000000000000000000001100100;
+    n1871[50] = 32'b00000000000000000000000001100010;
+    n1871[49] = 32'b00000000000000000000000001100000;
+    n1871[48] = 32'b00000000000000000000000001011110;
+    n1871[47] = 32'b00000000000000000000000001011100;
+    n1871[46] = 32'b00000000000000000000000001011010;
+    n1871[45] = 32'b00000000000000000000000001011000;
+    n1871[44] = 32'b00000000000000000000000001010110;
+    n1871[43] = 32'b00000000000000000000000001010101;
+    n1871[42] = 32'b00000000000000000000000001010100;
+    n1871[41] = 32'b00000000000000000000000001010010;
+    n1871[40] = 32'b00000000000000000000000001010000;
+    n1871[39] = 32'b00000000000000000000000001001110;
+    n1871[38] = 32'b00000000000000000000000001001100;
+    n1871[37] = 32'b00000000000000000000000001001010;
+    n1871[36] = 32'b00000000000000000000000001001000;
+    n1871[35] = 32'b00000000000000000000000001000110;
+    n1871[34] = 32'b00000000000000000000000001000100;
+    n1871[33] = 32'b00000000000000000000000001000010;
+    n1871[32] = 32'b00000000000000000000000001000000;
+    n1871[31] = 32'b00000000000000000000000000111110;
+    n1871[30] = 32'b00000000000000000000000000111100;
+    n1871[29] = 32'b00000000000000000000000000111010;
+    n1871[28] = 32'b00000000000000000000000000111000;
+    n1871[27] = 32'b00000000000000000000000000110110;
+    n1871[26] = 32'b00000000000000000000000000110100;
+    n1871[25] = 32'b00000000000000000000000000110010;
+    n1871[24] = 32'b00000000000000000000000000110000;
+    n1871[23] = 32'b00000000000000000000000000101110;
+    n1871[22] = 32'b00000000000000000000000000101100;
+    n1871[21] = 32'b00000000000000000000000000101010;
+    n1871[20] = 32'b00000000000000000000000000101000;
+    n1871[19] = 32'b00000000000000000000000000100110;
+    n1871[18] = 32'b00000000000000000000000000100100;
+    n1871[17] = 32'b00000000000000000000000000100010;
+    n1871[16] = 32'b00000000000000000000000000100000;
+    n1871[15] = 32'b00000000000000000000000000011110;
+    n1871[14] = 32'b00000000000000000000000000011100;
+    n1871[13] = 32'b00000000000000000000000000011010;
+    n1871[12] = 32'b00000000000000000000000000011000;
+    n1871[11] = 32'b00000000000000000000000000010110;
+    n1871[10] = 32'b00000000000000000000000000010100;
+    n1871[9] = 32'b00000000000000000000000000010010;
+    n1871[8] = 32'b00000000000000000000000000010000;
+    n1871[7] = 32'b00000000000000000000000000001110;
+    n1871[6] = 32'b00000000000000000000000000001100;
+    n1871[5] = 32'b00000000000000000000000000001010;
+    n1871[4] = 32'b00000000000000000000000000001000;
+    n1871[3] = 32'b00000000000000000000000000000110;
+    n1871[2] = 32'b00000000000000000000000000000100;
+    n1871[1] = 32'b00000000000000000000000000000010;
+    n1871[0] = 32'b00000000000000000000000000000000;
     end
-  assign n1816 = n1814[n1495];
-  assign n1817 = n1814[n1453];
-  assign n1818 = n1814[n1444];
+  assign n1873 = n1871[n1552];
+  assign n1874 = n1871[n1510];
+  assign n1875 = n1871[n1501];
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:511:35 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:503:66 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:502:56 */
@@ -5612,8 +5612,8 @@ module decimator
     ram2[1] = 24'b000000000000000000000000;
     ram2[0] = 24'b000000000000000000000000;
     end
-  assign n1820 = ram2[n1484];
-  assign n1821 = ram2[n1479];
+  assign n1877 = ram2[n1541];
+  assign n1878 = ram2[n1536];
   always @(posedge clk)
     if (wr2_en)
       ram2[wr2_addr] <= wr2_data;
@@ -5621,240 +5621,240 @@ module decimator
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:508:45 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:568:22 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:510:41 */
-  reg [19:0] n1823[86:0] ; // memory
+  reg [19:0] n1880[86:0] ; // memory
   initial begin
-    n1823[86] = 20'b00000000000000000001;
-    n1823[85] = 20'b11111111111111111110;
-    n1823[84] = 20'b00000000000000000100;
-    n1823[83] = 20'b11111111111111111001;
-    n1823[82] = 20'b00000000000000001100;
-    n1823[81] = 20'b11111111111111101101;
-    n1823[80] = 20'b00000000000000011110;
-    n1823[79] = 20'b11111111111111010011;
-    n1823[78] = 20'b00000000000001000010;
-    n1823[77] = 20'b11111111111110100011;
-    n1823[76] = 20'b00000000000010000001;
-    n1823[75] = 20'b11111111111101010001;
-    n1823[74] = 20'b00000000000011101010;
-    n1823[73] = 20'b11111111111011001100;
-    n1823[72] = 20'b00000000000110001111;
-    n1823[71] = 20'b11111111111000000001;
-    n1823[70] = 20'b00000000001010001000;
-    n1823[69] = 20'b11111111110011010011;
-    n1823[68] = 20'b00000000001111110011;
-    n1823[67] = 20'b11111111101100100011;
-    n1823[66] = 20'b00000000010111110010;
-    n1823[65] = 20'b11111111100011001001;
-    n1823[64] = 20'b00000000100010110011;
-    n1823[63] = 20'b11111111010110010100;
-    n1823[62] = 20'b00000000110001101011;
-    n1823[61] = 20'b11111111000101000110;
-    n1823[60] = 20'b00000001000101100011;
-    n1823[59] = 20'b11111110101110001101;
-    n1823[58] = 20'b00000001011111111100;
-    n1823[57] = 20'b11111110001111101110;
-    n1823[56] = 20'b00000010000011010000;
-    n1823[55] = 20'b11111101100110100111;
-    n1823[54] = 20'b00000010110011011110;
-    n1823[53] = 20'b11111100101101011101;
-    n1823[52] = 20'b00000011111000001110;
-    n1823[51] = 20'b11111011011001000100;
-    n1823[50] = 20'b00000101100010100111;
-    n1823[49] = 20'b11111001001101111010;
-    n1823[48] = 20'b00001000100010010011;
-    n1823[47] = 20'b11110100110001000011;
-    n1823[46] = 20'b00010000000000010001;
-    n1823[45] = 20'b11100101000000111011;
-    n1823[44] = 20'b01010001011011011001;
-    n1823[43] = 20'b01111111111111111111;
-    n1823[42] = 20'b01010001011011011001;
-    n1823[41] = 20'b11100101000000111011;
-    n1823[40] = 20'b00010000000000010001;
-    n1823[39] = 20'b11110100110001000011;
-    n1823[38] = 20'b00001000100010010011;
-    n1823[37] = 20'b11111001001101111010;
-    n1823[36] = 20'b00000101100010100111;
-    n1823[35] = 20'b11111011011001000100;
-    n1823[34] = 20'b00000011111000001110;
-    n1823[33] = 20'b11111100101101011101;
-    n1823[32] = 20'b00000010110011011110;
-    n1823[31] = 20'b11111101100110100111;
-    n1823[30] = 20'b00000010000011010000;
-    n1823[29] = 20'b11111110001111101110;
-    n1823[28] = 20'b00000001011111111100;
-    n1823[27] = 20'b11111110101110001101;
-    n1823[26] = 20'b00000001000101100011;
-    n1823[25] = 20'b11111111000101000110;
-    n1823[24] = 20'b00000000110001101011;
-    n1823[23] = 20'b11111111010110010100;
-    n1823[22] = 20'b00000000100010110011;
-    n1823[21] = 20'b11111111100011001001;
-    n1823[20] = 20'b00000000010111110010;
-    n1823[19] = 20'b11111111101100100011;
-    n1823[18] = 20'b00000000001111110011;
-    n1823[17] = 20'b11111111110011010011;
-    n1823[16] = 20'b00000000001010001000;
-    n1823[15] = 20'b11111111111000000001;
-    n1823[14] = 20'b00000000000110001111;
-    n1823[13] = 20'b11111111111011001100;
-    n1823[12] = 20'b00000000000011101010;
-    n1823[11] = 20'b11111111111101010001;
-    n1823[10] = 20'b00000000000010000001;
-    n1823[9] = 20'b11111111111110100011;
-    n1823[8] = 20'b00000000000001000010;
-    n1823[7] = 20'b11111111111111010011;
-    n1823[6] = 20'b00000000000000011110;
-    n1823[5] = 20'b11111111111111101101;
-    n1823[4] = 20'b00000000000000001100;
-    n1823[3] = 20'b11111111111111111001;
-    n1823[2] = 20'b00000000000000000100;
-    n1823[1] = 20'b11111111111111111110;
-    n1823[0] = 20'b00000000000000000001;
+    n1880[86] = 20'b00000000000000000001;
+    n1880[85] = 20'b11111111111111111110;
+    n1880[84] = 20'b00000000000000000100;
+    n1880[83] = 20'b11111111111111111001;
+    n1880[82] = 20'b00000000000000001100;
+    n1880[81] = 20'b11111111111111101101;
+    n1880[80] = 20'b00000000000000011110;
+    n1880[79] = 20'b11111111111111010011;
+    n1880[78] = 20'b00000000000001000010;
+    n1880[77] = 20'b11111111111110100011;
+    n1880[76] = 20'b00000000000010000001;
+    n1880[75] = 20'b11111111111101010001;
+    n1880[74] = 20'b00000000000011101010;
+    n1880[73] = 20'b11111111111011001100;
+    n1880[72] = 20'b00000000000110001111;
+    n1880[71] = 20'b11111111111000000001;
+    n1880[70] = 20'b00000000001010001000;
+    n1880[69] = 20'b11111111110011010011;
+    n1880[68] = 20'b00000000001111110011;
+    n1880[67] = 20'b11111111101100100011;
+    n1880[66] = 20'b00000000010111110010;
+    n1880[65] = 20'b11111111100011001001;
+    n1880[64] = 20'b00000000100010110011;
+    n1880[63] = 20'b11111111010110010100;
+    n1880[62] = 20'b00000000110001101011;
+    n1880[61] = 20'b11111111000101000110;
+    n1880[60] = 20'b00000001000101100011;
+    n1880[59] = 20'b11111110101110001101;
+    n1880[58] = 20'b00000001011111111100;
+    n1880[57] = 20'b11111110001111101110;
+    n1880[56] = 20'b00000010000011010000;
+    n1880[55] = 20'b11111101100110100111;
+    n1880[54] = 20'b00000010110011011110;
+    n1880[53] = 20'b11111100101101011101;
+    n1880[52] = 20'b00000011111000001110;
+    n1880[51] = 20'b11111011011001000100;
+    n1880[50] = 20'b00000101100010100111;
+    n1880[49] = 20'b11111001001101111010;
+    n1880[48] = 20'b00001000100010010011;
+    n1880[47] = 20'b11110100110001000011;
+    n1880[46] = 20'b00010000000000010001;
+    n1880[45] = 20'b11100101000000111011;
+    n1880[44] = 20'b01010001011011011001;
+    n1880[43] = 20'b01111111111111111111;
+    n1880[42] = 20'b01010001011011011001;
+    n1880[41] = 20'b11100101000000111011;
+    n1880[40] = 20'b00010000000000010001;
+    n1880[39] = 20'b11110100110001000011;
+    n1880[38] = 20'b00001000100010010011;
+    n1880[37] = 20'b11111001001101111010;
+    n1880[36] = 20'b00000101100010100111;
+    n1880[35] = 20'b11111011011001000100;
+    n1880[34] = 20'b00000011111000001110;
+    n1880[33] = 20'b11111100101101011101;
+    n1880[32] = 20'b00000010110011011110;
+    n1880[31] = 20'b11111101100110100111;
+    n1880[30] = 20'b00000010000011010000;
+    n1880[29] = 20'b11111110001111101110;
+    n1880[28] = 20'b00000001011111111100;
+    n1880[27] = 20'b11111110101110001101;
+    n1880[26] = 20'b00000001000101100011;
+    n1880[25] = 20'b11111111000101000110;
+    n1880[24] = 20'b00000000110001101011;
+    n1880[23] = 20'b11111111010110010100;
+    n1880[22] = 20'b00000000100010110011;
+    n1880[21] = 20'b11111111100011001001;
+    n1880[20] = 20'b00000000010111110010;
+    n1880[19] = 20'b11111111101100100011;
+    n1880[18] = 20'b00000000001111110011;
+    n1880[17] = 20'b11111111110011010011;
+    n1880[16] = 20'b00000000001010001000;
+    n1880[15] = 20'b11111111111000000001;
+    n1880[14] = 20'b00000000000110001111;
+    n1880[13] = 20'b11111111111011001100;
+    n1880[12] = 20'b00000000000011101010;
+    n1880[11] = 20'b11111111111101010001;
+    n1880[10] = 20'b00000000000010000001;
+    n1880[9] = 20'b11111111111110100011;
+    n1880[8] = 20'b00000000000001000010;
+    n1880[7] = 20'b11111111111111010011;
+    n1880[6] = 20'b00000000000000011110;
+    n1880[5] = 20'b11111111111111101101;
+    n1880[4] = 20'b00000000000000001100;
+    n1880[3] = 20'b11111111111111111001;
+    n1880[2] = 20'b00000000000000000100;
+    n1880[1] = 20'b11111111111111111110;
+    n1880[0] = 20'b00000000000000000001;
     end
-  assign n1825 = n1823[n1489];
+  assign n1882 = n1880[n1546];
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:510:41 */
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:292:35 */
-  assign n1827 = {11904'bX, in_reg};
+  assign n1884 = {11904'bX, in_reg};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:292:35 */
-  assign n1828 = n1827[n1002 * 24 +: 24]; //(Bmux)
+  assign n1885 = n1884[n1059 * 24 +: 24]; //(Bmux)
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:28 */
-  assign n1829 = n1581[3:0];  // trunc
+  assign n1886 = n1638[3:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1830 = n1829[3]; // extract
+  assign n1887 = n1886[3]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1831 = ~n1830;
+  assign n1888 = ~n1887;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1832 = n1829[2]; // extract
+  assign n1889 = n1886[2]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1833 = ~n1832;
+  assign n1890 = ~n1889;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1834 = n1831 & n1833;
+  assign n1891 = n1888 & n1890;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1835 = n1831 & n1832;
+  assign n1892 = n1888 & n1889;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1836 = n1830 & n1833;
+  assign n1893 = n1887 & n1890;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1837 = n1830 & n1832;
+  assign n1894 = n1887 & n1889;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1838 = n1829[1]; // extract
+  assign n1895 = n1886[1]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1839 = ~n1838;
+  assign n1896 = ~n1895;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1840 = n1834 & n1839;
+  assign n1897 = n1891 & n1896;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1841 = n1834 & n1838;
+  assign n1898 = n1891 & n1895;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1842 = n1835 & n1839;
+  assign n1899 = n1892 & n1896;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1843 = n1835 & n1838;
+  assign n1900 = n1892 & n1895;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1844 = n1836 & n1839;
+  assign n1901 = n1893 & n1896;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1845 = n1836 & n1838;
+  assign n1902 = n1893 & n1895;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1846 = n1837 & n1839;
+  assign n1903 = n1894 & n1896;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1847 = n1837 & n1838;
+  assign n1904 = n1894 & n1895;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1848 = n1829[0]; // extract
+  assign n1905 = n1886[0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1849 = ~n1848;
+  assign n1906 = ~n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1850 = n1840 & n1849;
+  assign n1907 = n1897 & n1906;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1851 = n1840 & n1848;
+  assign n1908 = n1897 & n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1852 = n1841 & n1849;
+  assign n1909 = n1898 & n1906;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1853 = n1841 & n1848;
+  assign n1910 = n1898 & n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1854 = n1842 & n1849;
+  assign n1911 = n1899 & n1906;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1855 = n1842 & n1848;
+  assign n1912 = n1899 & n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1856 = n1843 & n1849;
+  assign n1913 = n1900 & n1906;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1857 = n1843 & n1848;
+  assign n1914 = n1900 & n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1858 = n1844 & n1849;
+  assign n1915 = n1901 & n1906;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1859 = n1844 & n1848;
+  assign n1916 = n1901 & n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1860 = n1845 & n1849;
+  assign n1917 = n1902 & n1906;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1861 = n1845 & n1848;
+  assign n1918 = n1902 & n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1862 = n1846 & n1849;
+  assign n1919 = n1903 & n1906;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1863 = n1846 & n1848;
+  assign n1920 = n1903 & n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1864 = n1847 & n1849;
+  assign n1921 = n1904 & n1906;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1865 = n1847 & n1848;
+  assign n1922 = n1904 & n1905;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1866 = out_reg[23:0]; // extract
+  assign n1923 = out_reg[23:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1867 = n1850 ? n1606 : n1866;
+  assign n1924 = n1907 ? n1663 : n1923;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1868 = out_reg[47:24]; // extract
+  assign n1925 = out_reg[47:24]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1869 = n1851 ? n1606 : n1868;
+  assign n1926 = n1908 ? n1663 : n1925;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1870 = out_reg[71:48]; // extract
+  assign n1927 = out_reg[71:48]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1871 = n1852 ? n1606 : n1870;
+  assign n1928 = n1909 ? n1663 : n1927;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1872 = out_reg[95:72]; // extract
+  assign n1929 = out_reg[95:72]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1873 = n1853 ? n1606 : n1872;
+  assign n1930 = n1910 ? n1663 : n1929;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1874 = out_reg[119:96]; // extract
+  assign n1931 = out_reg[119:96]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1875 = n1854 ? n1606 : n1874;
+  assign n1932 = n1911 ? n1663 : n1931;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1876 = out_reg[143:120]; // extract
+  assign n1933 = out_reg[143:120]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1877 = n1855 ? n1606 : n1876;
+  assign n1934 = n1912 ? n1663 : n1933;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1878 = out_reg[167:144]; // extract
+  assign n1935 = out_reg[167:144]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1879 = n1856 ? n1606 : n1878;
+  assign n1936 = n1913 ? n1663 : n1935;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1880 = out_reg[191:168]; // extract
+  assign n1937 = out_reg[191:168]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1881 = n1857 ? n1606 : n1880;
+  assign n1938 = n1914 ? n1663 : n1937;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1882 = out_reg[215:192]; // extract
+  assign n1939 = out_reg[215:192]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1883 = n1858 ? n1606 : n1882;
+  assign n1940 = n1915 ? n1663 : n1939;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1884 = out_reg[239:216]; // extract
+  assign n1941 = out_reg[239:216]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1885 = n1859 ? n1606 : n1884;
+  assign n1942 = n1916 ? n1663 : n1941;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1886 = out_reg[263:240]; // extract
+  assign n1943 = out_reg[263:240]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1887 = n1860 ? n1606 : n1886;
+  assign n1944 = n1917 ? n1663 : n1943;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1888 = out_reg[287:264]; // extract
+  assign n1945 = out_reg[287:264]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1889 = n1861 ? n1606 : n1888;
+  assign n1946 = n1918 ? n1663 : n1945;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1890 = out_reg[311:288]; // extract
+  assign n1947 = out_reg[311:288]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1891 = n1862 ? n1606 : n1890;
+  assign n1948 = n1919 ? n1663 : n1947;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1892 = out_reg[335:312]; // extract
+  assign n1949 = out_reg[335:312]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1893 = n1863 ? n1606 : n1892;
+  assign n1950 = n1920 ? n1663 : n1949;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1894 = out_reg[359:336]; // extract
+  assign n1951 = out_reg[359:336]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1895 = n1864 ? n1606 : n1894;
+  assign n1952 = n1921 ? n1663 : n1951;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1896 = out_reg[383:360]; // extract
+  assign n1953 = out_reg[383:360]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1897 = n1865 ? n1606 : n1896;
+  assign n1954 = n1922 ? n1663 : n1953;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/decimator.vhd:545:21 */
-  assign n1898 = {n1897, n1895, n1893, n1891, n1889, n1887, n1885, n1883, n1881, n1879, n1877, n1875, n1873, n1871, n1869, n1867};
+  assign n1955 = {n1954, n1952, n1950, n1948, n1946, n1944, n1942, n1940, n1938, n1936, n1934, n1932, n1930, n1928, n1926, n1924};
 endmodule

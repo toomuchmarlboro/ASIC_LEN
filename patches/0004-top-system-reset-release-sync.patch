@@ -1,0 +1,247 @@
+--- a/top_system.vhd
++++ b/top_system.vhd
+@@ -357,6 +357,19 @@
+     signal pll_locked   : std_logic;
+     signal sys_rst      : std_logic;
+     signal sys_rst_n    : std_logic; 
++    -- [ASIC] One reset per clock domain. rst_n is an asynchronous input: the
++    -- assertion has to reach every flop immediately, but the RELEASE must be
++    -- aligned to each domain's own clock, or flops leave reset on different
++    -- edges. The FPGA took this from the PLL's locked output, which rises long
++    -- before anything matters; silicon has no such luxury. See
++    -- notes/integration.md, crossing 5.
++    signal rst_sync_a   : std_logic_vector(1 downto 0);  -- audio, clk_18m
++    signal rst_sync_r   : std_logic_vector(1 downto 0);  -- rmii_ref_clk
++    signal rst_sync_b   : std_logic_vector(1 downto 0);  -- clk_50m_board
++    signal sys_rst_a    : std_logic;                     -- active high, audio
++    signal sys_rst_r    : std_logic;                     -- active high, rmii
++    signal sys_rst_b    : std_logic;                     -- active high, board
++    signal sys_rst_r_n  : std_logic;                     -- active low, rmii
+     
+     -- Heartbeat & Debug Counters
+     signal clk_div          : unsigned(25 downto 0) := (others => '0');
+@@ -1041,16 +1054,53 @@
+                     & i2c_fault_int;      -- bit 0: a NACK was seen
+ 
+     -- Resets
++    -- sys_rst / sys_rst_n stay as the raw asynchronous reset. Only the FIFO
++    -- uses them now: src/async_fifo.v synchronises the release into each of
++    -- its two domains itself. Everything else takes its own domain's copy.
+     sys_rst   <= not pll_locked;
+     sys_rst_n <= not sys_rst;
+ 
++    -- [ASIC] Reset release synchronisers, one per domain. Asynchronous assert,
++    -- synchronous release, two flops each.
++    process(clk_18m, sys_rst)
++    begin
++        if sys_rst = '1' then
++            rst_sync_a <= "00";
++        elsif rising_edge(clk_18m) then
++            rst_sync_a <= rst_sync_a(0) & '1';
++        end if;
++    end process;
++
++    process(rmii_ref_clk, sys_rst)
++    begin
++        if sys_rst = '1' then
++            rst_sync_r <= "00";
++        elsif rising_edge(rmii_ref_clk) then
++            rst_sync_r <= rst_sync_r(0) & '1';
++        end if;
++    end process;
++
++    process(clk_50m_board, sys_rst)
++    begin
++        if sys_rst = '1' then
++            rst_sync_b <= "00";
++        elsif rising_edge(clk_50m_board) then
++            rst_sync_b <= rst_sync_b(0) & '1';
++        end if;
++    end process;
++
++    sys_rst_a   <= not rst_sync_a(1);
++    sys_rst_r   <= not rst_sync_r(1);
++    sys_rst_b   <= not rst_sync_b(1);
++    sys_rst_r_n <= rst_sync_r(1);
++
+     -- ==========================================
+     -- PHY DELAYED BOOT RESET
+     -- ==========================================
+     process(clk_50m_board)
+     begin
+         if rising_edge(clk_50m_board) then
+-            if pll_locked = '0' then
++            if sys_rst_b = '1' then
+                 phy_rst_cnt <= (others => '0');
+                 phy_rst_n_int <= '0';
+             else
+@@ -1086,7 +1136,7 @@
+     process(clk_50m_board)
+     begin
+         if rising_edge(clk_50m_board) then
+-            if pll_locked = '0' then
++            if sys_rst_b = '1' then
+                 adc_rst_cnt   <= (others => '0');
+                 adc_rst_n_int <= '0'; -- Hold the ADCs in reset until clocks exist
+             else
+@@ -1164,7 +1214,7 @@
+     process(clk_50m_board)
+     begin
+         if rising_edge(clk_50m_board) then
+-            if pll_locked = '0' then
++            if sys_rst_b = '1' then
+                 pwr_cnt    <= (others => '0');
+                 en_15v_int <= '0';
+                 en_48v_int <= '0';
+@@ -1201,7 +1251,7 @@
+     process(rmii_ref_clk)
+     begin
+         if rising_edge(rmii_ref_clk) then
+-            if sys_rst = '1' or udp_flags_wr_int = '1' then
++            if sys_rst_r = '1' or udp_flags_wr_int = '1' then
+                 -- Reset on a flags-carrying packet, NOT on udp_req. A 2-byte
+                 -- gain command proves the link is up but says nothing about
+                 -- what the host wants phantom power to do, and feeding the
+@@ -1262,7 +1312,7 @@
+     process(rmii_ref_clk)
+     begin
+         if rising_edge(rmii_ref_clk) then
+-            if sys_rst = '1' then
++            if sys_rst_r = '1' then
+                 active_tx <= "00";
+             else
+                 if active_tx = "00" then
+@@ -1313,7 +1363,7 @@
+     pll_locked <= rst_n;
+ 
+     u_master : tdm8_master port map (
+-        rst        => sys_rst,
++        rst        => sys_rst_a,
+         clk_in     => clk_18m,
+         bclk_out   => open,
+         lrclk_out  => lrclk_int
+@@ -1336,7 +1386,7 @@
+     sdata_b_sel <= sdata_in_A when C_TDM2_FROM_TDM1 else sdata_in_B;
+ 
+     u_rx_A : tdm8_rx port map (
+-        rst         => sys_rst,
++        rst         => sys_rst_a,
+         bclk_in     => clk_18m,
+         lrclk_in    => lrclk_int,
+         sdata_in    => sdata_in_A,
+@@ -1344,7 +1394,7 @@
+     );
+ 
+     u_rx_B : tdm8_rx port map (
+-        rst         => sys_rst,
++        rst         => sys_rst_a,
+         bclk_in     => clk_18m,
+         lrclk_in    => lrclk_int,
+         sdata_in    => sdata_b_sel,
+@@ -1359,14 +1409,14 @@
+     -- Board procedure and failure signatures: docs/TDM16_BRINGUP.md
+     --
+     -- u_rx : tdm16_rx port map (
+-    --     rst => sys_rst, bclk_in => clk_18m, lrclk_in => lrclk_int,
++    --     rst => sys_rst_a, bclk_in => clk_18m, lrclk_in => lrclk_int,
+     --     sdata_in => sdata_in_A,
+     --     ch_data_A => ch_data_A_int, ch_data_B => ch_data_B_int);
+     -- ================================================================
+ 
+     u_merge : tdm16_merge port map (
+         clk         => clk_18m,
+-        rst         => sys_rst,
++        rst         => sys_rst_a,
+         lrclk_pulse => lrclk_int,
+         ch_data_A   => ch_data_A_int,
+         ch_data_B   => ch_data_B_int,
+@@ -1385,7 +1435,7 @@
+     -- design rather than merely equivalent. See docs/DECIMATION.md.
+     u_decim : decimator port map (
+         clk       => clk_18m,
+-        rst       => sys_rst,
++        rst       => sys_rst_a,
+         data_in   => tdm16_out_int,
+         valid_in  => tdm16_val_int,
+         data_out  => decim_data,
+@@ -1399,7 +1449,7 @@
+ 
+     u_fmt : packet_formatter port map (
+         clk_18m      => clk_18m,
+-        rst          => sys_rst,
++        rst          => sys_rst_a,
+         tdm16_valid  => fmt_valid,
+         tdm16_data   => fmt_data,
+         -- Raw SDATA edge counters, NOT the ADC register readbacks any more.
+@@ -1457,7 +1507,7 @@
+     )
+     port map (
+         clk_50m      => rmii_ref_clk,
+-        rst          => sys_rst,
++        rst          => sys_rst_r,
+         rmii_crs_dv  => rmii_crs_dv,
+         rmii_rxd     => rmii_rxd,
+         rx_data      => rx_data_int,
+@@ -1468,7 +1518,7 @@
+ 
+     u_udp : udp_tx_core port map (
+         clk_50m      => rmii_ref_clk,
+-        rst          => sys_rst,
++        rst          => sys_rst_r,
+         fpga_mac     => C_FPGA_MAC,
+         fpga_ip      => C_FPGA_IP,
+         pc_mac       => pc_mac_r,
+@@ -1528,7 +1578,7 @@
+     process(rmii_ref_clk)
+     begin
+         if rising_edge(rmii_ref_clk) then
+-            if sys_rst = '1' then
++            if sys_rst_r = '1' then
+                 pc_mac_r <= C_PC_MAC;
+             elsif arp_learn_val = '1' then
+                 pc_mac_r <= arp_learn_mac;
+@@ -1538,7 +1588,7 @@
+ 
+     u_arp : arp_responder port map (
+         clk_50m      => rmii_ref_clk,
+-        rst          => sys_rst,
++        rst          => sys_rst_r,
+         fpga_mac     => C_FPGA_MAC,
+         fpga_ip      => C_FPGA_IP,
+         pc_ip        => C_PC_IP,
+@@ -1555,7 +1605,7 @@
+ 
+     u_rmii : rmii_tx port map (
+         clk_50m      => rmii_ref_clk,
+-        rst          => sys_rst,
++        rst          => sys_rst_r,
+         tx_start     => tx_start_int,
+         tx_data      => tx_data_int,
+         tx_ready     => tx_ready_int,
+@@ -1579,7 +1629,7 @@
+     )
+     port map (
+         clk          => rmii_ref_clk,
+-        rst_n        => sys_rst_n,
++        rst_n        => sys_rst_r_n,
+         ena          => i2c_ena_int,
+         addr         => i2c_addr_int,
+         reg_addr     => i2c_reg_addr_int,
+@@ -1612,7 +1662,7 @@
+     )
+     port map (
+         clk          => rmii_ref_clk,
+-        rst_n        => sys_rst_n,
++        rst_n        => sys_rst_r_n,
+         boot_done    => boot_done_int,
+         udp_req      => udp_rx_req_int,
+         udp_ack      => udp_rx_ack_int,
+@@ -1670,7 +1720,7 @@
+ 
+     u_udp_rx : udp_rx_core port map (
+         clk_50m      => rmii_ref_clk,
+-        rst          => sys_rst,
++        rst          => sys_rst_r,
+         fpga_mac     => C_FPGA_MAC,
+         fpga_ip      => C_FPGA_IP,
+         rx_data      => rx_data_int,

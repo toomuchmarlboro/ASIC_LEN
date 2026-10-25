@@ -50,6 +50,17 @@ sky130, with no vendor references, and 10 of the 12 checkable modules are
 **formally proven** equivalent to the VHDL they came from. The decimator is
 about 95 % of the area. Details in [notes/conversion.md](notes/conversion.md).
 
+Phase 3 is done too, though most of it fell out of the earlier phases: the top
+level has 30 ports and no `inout`, three clock domains rather than the two the
+brief assumed, and a CDC inventory that found six crossings besides the FIFO.
+Two of them were weaknesses worth fixing rather than noting, and patches 0004
+and 0005 fix them: every domain now gets its reset release through two of its
+own flops, and the I2C pads are synchronised before `i2c_master` sees them.
+Cost for the pair: 31 cells and 185 µm² on a 4.21 mm² chip. The design is
+deliberately no longer bit-identical to the FPGA original — each domain leaves
+reset two clocks later — and that shift was measured rather than assumed. See
+[notes/integration.md](notes/integration.md).
+
 Phases 1 through 5, and the deadlines, are in [WORKFLOW.md](WORKFLOW.md).
 
 ## Running things

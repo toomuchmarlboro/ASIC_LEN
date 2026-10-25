@@ -25,7 +25,7 @@ as the independent reference in the equivalence proofs.
 tbrun "cd <repo> && bash synth/convert_vhdl.sh"      # seconds
 ```
 
-It applies `patches/0001..0003` to `legacy/rtl/top_system.vhd`, analyses the
+It applies `patches/0001..0005` to `legacy/rtl/top_system.vhd`, analyses the
 design, and runs **one** conversion:
 
 ```
@@ -51,11 +51,17 @@ differently.
 | File | From | Notes |
 | --- | --- | --- |
 | `crc32.v`, `tdm8_master.v`, `tdm8_rx.v`, `tdm16_merge.v`, `decimator.v`, `packet_formatter.v`, `rmii_rx.v`, `rmii_tx.v`, `udp_tx_core.v`, `udp_rx_core.v`, `arp_responder.v`, `i2c_master.v`, `adau1978_sequencer.v` | the matching `legacy/rtl/*.vhd` | generated |
-| `top_system.v` | `legacy/rtl/top_system.vhd` + patches 0001-0003 | generated |
+| `top_system.v` | `legacy/rtl/top_system.vhd` + patches 0001-0005 | generated |
 | `async_fifo.v` | nothing - written by hand | the replacement for the vendor FIFO, [fifo.md](fifo.md) |
 
 19 539 lines in total. `tdm16_rx` is excluded, as the brief says, and is not
 instantiated by the top. `ip/` is gone: the PLL was deleted in Phase 1a.
+
+**Regenerating renumbers everything.** GHDL numbers internal signals globally,
+so adding anything to the top shifts the `nNNN` names in every module and the
+git diff looks enormous. After patches 0004 and 0005, 14 files changed but only
+`top_system.v` changed in substance; the rest were identical once the numbering
+was normalised away. Check that way before reading a regeneration diff.
 
 **Gates.** `grep -rniE 'altera|altpll|lpm_|scfifo' src/` returns nothing.
 `iverilog -g2005 -s top_system src/*.v` elaborates the whole design, which also

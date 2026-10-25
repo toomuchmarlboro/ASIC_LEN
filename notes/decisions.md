@@ -201,3 +201,33 @@ fails on the unmodified FPGA sources. Neither can gate this port.
 
 **Open.** `tb_chain`'s failure is not diagnosed. It is on the FPGA side, not
 ours, but it deserves an hour before anyone trusts the `sim/` directory again.
+
+## 2026-09-24 — Fix the two CDC weaknesses rather than document them
+
+**Decision.** Add `patches/0004-top-system-reset-release-sync.patch` (a
+two-flop reset-release synchroniser per clock domain) and
+`patches/0005-top-system-sync-i2c-pads.patch` (two flops on each I2C pad input
+in the rmii domain). Owner's instruction, after both were written up as open
+risks in [integration.md](integration.md).
+
+**Alternatives.** Leave them and declare the reset a false path, which is
+defensible for a layout that is registered and never fabricated; or patch
+`i2c_master` itself instead of the top level.
+
+**Reason.** Both are cheap and both are the kind of thing a reviewer of a
+layout design would ask about. Measured cost for the pair: **+31 cells and
++185 µm² on a 4.21 mm² chip, 0.004 %.** The I2C synchroniser went in the top
+level rather than inside `i2c_master` so the vendored module stays untouched
+and the change stays in one file.
+
+**Consequence.** The design is deliberately **no longer bit-identical** to the
+FPGA original: each domain leaves reset two of its own clocks later, and the
+I2C level arrives two rmii clocks later. Measured, not assumed: `lrclk_out`
+shifts by exactly 81.38 ns (2 audio clocks) and `adc_rst_n` by 40 ns (2 board
+clocks), with activity on every output otherwise unchanged. `tb_top_port`
+gained `G_EXPECT_EQUAL` and `G_SDATA_LFSR` to make that measurable rather than
+a failure. Full evidence in [integration.md](integration.md).
+
+**Still not fixed:** the ten debug status bytes cross without coherency
+(crossing 3). They are diagnostics, a one-frame inconsistent value is harmless,
+and fixing it would mean a handshake or a hold register in the vendored source.

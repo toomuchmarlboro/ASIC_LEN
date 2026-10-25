@@ -13,79 +13,22 @@ module crc32
    input  [7:0] data_in,
    output [31:0] crc_out);
   reg [31:0] crc_reg;
-  wire [31:0] n5727;
-  wire n5733;
-  wire n5734;
-  wire [1:0] n5735;
-  wire n5736;
-  wire [2:0] n5737;
-  wire n5738;
-  wire [3:0] n5739;
-  wire n5740;
-  wire [4:0] n5741;
-  wire n5742;
-  wire [5:0] n5743;
-  wire n5744;
-  wire [6:0] n5745;
-  wire n5746;
-  wire [7:0] n5747;
-  wire n5748;
-  wire n5749;
-  wire n5750;
-  wire n5751;
-  wire n5752;
-  wire n5753;
-  wire n5754;
-  wire n5755;
-  wire n5756;
-  wire n5757;
-  wire n5758;
-  wire n5759;
-  wire n5760;
-  wire n5761;
-  wire n5762;
-  wire n5763;
-  wire n5764;
-  wire n5765;
-  wire n5766;
-  wire n5767;
-  wire n5768;
-  wire n5769;
-  wire n5770;
-  wire n5771;
-  wire n5772;
-  wire n5773;
-  wire n5774;
-  wire n5775;
-  wire n5776;
-  wire n5777;
-  wire n5778;
-  wire n5779;
-  wire n5780;
-  wire n5781;
-  wire n5782;
-  wire n5783;
-  wire n5784;
-  wire n5785;
-  wire n5786;
-  wire n5787;
-  wire n5788;
-  wire n5789;
+  wire [31:0] n5784;
   wire n5790;
   wire n5791;
-  wire n5792;
+  wire [1:0] n5792;
   wire n5793;
-  wire n5794;
+  wire [2:0] n5794;
   wire n5795;
-  wire n5796;
+  wire [3:0] n5796;
   wire n5797;
-  wire n5798;
+  wire [4:0] n5798;
   wire n5799;
-  wire n5800;
+  wire [5:0] n5800;
   wire n5801;
-  wire n5802;
+  wire [6:0] n5802;
   wire n5803;
-  wire n5804;
+  wire [7:0] n5804;
   wire n5805;
   wire n5806;
   wire n5807;
@@ -501,999 +444,1056 @@ module crc32
   wire n6217;
   wire n6218;
   wire n6219;
-  wire [31:0] n6220;
-  wire [31:0] n6232;
-  reg [31:0] n6233;
-  assign crc_out = n5727; //(module output)
+  wire n6220;
+  wire n6221;
+  wire n6222;
+  wire n6223;
+  wire n6224;
+  wire n6225;
+  wire n6226;
+  wire n6227;
+  wire n6228;
+  wire n6229;
+  wire n6230;
+  wire n6231;
+  wire n6232;
+  wire n6233;
+  wire n6234;
+  wire n6235;
+  wire n6236;
+  wire n6237;
+  wire n6238;
+  wire n6239;
+  wire n6240;
+  wire n6241;
+  wire n6242;
+  wire n6243;
+  wire n6244;
+  wire n6245;
+  wire n6246;
+  wire n6247;
+  wire n6248;
+  wire n6249;
+  wire n6250;
+  wire n6251;
+  wire n6252;
+  wire n6253;
+  wire n6254;
+  wire n6255;
+  wire n6256;
+  wire n6257;
+  wire n6258;
+  wire n6259;
+  wire n6260;
+  wire n6261;
+  wire n6262;
+  wire n6263;
+  wire n6264;
+  wire n6265;
+  wire n6266;
+  wire n6267;
+  wire n6268;
+  wire n6269;
+  wire n6270;
+  wire n6271;
+  wire n6272;
+  wire n6273;
+  wire n6274;
+  wire n6275;
+  wire n6276;
+  wire [31:0] n6277;
+  wire [31:0] n6289;
+  reg [31:0] n6290;
+  assign crc_out = n5784; //(module output)
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:15:12 */
   always @*
-    crc_reg = n6233; // (isignal)
+    crc_reg = n6290; // (isignal)
   initial
     crc_reg = 32'b11111111111111111111111111111111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:18:16 */
-  assign n5727 = ~crc_reg;
+  assign n5784 = ~crc_reg;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:30:29 */
-  assign n5733 = data_in[0]; // extract
+  assign n5790 = data_in[0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:30:42 */
-  assign n5734 = data_in[1]; // extract
+  assign n5791 = data_in[1]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:30:33 */
-  assign n5735 = {n5733, n5734};
+  assign n5792 = {n5790, n5791};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:30:55 */
-  assign n5736 = data_in[2]; // extract
+  assign n5793 = data_in[2]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:30:46 */
-  assign n5737 = {n5735, n5736};
+  assign n5794 = {n5792, n5793};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:30:68 */
-  assign n5738 = data_in[3]; // extract
+  assign n5795 = data_in[3]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:30:59 */
-  assign n5739 = {n5737, n5738};
+  assign n5796 = {n5794, n5795};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:31:29 */
-  assign n5740 = data_in[4]; // extract
+  assign n5797 = data_in[4]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:30:72 */
-  assign n5741 = {n5739, n5740};
+  assign n5798 = {n5796, n5797};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:31:42 */
-  assign n5742 = data_in[5]; // extract
+  assign n5799 = data_in[5]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:31:33 */
-  assign n5743 = {n5741, n5742};
+  assign n5800 = {n5798, n5799};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:31:55 */
-  assign n5744 = data_in[6]; // extract
+  assign n5801 = data_in[6]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:31:46 */
-  assign n5745 = {n5743, n5744};
+  assign n5802 = {n5800, n5801};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:31:68 */
-  assign n5746 = data_in[7]; // extract
+  assign n5803 = data_in[7]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:31:59 */
-  assign n5747 = {n5745, n5746};
+  assign n5804 = {n5802, n5803};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:34:32 */
-  assign n5748 = crc_reg[24]; // extract
+  assign n5805 = crc_reg[24]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:34:42 */
-  assign n5749 = crc_reg[30]; // extract
+  assign n5806 = crc_reg[30]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:34:37 */
-  assign n5750 = n5748 ^ n5749;
+  assign n5807 = n5805 ^ n5806;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:34:52 */
-  assign n5751 = n5747[0]; // extract
+  assign n5808 = n5804[0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:34:47 */
-  assign n5752 = n5750 ^ n5751;
+  assign n5809 = n5807 ^ n5808;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:34:61 */
-  assign n5753 = n5747[6]; // extract
+  assign n5810 = n5804[6]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:34:56 */
-  assign n5754 = n5752 ^ n5753;
+  assign n5811 = n5809 ^ n5810;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:32 */
-  assign n5755 = crc_reg[24]; // extract
+  assign n5812 = crc_reg[24]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:42 */
-  assign n5756 = crc_reg[25]; // extract
+  assign n5813 = crc_reg[25]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:37 */
-  assign n5757 = n5755 ^ n5756;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:52 */
-  assign n5758 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:47 */
-  assign n5759 = n5757 ^ n5758;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:62 */
-  assign n5760 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:57 */
-  assign n5761 = n5759 ^ n5760;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:72 */
-  assign n5762 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:67 */
-  assign n5763 = n5761 ^ n5762;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:81 */
-  assign n5764 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:76 */
-  assign n5765 = n5763 ^ n5764;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:90 */
-  assign n5766 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:85 */
-  assign n5767 = n5765 ^ n5766;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:99 */
-  assign n5768 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:94 */
-  assign n5769 = n5767 ^ n5768;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:32 */
-  assign n5770 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:42 */
-  assign n5771 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:37 */
-  assign n5772 = n5770 ^ n5771;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:52 */
-  assign n5773 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:47 */
-  assign n5774 = n5772 ^ n5773;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:62 */
-  assign n5775 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:57 */
-  assign n5776 = n5774 ^ n5775;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:72 */
-  assign n5777 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:67 */
-  assign n5778 = n5776 ^ n5777;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:82 */
-  assign n5779 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:77 */
-  assign n5780 = n5778 ^ n5779;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:91 */
-  assign n5781 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:86 */
-  assign n5782 = n5780 ^ n5781;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:100 */
-  assign n5783 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:95 */
-  assign n5784 = n5782 ^ n5783;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:109 */
-  assign n5785 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:104 */
-  assign n5786 = n5784 ^ n5785;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:118 */
-  assign n5787 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:113 */
-  assign n5788 = n5786 ^ n5787;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:32 */
-  assign n5789 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:42 */
-  assign n5790 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:37 */
-  assign n5791 = n5789 ^ n5790;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:52 */
-  assign n5792 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:47 */
-  assign n5793 = n5791 ^ n5792;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:62 */
-  assign n5794 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:57 */
-  assign n5795 = n5793 ^ n5794;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:72 */
-  assign n5796 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:67 */
-  assign n5797 = n5795 ^ n5796;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:81 */
-  assign n5798 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:76 */
-  assign n5799 = n5797 ^ n5798;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:90 */
-  assign n5800 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:85 */
-  assign n5801 = n5799 ^ n5800;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:99 */
-  assign n5802 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:94 */
-  assign n5803 = n5801 ^ n5802;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:32 */
-  assign n5804 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:42 */
-  assign n5805 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:37 */
-  assign n5806 = n5804 ^ n5805;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:52 */
-  assign n5807 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:47 */
-  assign n5808 = n5806 ^ n5807;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:62 */
-  assign n5809 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:57 */
-  assign n5810 = n5808 ^ n5809;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:72 */
-  assign n5811 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:67 */
-  assign n5812 = n5810 ^ n5811;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:82 */
-  assign n5813 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:77 */
   assign n5814 = n5812 ^ n5813;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:91 */
-  assign n5815 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:86 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:52 */
+  assign n5815 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:47 */
   assign n5816 = n5814 ^ n5815;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:100 */
-  assign n5817 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:95 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:62 */
+  assign n5817 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:57 */
   assign n5818 = n5816 ^ n5817;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:109 */
-  assign n5819 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:104 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:72 */
+  assign n5819 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:67 */
   assign n5820 = n5818 ^ n5819;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:118 */
-  assign n5821 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:113 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:81 */
+  assign n5821 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:76 */
   assign n5822 = n5820 ^ n5821;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:32 */
-  assign n5823 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:42 */
-  assign n5824 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:37 */
-  assign n5825 = n5823 ^ n5824;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:52 */
-  assign n5826 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:47 */
-  assign n5827 = n5825 ^ n5826;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:62 */
-  assign n5828 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:57 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:90 */
+  assign n5823 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:85 */
+  assign n5824 = n5822 ^ n5823;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:99 */
+  assign n5825 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:35:94 */
+  assign n5826 = n5824 ^ n5825;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:32 */
+  assign n5827 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:42 */
+  assign n5828 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:37 */
   assign n5829 = n5827 ^ n5828;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:72 */
-  assign n5830 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:52 */
+  assign n5830 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:47 */
   assign n5831 = n5829 ^ n5830;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:82 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:62 */
   assign n5832 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:77 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:57 */
   assign n5833 = n5831 ^ n5832;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:92 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:72 */
   assign n5834 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:87 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:67 */
   assign n5835 = n5833 ^ n5834;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:102 */
-  assign n5836 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:97 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:82 */
+  assign n5836 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:77 */
   assign n5837 = n5835 ^ n5836;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:111 */
-  assign n5838 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:106 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:91 */
+  assign n5838 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:86 */
   assign n5839 = n5837 ^ n5838;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:120 */
-  assign n5840 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:115 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:100 */
+  assign n5840 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:95 */
   assign n5841 = n5839 ^ n5840;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:129 */
-  assign n5842 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:124 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:109 */
+  assign n5842 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:104 */
   assign n5843 = n5841 ^ n5842;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:138 */
-  assign n5844 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:133 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:118 */
+  assign n5844 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:36:113 */
   assign n5845 = n5843 ^ n5844;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:147 */
-  assign n5846 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:142 */
-  assign n5847 = n5845 ^ n5846;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:156 */
-  assign n5848 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:151 */
-  assign n5849 = n5847 ^ n5848;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:32 */
-  assign n5850 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:42 */
-  assign n5851 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:37 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:32 */
+  assign n5846 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:42 */
+  assign n5847 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:37 */
+  assign n5848 = n5846 ^ n5847;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:52 */
+  assign n5849 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:47 */
+  assign n5850 = n5848 ^ n5849;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:62 */
+  assign n5851 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:57 */
   assign n5852 = n5850 ^ n5851;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:52 */
-  assign n5853 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:47 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:72 */
+  assign n5853 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:67 */
   assign n5854 = n5852 ^ n5853;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:62 */
-  assign n5855 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:57 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:81 */
+  assign n5855 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:76 */
   assign n5856 = n5854 ^ n5855;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:72 */
-  assign n5857 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:90 */
+  assign n5857 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:85 */
   assign n5858 = n5856 ^ n5857;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:82 */
-  assign n5859 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:77 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:99 */
+  assign n5859 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:37:94 */
   assign n5860 = n5858 ^ n5859;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:92 */
-  assign n5861 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:87 */
-  assign n5862 = n5860 ^ n5861;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:101 */
-  assign n5863 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:96 */
-  assign n5864 = n5862 ^ n5863;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:110 */
-  assign n5865 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:105 */
-  assign n5866 = n5864 ^ n5865;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:119 */
-  assign n5867 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:114 */
-  assign n5868 = n5866 ^ n5867;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:128 */
-  assign n5869 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:123 */
-  assign n5870 = n5868 ^ n5869;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:137 */
-  assign n5871 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:132 */
-  assign n5872 = n5870 ^ n5871;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:32 */
-  assign n5873 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:42 */
-  assign n5874 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:37 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:32 */
+  assign n5861 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:42 */
+  assign n5862 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:37 */
+  assign n5863 = n5861 ^ n5862;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:52 */
+  assign n5864 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:47 */
+  assign n5865 = n5863 ^ n5864;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:62 */
+  assign n5866 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:57 */
+  assign n5867 = n5865 ^ n5866;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:72 */
+  assign n5868 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:67 */
+  assign n5869 = n5867 ^ n5868;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:82 */
+  assign n5870 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:77 */
+  assign n5871 = n5869 ^ n5870;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:91 */
+  assign n5872 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:86 */
+  assign n5873 = n5871 ^ n5872;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:100 */
+  assign n5874 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:95 */
   assign n5875 = n5873 ^ n5874;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:52 */
-  assign n5876 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:47 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:109 */
+  assign n5876 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:104 */
   assign n5877 = n5875 ^ n5876;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:62 */
-  assign n5878 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:57 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:118 */
+  assign n5878 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:38:113 */
   assign n5879 = n5877 ^ n5878;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:72 */
-  assign n5880 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:67 */
-  assign n5881 = n5879 ^ n5880;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:82 */
-  assign n5882 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:77 */
-  assign n5883 = n5881 ^ n5882;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:91 */
-  assign n5884 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:86 */
-  assign n5885 = n5883 ^ n5884;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:100 */
-  assign n5886 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:95 */
-  assign n5887 = n5885 ^ n5886;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:109 */
-  assign n5888 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:104 */
-  assign n5889 = n5887 ^ n5888;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:118 */
-  assign n5890 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:113 */
-  assign n5891 = n5889 ^ n5890;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:32 */
-  assign n5892 = crc_reg[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:41 */
-  assign n5893 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:36 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:32 */
+  assign n5880 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:42 */
+  assign n5881 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:37 */
+  assign n5882 = n5880 ^ n5881;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:52 */
+  assign n5883 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:47 */
+  assign n5884 = n5882 ^ n5883;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:62 */
+  assign n5885 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:57 */
+  assign n5886 = n5884 ^ n5885;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:72 */
+  assign n5887 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:67 */
+  assign n5888 = n5886 ^ n5887;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:82 */
+  assign n5889 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:77 */
+  assign n5890 = n5888 ^ n5889;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:92 */
+  assign n5891 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:87 */
+  assign n5892 = n5890 ^ n5891;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:102 */
+  assign n5893 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:97 */
   assign n5894 = n5892 ^ n5893;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:51 */
-  assign n5895 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:46 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:111 */
+  assign n5895 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:106 */
   assign n5896 = n5894 ^ n5895;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:61 */
-  assign n5897 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:56 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:120 */
+  assign n5897 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:115 */
   assign n5898 = n5896 ^ n5897;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:71 */
-  assign n5899 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:66 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:129 */
+  assign n5899 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:124 */
   assign n5900 = n5898 ^ n5899;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:81 */
-  assign n5901 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:76 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:138 */
+  assign n5901 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:133 */
   assign n5902 = n5900 ^ n5901;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:90 */
-  assign n5903 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:85 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:147 */
+  assign n5903 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:142 */
   assign n5904 = n5902 ^ n5903;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:99 */
-  assign n5905 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:94 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:156 */
+  assign n5905 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:39:151 */
   assign n5906 = n5904 ^ n5905;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:108 */
-  assign n5907 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:103 */
-  assign n5908 = n5906 ^ n5907;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:32 */
-  assign n5909 = crc_reg[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:41 */
-  assign n5910 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:36 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:32 */
+  assign n5907 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:42 */
+  assign n5908 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:37 */
+  assign n5909 = n5907 ^ n5908;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:52 */
+  assign n5910 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:47 */
   assign n5911 = n5909 ^ n5910;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:51 */
-  assign n5912 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:46 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:62 */
+  assign n5912 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:57 */
   assign n5913 = n5911 ^ n5912;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:61 */
-  assign n5914 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:56 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:72 */
+  assign n5914 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:67 */
   assign n5915 = n5913 ^ n5914;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:71 */
-  assign n5916 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:66 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:82 */
+  assign n5916 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:77 */
   assign n5917 = n5915 ^ n5916;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:81 */
-  assign n5918 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:76 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:92 */
+  assign n5918 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:87 */
   assign n5919 = n5917 ^ n5918;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:90 */
-  assign n5920 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:85 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:101 */
+  assign n5920 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:96 */
   assign n5921 = n5919 ^ n5920;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:99 */
-  assign n5922 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:94 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:110 */
+  assign n5922 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:105 */
   assign n5923 = n5921 ^ n5922;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:108 */
-  assign n5924 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:103 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:119 */
+  assign n5924 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:114 */
   assign n5925 = n5923 ^ n5924;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:33 */
-  assign n5926 = crc_reg[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:42 */
-  assign n5927 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:37 */
-  assign n5928 = n5926 ^ n5927;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:52 */
-  assign n5929 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:47 */
-  assign n5930 = n5928 ^ n5929;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:62 */
-  assign n5931 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:57 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:128 */
+  assign n5926 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:123 */
+  assign n5927 = n5925 ^ n5926;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:137 */
+  assign n5928 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:40:132 */
+  assign n5929 = n5927 ^ n5928;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:32 */
+  assign n5930 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:42 */
+  assign n5931 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:37 */
   assign n5932 = n5930 ^ n5931;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:72 */
-  assign n5933 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:52 */
+  assign n5933 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:47 */
   assign n5934 = n5932 ^ n5933;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:82 */
-  assign n5935 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:77 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:62 */
+  assign n5935 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:57 */
   assign n5936 = n5934 ^ n5935;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:91 */
-  assign n5937 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:86 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:72 */
+  assign n5937 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:67 */
   assign n5938 = n5936 ^ n5937;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:100 */
-  assign n5939 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:95 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:82 */
+  assign n5939 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:77 */
   assign n5940 = n5938 ^ n5939;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:109 */
-  assign n5941 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:104 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:91 */
+  assign n5941 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:86 */
   assign n5942 = n5940 ^ n5941;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:33 */
-  assign n5943 = crc_reg[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:42 */
-  assign n5944 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:37 */
-  assign n5945 = n5943 ^ n5944;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:52 */
-  assign n5946 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:47 */
-  assign n5947 = n5945 ^ n5946;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:62 */
-  assign n5948 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:57 */
-  assign n5949 = n5947 ^ n5948;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:72 */
-  assign n5950 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:100 */
+  assign n5943 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:95 */
+  assign n5944 = n5942 ^ n5943;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:109 */
+  assign n5945 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:104 */
+  assign n5946 = n5944 ^ n5945;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:118 */
+  assign n5947 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:41:113 */
+  assign n5948 = n5946 ^ n5947;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:32 */
+  assign n5949 = crc_reg[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:41 */
+  assign n5950 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:36 */
   assign n5951 = n5949 ^ n5950;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:82 */
-  assign n5952 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:77 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:51 */
+  assign n5952 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:46 */
   assign n5953 = n5951 ^ n5952;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:91 */
-  assign n5954 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:86 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:61 */
+  assign n5954 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:56 */
   assign n5955 = n5953 ^ n5954;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:100 */
-  assign n5956 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:95 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:71 */
+  assign n5956 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:66 */
   assign n5957 = n5955 ^ n5956;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:109 */
-  assign n5958 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:104 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:81 */
+  assign n5958 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:76 */
   assign n5959 = n5957 ^ n5958;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:33 */
-  assign n5960 = crc_reg[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:42 */
-  assign n5961 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:37 */
-  assign n5962 = n5960 ^ n5961;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:52 */
-  assign n5963 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:47 */
-  assign n5964 = n5962 ^ n5963;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:62 */
-  assign n5965 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:57 */
-  assign n5966 = n5964 ^ n5965;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:72 */
-  assign n5967 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:90 */
+  assign n5960 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:85 */
+  assign n5961 = n5959 ^ n5960;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:99 */
+  assign n5962 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:94 */
+  assign n5963 = n5961 ^ n5962;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:108 */
+  assign n5964 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:42:103 */
+  assign n5965 = n5963 ^ n5964;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:32 */
+  assign n5966 = crc_reg[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:41 */
+  assign n5967 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:36 */
   assign n5968 = n5966 ^ n5967;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:82 */
-  assign n5969 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:77 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:51 */
+  assign n5969 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:46 */
   assign n5970 = n5968 ^ n5969;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:92 */
-  assign n5971 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:87 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:61 */
+  assign n5971 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:56 */
   assign n5972 = n5970 ^ n5971;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:102 */
-  assign n5973 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:97 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:71 */
+  assign n5973 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:66 */
   assign n5974 = n5972 ^ n5973;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:111 */
-  assign n5975 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:106 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:81 */
+  assign n5975 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:76 */
   assign n5976 = n5974 ^ n5975;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:120 */
-  assign n5977 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:115 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:90 */
+  assign n5977 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:85 */
   assign n5978 = n5976 ^ n5977;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:129 */
-  assign n5979 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:124 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:99 */
+  assign n5979 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:94 */
   assign n5980 = n5978 ^ n5979;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:138 */
-  assign n5981 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:133 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:108 */
+  assign n5981 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:43:103 */
   assign n5982 = n5980 ^ n5981;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:147 */
-  assign n5983 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:142 */
-  assign n5984 = n5982 ^ n5983;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:33 */
-  assign n5985 = crc_reg[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:42 */
-  assign n5986 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:37 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:33 */
+  assign n5983 = crc_reg[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:42 */
+  assign n5984 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:37 */
+  assign n5985 = n5983 ^ n5984;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:52 */
+  assign n5986 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:47 */
   assign n5987 = n5985 ^ n5986;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:52 */
-  assign n5988 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:47 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:62 */
+  assign n5988 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:57 */
   assign n5989 = n5987 ^ n5988;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:62 */
-  assign n5990 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:57 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:72 */
+  assign n5990 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:67 */
   assign n5991 = n5989 ^ n5990;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:72 */
-  assign n5992 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:82 */
+  assign n5992 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:77 */
   assign n5993 = n5991 ^ n5992;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:82 */
-  assign n5994 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:77 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:91 */
+  assign n5994 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:86 */
   assign n5995 = n5993 ^ n5994;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:92 */
-  assign n5996 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:87 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:100 */
+  assign n5996 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:95 */
   assign n5997 = n5995 ^ n5996;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:102 */
-  assign n5998 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:97 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:109 */
+  assign n5998 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:44:104 */
   assign n5999 = n5997 ^ n5998;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:111 */
-  assign n6000 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:106 */
-  assign n6001 = n5999 ^ n6000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:120 */
-  assign n6002 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:115 */
-  assign n6003 = n6001 ^ n6002;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:129 */
-  assign n6004 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:124 */
-  assign n6005 = n6003 ^ n6004;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:138 */
-  assign n6006 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:133 */
-  assign n6007 = n6005 ^ n6006;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:147 */
-  assign n6008 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:142 */
-  assign n6009 = n6007 ^ n6008;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:33 */
-  assign n6010 = crc_reg[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:42 */
-  assign n6011 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:37 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:33 */
+  assign n6000 = crc_reg[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:42 */
+  assign n6001 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:37 */
+  assign n6002 = n6000 ^ n6001;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:52 */
+  assign n6003 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:47 */
+  assign n6004 = n6002 ^ n6003;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:62 */
+  assign n6005 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:57 */
+  assign n6006 = n6004 ^ n6005;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:72 */
+  assign n6007 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:67 */
+  assign n6008 = n6006 ^ n6007;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:82 */
+  assign n6009 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:77 */
+  assign n6010 = n6008 ^ n6009;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:91 */
+  assign n6011 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:86 */
   assign n6012 = n6010 ^ n6011;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:52 */
-  assign n6013 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:47 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:100 */
+  assign n6013 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:95 */
   assign n6014 = n6012 ^ n6013;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:62 */
-  assign n6015 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:57 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:109 */
+  assign n6015 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:45:104 */
   assign n6016 = n6014 ^ n6015;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:72 */
-  assign n6017 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:67 */
-  assign n6018 = n6016 ^ n6017;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:82 */
-  assign n6019 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:77 */
-  assign n6020 = n6018 ^ n6019;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:92 */
-  assign n6021 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:87 */
-  assign n6022 = n6020 ^ n6021;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:101 */
-  assign n6023 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:96 */
-  assign n6024 = n6022 ^ n6023;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:110 */
-  assign n6025 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:105 */
-  assign n6026 = n6024 ^ n6025;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:119 */
-  assign n6027 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:114 */
-  assign n6028 = n6026 ^ n6027;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:128 */
-  assign n6029 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:123 */
-  assign n6030 = n6028 ^ n6029;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:33 */
-  assign n6031 = crc_reg[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:42 */
-  assign n6032 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:37 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:33 */
+  assign n6017 = crc_reg[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:42 */
+  assign n6018 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:37 */
+  assign n6019 = n6017 ^ n6018;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:52 */
+  assign n6020 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:47 */
+  assign n6021 = n6019 ^ n6020;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:62 */
+  assign n6022 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:57 */
+  assign n6023 = n6021 ^ n6022;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:72 */
+  assign n6024 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:67 */
+  assign n6025 = n6023 ^ n6024;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:82 */
+  assign n6026 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:77 */
+  assign n6027 = n6025 ^ n6026;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:92 */
+  assign n6028 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:87 */
+  assign n6029 = n6027 ^ n6028;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:102 */
+  assign n6030 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:97 */
+  assign n6031 = n6029 ^ n6030;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:111 */
+  assign n6032 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:106 */
   assign n6033 = n6031 ^ n6032;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:52 */
-  assign n6034 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:47 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:120 */
+  assign n6034 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:115 */
   assign n6035 = n6033 ^ n6034;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:62 */
-  assign n6036 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:57 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:129 */
+  assign n6036 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:124 */
   assign n6037 = n6035 ^ n6036;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:72 */
-  assign n6038 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:138 */
+  assign n6038 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:133 */
   assign n6039 = n6037 ^ n6038;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:82 */
-  assign n6040 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:77 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:147 */
+  assign n6040 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:46:142 */
   assign n6041 = n6039 ^ n6040;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:91 */
-  assign n6042 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:86 */
-  assign n6043 = n6041 ^ n6042;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:100 */
-  assign n6044 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:95 */
-  assign n6045 = n6043 ^ n6044;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:109 */
-  assign n6046 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:104 */
-  assign n6047 = n6045 ^ n6046;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:33 */
-  assign n6048 = crc_reg[8]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:42 */
-  assign n6049 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:37 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:33 */
+  assign n6042 = crc_reg[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:42 */
+  assign n6043 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:37 */
+  assign n6044 = n6042 ^ n6043;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:52 */
+  assign n6045 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:47 */
+  assign n6046 = n6044 ^ n6045;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:62 */
+  assign n6047 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:57 */
+  assign n6048 = n6046 ^ n6047;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:72 */
+  assign n6049 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:67 */
   assign n6050 = n6048 ^ n6049;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:52 */
-  assign n6051 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:47 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:82 */
+  assign n6051 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:77 */
   assign n6052 = n6050 ^ n6051;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:62 */
-  assign n6053 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:57 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:92 */
+  assign n6053 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:87 */
   assign n6054 = n6052 ^ n6053;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:72 */
-  assign n6055 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:102 */
+  assign n6055 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:97 */
   assign n6056 = n6054 ^ n6055;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:81 */
-  assign n6057 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:76 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:111 */
+  assign n6057 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:106 */
   assign n6058 = n6056 ^ n6057;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:90 */
-  assign n6059 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:85 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:120 */
+  assign n6059 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:115 */
   assign n6060 = n6058 ^ n6059;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:33 */
-  assign n6061 = crc_reg[9]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:42 */
-  assign n6062 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:37 */
-  assign n6063 = n6061 ^ n6062;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:52 */
-  assign n6064 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:47 */
-  assign n6065 = n6063 ^ n6064;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:62 */
-  assign n6066 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:57 */
-  assign n6067 = n6065 ^ n6066;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:72 */
-  assign n6068 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:67 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:129 */
+  assign n6061 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:124 */
+  assign n6062 = n6060 ^ n6061;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:138 */
+  assign n6063 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:133 */
+  assign n6064 = n6062 ^ n6063;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:147 */
+  assign n6065 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:47:142 */
+  assign n6066 = n6064 ^ n6065;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:33 */
+  assign n6067 = crc_reg[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:42 */
+  assign n6068 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:37 */
   assign n6069 = n6067 ^ n6068;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:81 */
-  assign n6070 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:76 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:52 */
+  assign n6070 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:47 */
   assign n6071 = n6069 ^ n6070;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:90 */
-  assign n6072 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:85 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:62 */
+  assign n6072 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:57 */
   assign n6073 = n6071 ^ n6072;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:33 */
-  assign n6074 = crc_reg[10]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:43 */
-  assign n6075 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:38 */
-  assign n6076 = n6074 ^ n6075;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:53 */
-  assign n6077 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:48 */
-  assign n6078 = n6076 ^ n6077;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:63 */
-  assign n6079 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:58 */
-  assign n6080 = n6078 ^ n6079;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:73 */
-  assign n6081 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:68 */
-  assign n6082 = n6080 ^ n6081;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:82 */
-  assign n6083 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:77 */
-  assign n6084 = n6082 ^ n6083;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:91 */
-  assign n6085 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:86 */
-  assign n6086 = n6084 ^ n6085;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:33 */
-  assign n6087 = crc_reg[11]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:43 */
-  assign n6088 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:38 */
-  assign n6089 = n6087 ^ n6088;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:53 */
-  assign n6090 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:48 */
-  assign n6091 = n6089 ^ n6090;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:63 */
-  assign n6092 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:58 */
-  assign n6093 = n6091 ^ n6092;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:72 */
-  assign n6094 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:67 */
-  assign n6095 = n6093 ^ n6094;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:33 */
-  assign n6096 = crc_reg[12]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:43 */
-  assign n6097 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:38 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:72 */
+  assign n6074 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:67 */
+  assign n6075 = n6073 ^ n6074;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:82 */
+  assign n6076 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:77 */
+  assign n6077 = n6075 ^ n6076;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:92 */
+  assign n6078 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:87 */
+  assign n6079 = n6077 ^ n6078;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:101 */
+  assign n6080 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:96 */
+  assign n6081 = n6079 ^ n6080;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:110 */
+  assign n6082 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:105 */
+  assign n6083 = n6081 ^ n6082;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:119 */
+  assign n6084 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:114 */
+  assign n6085 = n6083 ^ n6084;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:128 */
+  assign n6086 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:48:123 */
+  assign n6087 = n6085 ^ n6086;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:33 */
+  assign n6088 = crc_reg[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:42 */
+  assign n6089 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:37 */
+  assign n6090 = n6088 ^ n6089;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:52 */
+  assign n6091 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:47 */
+  assign n6092 = n6090 ^ n6091;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:62 */
+  assign n6093 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:57 */
+  assign n6094 = n6092 ^ n6093;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:72 */
+  assign n6095 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:67 */
+  assign n6096 = n6094 ^ n6095;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:82 */
+  assign n6097 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:77 */
   assign n6098 = n6096 ^ n6097;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:53 */
-  assign n6099 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:48 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:91 */
+  assign n6099 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:86 */
   assign n6100 = n6098 ^ n6099;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:33 */
-  assign n6101 = crc_reg[13]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:43 */
-  assign n6102 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:38 */
-  assign n6103 = n6101 ^ n6102;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:53 */
-  assign n6104 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:48 */
-  assign n6105 = n6103 ^ n6104;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:33 */
-  assign n6106 = crc_reg[14]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:43 */
-  assign n6107 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:38 */
-  assign n6108 = n6106 ^ n6107;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:53 */
-  assign n6109 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:48 */
-  assign n6110 = n6108 ^ n6109;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:33 */
-  assign n6111 = crc_reg[15]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:43 */
-  assign n6112 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:38 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:100 */
+  assign n6101 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:95 */
+  assign n6102 = n6100 ^ n6101;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:109 */
+  assign n6103 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:49:104 */
+  assign n6104 = n6102 ^ n6103;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:33 */
+  assign n6105 = crc_reg[8]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:42 */
+  assign n6106 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:37 */
+  assign n6107 = n6105 ^ n6106;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:52 */
+  assign n6108 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:47 */
+  assign n6109 = n6107 ^ n6108;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:62 */
+  assign n6110 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:57 */
+  assign n6111 = n6109 ^ n6110;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:72 */
+  assign n6112 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:67 */
   assign n6113 = n6111 ^ n6112;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:53 */
-  assign n6114 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:48 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:81 */
+  assign n6114 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:76 */
   assign n6115 = n6113 ^ n6114;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:63 */
-  assign n6116 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:58 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:90 */
+  assign n6116 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:50:85 */
   assign n6117 = n6115 ^ n6116;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:73 */
-  assign n6118 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:68 */
-  assign n6119 = n6117 ^ n6118;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:82 */
-  assign n6120 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:77 */
-  assign n6121 = n6119 ^ n6120;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:91 */
-  assign n6122 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:86 */
-  assign n6123 = n6121 ^ n6122;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:33 */
-  assign n6124 = crc_reg[16]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:43 */
-  assign n6125 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:38 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:33 */
+  assign n6118 = crc_reg[9]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:42 */
+  assign n6119 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:37 */
+  assign n6120 = n6118 ^ n6119;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:52 */
+  assign n6121 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:47 */
+  assign n6122 = n6120 ^ n6121;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:62 */
+  assign n6123 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:57 */
+  assign n6124 = n6122 ^ n6123;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:72 */
+  assign n6125 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:67 */
   assign n6126 = n6124 ^ n6125;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:53 */
-  assign n6127 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:48 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:81 */
+  assign n6127 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:76 */
   assign n6128 = n6126 ^ n6127;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:63 */
-  assign n6129 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:58 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:90 */
+  assign n6129 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:51:85 */
   assign n6130 = n6128 ^ n6129;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:73 */
-  assign n6131 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:68 */
-  assign n6132 = n6130 ^ n6131;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:82 */
-  assign n6133 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:77 */
-  assign n6134 = n6132 ^ n6133;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:91 */
-  assign n6135 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:86 */
-  assign n6136 = n6134 ^ n6135;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:33 */
-  assign n6137 = crc_reg[17]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:43 */
-  assign n6138 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:38 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:33 */
+  assign n6131 = crc_reg[10]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:43 */
+  assign n6132 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:38 */
+  assign n6133 = n6131 ^ n6132;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:53 */
+  assign n6134 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:48 */
+  assign n6135 = n6133 ^ n6134;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:63 */
+  assign n6136 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:58 */
+  assign n6137 = n6135 ^ n6136;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:73 */
+  assign n6138 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:68 */
   assign n6139 = n6137 ^ n6138;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:53 */
-  assign n6140 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:48 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:82 */
+  assign n6140 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:77 */
   assign n6141 = n6139 ^ n6140;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:63 */
-  assign n6142 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:58 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:91 */
+  assign n6142 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:52:86 */
   assign n6143 = n6141 ^ n6142;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:72 */
-  assign n6144 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:67 */
-  assign n6145 = n6143 ^ n6144;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:33 */
-  assign n6146 = crc_reg[18]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:43 */
-  assign n6147 = crc_reg[24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:38 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:33 */
+  assign n6144 = crc_reg[11]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:43 */
+  assign n6145 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:38 */
+  assign n6146 = n6144 ^ n6145;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:53 */
+  assign n6147 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:48 */
   assign n6148 = n6146 ^ n6147;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:53 */
-  assign n6149 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:48 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:63 */
+  assign n6149 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:58 */
   assign n6150 = n6148 ^ n6149;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:63 */
-  assign n6151 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:58 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:72 */
+  assign n6151 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:53:67 */
   assign n6152 = n6150 ^ n6151;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:73 */
-  assign n6153 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:68 */
-  assign n6154 = n6152 ^ n6153;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:83 */
-  assign n6155 = n5747[0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:78 */
-  assign n6156 = n6154 ^ n6155;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:92 */
-  assign n6157 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:87 */
-  assign n6158 = n6156 ^ n6157;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:101 */
-  assign n6159 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:96 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:33 */
+  assign n6153 = crc_reg[12]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:43 */
+  assign n6154 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:38 */
+  assign n6155 = n6153 ^ n6154;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:53 */
+  assign n6156 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:54:48 */
+  assign n6157 = n6155 ^ n6156;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:33 */
+  assign n6158 = crc_reg[13]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:43 */
+  assign n6159 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:38 */
   assign n6160 = n6158 ^ n6159;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:110 */
-  assign n6161 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:105 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:53 */
+  assign n6161 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:55:48 */
   assign n6162 = n6160 ^ n6161;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:33 */
-  assign n6163 = crc_reg[19]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:43 */
-  assign n6164 = crc_reg[25]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:38 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:33 */
+  assign n6163 = crc_reg[14]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:43 */
+  assign n6164 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:38 */
   assign n6165 = n6163 ^ n6164;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:53 */
-  assign n6166 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:48 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:53 */
+  assign n6166 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:56:48 */
   assign n6167 = n6165 ^ n6166;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:63 */
-  assign n6168 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:58 */
-  assign n6169 = n6167 ^ n6168;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:73 */
-  assign n6170 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:68 */
-  assign n6171 = n6169 ^ n6170;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:83 */
-  assign n6172 = n5747[1]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:78 */
-  assign n6173 = n6171 ^ n6172;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:92 */
-  assign n6174 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:87 */
-  assign n6175 = n6173 ^ n6174;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:101 */
-  assign n6176 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:96 */
-  assign n6177 = n6175 ^ n6176;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:110 */
-  assign n6178 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:105 */
-  assign n6179 = n6177 ^ n6178;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:33 */
-  assign n6180 = crc_reg[20]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:43 */
-  assign n6181 = crc_reg[26]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:38 */
-  assign n6182 = n6180 ^ n6181;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:53 */
-  assign n6183 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:48 */
-  assign n6184 = n6182 ^ n6183;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:63 */
-  assign n6185 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:58 */
-  assign n6186 = n6184 ^ n6185;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:73 */
-  assign n6187 = n5747[2]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:68 */
-  assign n6188 = n6186 ^ n6187;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:82 */
-  assign n6189 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:77 */
-  assign n6190 = n6188 ^ n6189;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:91 */
-  assign n6191 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:86 */
-  assign n6192 = n6190 ^ n6191;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:33 */
-  assign n6193 = crc_reg[21]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:43 */
-  assign n6194 = crc_reg[27]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:38 */
-  assign n6195 = n6193 ^ n6194;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:53 */
-  assign n6196 = crc_reg[30]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:48 */
-  assign n6197 = n6195 ^ n6196;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:63 */
-  assign n6198 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:58 */
-  assign n6199 = n6197 ^ n6198;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:73 */
-  assign n6200 = n5747[3]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:68 */
-  assign n6201 = n6199 ^ n6200;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:82 */
-  assign n6202 = n5747[6]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:77 */
-  assign n6203 = n6201 ^ n6202;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:91 */
-  assign n6204 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:86 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:33 */
+  assign n6168 = crc_reg[15]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:43 */
+  assign n6169 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:38 */
+  assign n6170 = n6168 ^ n6169;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:53 */
+  assign n6171 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:48 */
+  assign n6172 = n6170 ^ n6171;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:63 */
+  assign n6173 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:58 */
+  assign n6174 = n6172 ^ n6173;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:73 */
+  assign n6175 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:68 */
+  assign n6176 = n6174 ^ n6175;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:82 */
+  assign n6177 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:77 */
+  assign n6178 = n6176 ^ n6177;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:91 */
+  assign n6179 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:57:86 */
+  assign n6180 = n6178 ^ n6179;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:33 */
+  assign n6181 = crc_reg[16]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:43 */
+  assign n6182 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:38 */
+  assign n6183 = n6181 ^ n6182;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:53 */
+  assign n6184 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:48 */
+  assign n6185 = n6183 ^ n6184;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:63 */
+  assign n6186 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:58 */
+  assign n6187 = n6185 ^ n6186;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:73 */
+  assign n6188 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:68 */
+  assign n6189 = n6187 ^ n6188;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:82 */
+  assign n6190 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:77 */
+  assign n6191 = n6189 ^ n6190;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:91 */
+  assign n6192 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:58:86 */
+  assign n6193 = n6191 ^ n6192;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:33 */
+  assign n6194 = crc_reg[17]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:43 */
+  assign n6195 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:38 */
+  assign n6196 = n6194 ^ n6195;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:53 */
+  assign n6197 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:48 */
+  assign n6198 = n6196 ^ n6197;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:63 */
+  assign n6199 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:58 */
+  assign n6200 = n6198 ^ n6199;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:72 */
+  assign n6201 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:59:67 */
+  assign n6202 = n6200 ^ n6201;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:33 */
+  assign n6203 = crc_reg[18]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:43 */
+  assign n6204 = crc_reg[24]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:38 */
   assign n6205 = n6203 ^ n6204;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:33 */
-  assign n6206 = crc_reg[22]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:43 */
-  assign n6207 = crc_reg[28]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:38 */
-  assign n6208 = n6206 ^ n6207;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:53 */
-  assign n6209 = crc_reg[31]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:48 */
-  assign n6210 = n6208 ^ n6209;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:63 */
-  assign n6211 = n5747[4]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:58 */
-  assign n6212 = n6210 ^ n6211;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:72 */
-  assign n6213 = n5747[7]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:67 */
-  assign n6214 = n6212 ^ n6213;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:33 */
-  assign n6215 = crc_reg[23]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:43 */
-  assign n6216 = crc_reg[29]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:38 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:53 */
+  assign n6206 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:48 */
+  assign n6207 = n6205 ^ n6206;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:63 */
+  assign n6208 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:58 */
+  assign n6209 = n6207 ^ n6208;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:73 */
+  assign n6210 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:68 */
+  assign n6211 = n6209 ^ n6210;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:83 */
+  assign n6212 = n5804[0]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:78 */
+  assign n6213 = n6211 ^ n6212;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:92 */
+  assign n6214 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:87 */
+  assign n6215 = n6213 ^ n6214;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:101 */
+  assign n6216 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:96 */
   assign n6217 = n6215 ^ n6216;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:53 */
-  assign n6218 = n5747[5]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:48 */
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:110 */
+  assign n6218 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:60:105 */
   assign n6219 = n6217 ^ n6218;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:33 */
+  assign n6220 = crc_reg[19]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:43 */
+  assign n6221 = crc_reg[25]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:38 */
+  assign n6222 = n6220 ^ n6221;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:53 */
+  assign n6223 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:48 */
+  assign n6224 = n6222 ^ n6223;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:63 */
+  assign n6225 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:58 */
+  assign n6226 = n6224 ^ n6225;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:73 */
+  assign n6227 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:68 */
+  assign n6228 = n6226 ^ n6227;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:83 */
+  assign n6229 = n5804[1]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:78 */
+  assign n6230 = n6228 ^ n6229;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:92 */
+  assign n6231 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:87 */
+  assign n6232 = n6230 ^ n6231;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:101 */
+  assign n6233 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:96 */
+  assign n6234 = n6232 ^ n6233;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:110 */
+  assign n6235 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:61:105 */
+  assign n6236 = n6234 ^ n6235;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:33 */
+  assign n6237 = crc_reg[20]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:43 */
+  assign n6238 = crc_reg[26]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:38 */
+  assign n6239 = n6237 ^ n6238;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:53 */
+  assign n6240 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:48 */
+  assign n6241 = n6239 ^ n6240;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:63 */
+  assign n6242 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:58 */
+  assign n6243 = n6241 ^ n6242;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:73 */
+  assign n6244 = n5804[2]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:68 */
+  assign n6245 = n6243 ^ n6244;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:82 */
+  assign n6246 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:77 */
+  assign n6247 = n6245 ^ n6246;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:91 */
+  assign n6248 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:62:86 */
+  assign n6249 = n6247 ^ n6248;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:33 */
+  assign n6250 = crc_reg[21]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:43 */
+  assign n6251 = crc_reg[27]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:38 */
+  assign n6252 = n6250 ^ n6251;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:53 */
+  assign n6253 = crc_reg[30]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:48 */
+  assign n6254 = n6252 ^ n6253;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:63 */
+  assign n6255 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:58 */
+  assign n6256 = n6254 ^ n6255;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:73 */
+  assign n6257 = n5804[3]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:68 */
+  assign n6258 = n6256 ^ n6257;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:82 */
+  assign n6259 = n5804[6]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:77 */
+  assign n6260 = n6258 ^ n6259;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:91 */
+  assign n6261 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:63:86 */
+  assign n6262 = n6260 ^ n6261;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:33 */
+  assign n6263 = crc_reg[22]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:43 */
+  assign n6264 = crc_reg[28]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:38 */
+  assign n6265 = n6263 ^ n6264;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:53 */
+  assign n6266 = crc_reg[31]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:48 */
+  assign n6267 = n6265 ^ n6266;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:63 */
+  assign n6268 = n5804[4]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:58 */
+  assign n6269 = n6267 ^ n6268;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:72 */
+  assign n6270 = n5804[7]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:64:67 */
+  assign n6271 = n6269 ^ n6270;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:33 */
+  assign n6272 = crc_reg[23]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:43 */
+  assign n6273 = crc_reg[29]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:38 */
+  assign n6274 = n6272 ^ n6273;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:53 */
+  assign n6275 = n5804[5]; // extract
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:65:48 */
+  assign n6276 = n6274 ^ n6275;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:27:13 */
-  assign n6220 = {n6219, n6214, n6205, n6192, n6179, n6162, n6145, n6136, n6123, n6110, n6105, n6100, n6095, n6086, n6073, n6060, n6047, n6030, n6009, n5984, n5959, n5942, n5925, n5908, n5891, n5872, n5849, n5822, n5803, n5788, n5769, n5754};
+  assign n6277 = {n6276, n6271, n6262, n6249, n6236, n6219, n6202, n6193, n6180, n6167, n6162, n6157, n6152, n6143, n6130, n6117, n6104, n6087, n6066, n6041, n6016, n5999, n5982, n5965, n5948, n5929, n5906, n5879, n5860, n5845, n5826, n5811};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:26:9 */
-  assign n6232 = en ? n6220 : crc_reg;
+  assign n6289 = en ? n6277 : crc_reg;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/crc32.vhd:26:9 */
   always @(posedge clk or posedge rst)
     if (rst)
-      n6233 <= 32'b11111111111111111111111111111111;
+      n6290 <= 32'b11111111111111111111111111111111;
     else
-      n6233 <= n6232;
+      n6290 <= n6289;
 endmodule

@@ -29,11 +29,15 @@ diffs applied at build time, so the chain stays *our VHDL + our patches*.
 | `patches/0001-top-system-remove-pll.patch` | PLL removed, `clk_24m576` and `rst_n` added, dead LRCLK re-time path dropped | `0975f3136d53966e…` |
 | `patches/0002-top-system-split-tristates.patch` | three `inout` ports split into nine unidirectional ones | `cbc0c8f15409efa7…` |
 | `patches/0003-top-system-bind-async-fifo.patch` | FIFO bound to `src/async_fifo.v`, with the reset the megafunction lacked | `68751a654208907e…` |
+| `patches/0004-top-system-reset-release-sync.patch` | a two-flop reset-release synchroniser per clock domain | `044712fe27609b61…` |
+| `patches/0005-top-system-sync-i2c-pads.patch` | two flops on each I2C pad input, in the rmii domain | `8defdd0c03eaead7…` |
 
 Rebuild: `patch -o t1.vhd legacy/rtl/top_system.vhd patches/0001-*.patch`, then
-0002 onto `t1.vhd`, then 0003. Verified byte-identical to the file the
-conversion consumed. Each patch is verified against the unpatched design by
-simulation: [clocking.md](clocking.md), [ports.md](ports.md).
+0002 onto `t1.vhd`, and so on through 0005, in order. Verified byte-identical to the file the
+conversion consumed. Patches 0001-0003 are verified bit-exact against the unpatched design by
+simulation ([clocking.md](clocking.md), [ports.md](ports.md)); 0004 and 0005
+change reset and sampling timing on purpose and are verified by measurement
+([integration.md](integration.md)).
 
 ## Link 2 — conversion to Verilog
 
@@ -46,8 +50,8 @@ simulation: [clocking.md](clocking.md), [ports.md](ports.md).
 
 | File | sha256 |
 | --- | --- |
-| `src/top_system.v` | `f6ccf19e5bc1f3a7…` |
-| all of `src/*.v` concatenated | `3ddb7e78611684bf…` |
+| `src/top_system.v` | `c124f87b9e85e066…` |
+| all of `src/*.v` concatenated | `32178b353e58982d…` |
 
 `src/async_fifo.v` (sha256 `f101cc17cba97dbe…`) is **not** converted: it is
 written from scratch to replace the vendor megafunction, which is a legal
@@ -82,7 +86,7 @@ Full record: [runs.md](runs.md). The netlist was simulated against the VHDL,
 
 ### Full chip — not yet built
 
-Phase 4. The synthesis half is proven: `src/*.v` maps to 637 096 sky130 cells,
+Phase 4. The synthesis half is proven: `src/*.v` maps to 637 127 sky130 cells,
 4.21 mm², with `check` clean ([conversion.md](conversion.md)). Place and route
 of the whole chip has not been run; the decimator's feasibility run
 ([runs.md](runs.md), `decflow`) is what is known so far.

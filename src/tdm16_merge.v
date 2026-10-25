@@ -16,59 +16,59 @@ module tdm16_merge
    output tdm16_valid);
   reg lrclk_d1;
   reg lrclk_d2;
-  wire n903;
-  wire n904;
-  wire [383:0] n905;
-  wire n909;
-  wire [383:0] n924;
-  reg [383:0] n925;
-  reg n926;
-  reg n927;
-  reg n928;
-  assign tdm16_out = n925; //(module output)
-  assign tdm16_valid = n926; //(module output)
+  wire n960;
+  wire n961;
+  wire [383:0] n962;
+  wire n966;
+  wire [383:0] n981;
+  reg [383:0] n982;
+  reg n983;
+  reg n984;
+  reg n985;
+  assign tdm16_out = n982; //(module output)
+  assign tdm16_valid = n983; //(module output)
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:41:12 */
   always @*
-    lrclk_d1 = n927; // (isignal)
+    lrclk_d1 = n984; // (isignal)
   initial
     lrclk_d1 = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:42:12 */
   always @*
-    lrclk_d2 = n928; // (isignal)
+    lrclk_d2 = n985; // (isignal)
   initial
     lrclk_d2 = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:60:44 */
-  assign n903 = ~lrclk_d2;
+  assign n960 = ~lrclk_d2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:60:31 */
-  assign n904 = n903 & lrclk_d1;
+  assign n961 = n960 & lrclk_d1;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:65:42 */
-  assign n905 = {ch_data_a, ch_data_b};
+  assign n962 = {ch_data_a, ch_data_b};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:60:13 */
-  assign n909 = n904 ? 1'b1 : 1'b0;
+  assign n966 = n961 ? 1'b1 : 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:51:9 */
-  assign n924 = n904 ? n905 : n925;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:51:9 */
-  always @(posedge clk or posedge rst)
-    if (rst)
-      n925 <= 384'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
-    else
-      n925 <= n924;
+  assign n981 = n961 ? n962 : n982;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:51:9 */
   always @(posedge clk or posedge rst)
     if (rst)
-      n926 <= 1'b0;
+      n982 <= 384'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
     else
-      n926 <= n909;
+      n982 <= n981;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:51:9 */
   always @(posedge clk or posedge rst)
     if (rst)
-      n927 <= 1'b0;
+      n983 <= 1'b0;
     else
-      n927 <= lrclk_pulse;
+      n983 <= n966;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:51:9 */
   always @(posedge clk or posedge rst)
     if (rst)
-      n928 <= 1'b0;
+      n984 <= 1'b0;
     else
-      n928 <= lrclk_d1;
+      n984 <= lrclk_pulse;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm16_merge.vhd:51:9 */
+  always @(posedge clk or posedge rst)
+    if (rst)
+      n985 <= 1'b0;
+    else
+      n985 <= lrclk_d1;
 endmodule
