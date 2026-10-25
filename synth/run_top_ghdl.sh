@@ -28,11 +28,13 @@ patch -s -o t1.vhd "$RTL/top_system.vhd" "$ROOT/patches/0001-top-system-remove-p
 patch -s -o t2.vhd t1.vhd "$ROOT/patches/0002-top-system-split-tristates.patch"
 patch -s -o t3.vhd t2.vhd "$ROOT/patches/0003-top-system-bind-async-fifo.patch"
 patch -s -o t4.vhd t3.vhd "$ROOT/patches/0004-top-system-reset-release-sync.patch"
-patch -s -o top_asic.vhd t4.vhd "$ROOT/patches/0005-top-system-sync-i2c-pads.patch"
+patch -s -o t5.vhd t4.vhd "$ROOT/patches/0005-top-system-sync-i2c-pads.patch"
+patch -s -o top_asic.vhd t5.vhd "$ROOT/patches/0006-top-system-remove-decimator.patch"
 
-# dependency order; tdm16_rx is excluded (built but not active), ip/ is gone
-FILES="$RTL/net_pkg.vhd $RTL/decim_coef_pkg.vhd $RTL/crc32.vhd $RTL/tdm8_master.vhd \
-$RTL/tdm8_rx.vhd $RTL/tdm16_merge.vhd $RTL/decimator.vhd $RTL/packet_formatter.vhd \
+# dependency order; tdm16_rx is excluded (built but not active), ip/ is gone,
+# the decimator is removed by patch 0006
+FILES="$RTL/net_pkg.vhd $RTL/crc32.vhd $RTL/tdm8_master.vhd \
+$RTL/tdm8_rx.vhd $RTL/tdm16_merge.vhd $RTL/packet_formatter.vhd \
 $RTL/rmii_rx.vhd $RTL/rmii_tx.vhd $RTL/udp_tx_core.vhd $RTL/udp_rx_core.vhd \
 $RTL/arp_responder.vhd $RTL/i2c_master.vhd $RTL/adau_sequencer.vhd top_asic.vhd"
 

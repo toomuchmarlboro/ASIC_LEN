@@ -64,7 +64,7 @@ Every constant, its value as built, and where it lives:
 | `C_SOFT_RESET_FIRST` | true | `adau_sequencer.vhd` | boot order |
 | `C_VERIFY_IDX` | 0 | `adau_sequencer.vhd` | which part is read back |
 | `C_BIT_ADJ` | **-1** | `tdm8_rx.vhd` | **must not change**, found by measurement |
-| `C_DECIMATE` | true | `top_system.vhd` | the decimator is in, 24 kHz output |
+| `C_DECIMATE` | **removed** | — | the decimator is deleted, patch 0006; packets are 96 kHz ([decisions.md](decisions.md), 2026-10-26) |
 | `C_NODE` | 1 | `top_system.vhd` | sets MAC, IP and UDP port |
 | `C_LR_PULSE`, `C_LR_PULSE_BCLKS`, `C_FRAME_BCLKS` | true, 4, 256 | `tdm8_master.vhd` | frame shape |
 | `C_LRCLK_RETIME`, `C_LRCLK_PHASE_PS` | **removed** | — | deleted with the PLL, patch 0001 |
@@ -78,7 +78,7 @@ all three.
 
 | Domain | Frequency | What runs on it |
 | --- | --- | --- |
-| **audio**, `clk_24m576` (internally `clk_18m`) | 24.576 MHz | `u_master`, `u_rx_A`, `u_rx_B`, `u_merge`, `u_decim`, `u_fmt`, the FIFO **write** side, the SDATA activity counters, the LRCLK divider, and the debug-byte synchronisers |
+| **audio**, `clk_24m576` (internally `clk_18m`) | 24.576 MHz | `u_master`, `u_rx_A`, `u_rx_B`, `u_merge`, `u_fmt`, the FIFO **write** side, the SDATA activity counters, the LRCLK divider, and the debug-byte synchronisers |
 | **rmii**, `rmii_ref_clk` | 50 MHz | `u_rmii_rx`, `u_rmii`, `u_udp`, `u_udp_rx`, `u_arp`, `u_i2c_master`, `u_adau_sequencer`, the FIFO **read** side, the TX arbiter, the phantom watchdog, the packet LEDs |
 | **board**, `clk_50m_board` | 50 MHz, separate oscillator | heartbeat, PHY reset delay, ADC reset delay, rail sequencing, the reset and fault counters |
 
@@ -129,7 +129,7 @@ and shifting in `'1'` on release.
 
 | Domain | Reset used by | Signal |
 | --- | --- | --- |
-| audio | `u_master`, `u_rx_A`, `u_rx_B`, `u_merge`, `u_decim`, `u_fmt` | `sys_rst_a` |
+| audio | `u_master`, `u_rx_A`, `u_rx_B`, `u_merge`, `u_fmt` (and `u_decim` until patch 0006 removed it) | `sys_rst_a` |
 | rmii | `u_rmii_rx`, `u_rmii`, `u_udp`, `u_udp_rx`, `u_arp`, `u_i2c_master`, `u_adau_sequencer`, the TX arbiter, the phantom watchdog | `sys_rst_r`, `sys_rst_r_n` |
 | board | PHY reset delay, ADC reset delay, rail sequencing | `sys_rst_b` |
 
@@ -194,6 +194,11 @@ design is deliberately not equivalent to its predecessor.
 ## What Phase 4 needs from this
 
 - `CLOCK_PORT` lists three clocks. Already set in `config.json`.
+- **Done 2026-10-26:** `top_system.sdc`, three clocks at their real periods
+  declared as asynchronous groups, each port timed in its own domain, the
+  asynchronous inputs false-pathed. OpenLane's fallback SDC would have
+  constrained only the first clock in `CLOCK_PORT` (its own warning: "Multi-clock
+  files are not currently supported by the base SDC file").
 - The crossings above are the paths that must not be timed across domains. With
   OpenLane's generic fallback SDC there is no `set_false_path`, so the tool will
   try to time them and may report violations that are not real. A written SDC

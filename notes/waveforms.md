@@ -59,3 +59,21 @@ Depth 8 in the FIFO unit figures is for legibility only; the design uses 512.
 The block-area chart mixes a quick synthesis (decimator, `abc -fast`) with
 OpenLane synthesis (the others), and says so on the figure. It will be redrawn
 from post-route numbers once the blocks have been through the flow.
+
+## Layout
+
+Rendered from the GDSII by `tb/render_layout.py`, KLayout 0.29.4 headless,
+sky130A layer properties from PDK `0fe599b2`. Command in
+[klayout.md](klayout.md), *Headless images*. PNG, not JPEG: the layout is
+fine line work and JPEG smears it.
+
+| Figure | Layout | What it shows |
+| --- | --- | --- |
+| `layout_full1_die.png` | `runs/full1/final/gds/top_system.gds`, sha256 `6275b5aa3561a7da…` | the whole die, 918 x 929 µm, all layers: the met4/met5 power grid covering the core, pin labels on all four edges |
+| `layout_full1_zoom150um.png` | same | 150 µm at the die centre: standard-cell rows, met1-met3 routing, power straps crossing |
+| `layout_full1_zoom30um.png` | same | 30 µm at the die centre: individual cells and wires distinguishable, WORKFLOW's filing plot 3 in kind |
+
+These are of `full1`, which fails the antenna check (18 nets). The filed
+layout and its plots will come from the run that passes; regenerate with the
+`TAG` and `GDS` of that run.
+

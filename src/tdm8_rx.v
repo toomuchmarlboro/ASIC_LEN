@@ -16,101 +16,101 @@ module tdm8_rx
   reg lrclk_d;
   reg lrclk_d2;
   reg sdata_f;
-  wire [262:0] n918;
-  wire [263:0] n919;
-  wire n922;
-  wire n923;
-  wire [23:0] n924;
-  wire [23:0] n925;
-  wire [23:0] n926;
-  wire [23:0] n927;
-  wire [23:0] n928;
-  wire [23:0] n929;
-  wire [23:0] n930;
-  wire [23:0] n931;
-  wire [191:0] n932;
-  wire [191:0] n947;
-  reg [191:0] n948;
-  reg [263:0] n949;
-  reg n950;
-  reg n951;
-  reg n952;
-  assign ch_data_out = n948; //(module output)
+  wire [262:0] n906;
+  wire [263:0] n907;
+  wire n910;
+  wire n911;
+  wire [23:0] n912;
+  wire [23:0] n913;
+  wire [23:0] n914;
+  wire [23:0] n915;
+  wire [23:0] n916;
+  wire [23:0] n917;
+  wire [23:0] n918;
+  wire [23:0] n919;
+  wire [191:0] n920;
+  wire [191:0] n935;
+  reg [191:0] n936;
+  reg [263:0] n937;
+  reg n938;
+  reg n939;
+  reg n940;
+  assign ch_data_out = n936; //(module output)
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:77:12 */
   always @*
-    shift_reg = n949; // (isignal)
+    shift_reg = n937; // (isignal)
   initial
     shift_reg = 264'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:84:12 */
   always @*
-    lrclk_d = n950; // (isignal)
+    lrclk_d = n938; // (isignal)
   initial
     lrclk_d = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:98:12 */
   always @*
-    lrclk_d2 = n951; // (isignal)
+    lrclk_d2 = n939; // (isignal)
   initial
     lrclk_d2 = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:114:12 */
   always @*
-    sdata_f = n952; // (isignal)
+    sdata_f = n940; // (isignal)
   initial
     sdata_f = 1'b0;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:138:35 */
-  assign n918 = shift_reg[262:0]; // extract
+  assign n906 = shift_reg[262:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:138:50 */
-  assign n919 = {n918, sdata_f};
+  assign n907 = {n906, sdata_f};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:147:46 */
-  assign n922 = ~lrclk_d2;
+  assign n910 = ~lrclk_d2;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:147:33 */
-  assign n923 = n922 & lrclk_d;
+  assign n911 = n910 & lrclk_d;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:150:37 */
-  assign n924 = shift_reg[254:231]; // extract
+  assign n912 = shift_reg[254:231]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:150:37 */
-  assign n925 = shift_reg[222:199]; // extract
+  assign n913 = shift_reg[222:199]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:150:37 */
-  assign n926 = shift_reg[190:167]; // extract
+  assign n914 = shift_reg[190:167]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:150:37 */
-  assign n927 = shift_reg[158:135]; // extract
+  assign n915 = shift_reg[158:135]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:150:37 */
-  assign n928 = shift_reg[126:103]; // extract
+  assign n916 = shift_reg[126:103]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:150:37 */
-  assign n929 = shift_reg[94:71]; // extract
+  assign n917 = shift_reg[94:71]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:150:37 */
-  assign n930 = shift_reg[62:39]; // extract
+  assign n918 = shift_reg[62:39]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:150:37 */
-  assign n931 = shift_reg[30:7]; // extract
+  assign n919 = shift_reg[30:7]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:147:13 */
-  assign n932 = {n924, n925, n926, n927, n928, n929, n930, n931};
+  assign n920 = {n912, n913, n914, n915, n916, n917, n918, n919};
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:132:9 */
-  assign n947 = n923 ? n932 : n948;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:132:9 */
-  always @(posedge bclk_in or posedge rst)
-    if (rst)
-      n948 <= 192'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
-    else
-      n948 <= n947;
+  assign n935 = n911 ? n920 : n936;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:132:9 */
   always @(posedge bclk_in or posedge rst)
     if (rst)
-      n949 <= 264'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
+      n936 <= 192'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
     else
-      n949 <= n919;
+      n936 <= n935;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:132:9 */
   always @(posedge bclk_in or posedge rst)
     if (rst)
-      n950 <= 1'b0;
+      n937 <= 264'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
     else
-      n950 <= lrclk_in;
+      n937 <= n907;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:132:9 */
   always @(posedge bclk_in or posedge rst)
     if (rst)
-      n951 <= 1'b0;
+      n938 <= 1'b0;
     else
-      n951 <= lrclk_d;
+      n938 <= lrclk_in;
+  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:132:9 */
+  always @(posedge bclk_in or posedge rst)
+    if (rst)
+      n939 <= 1'b0;
+    else
+      n939 <= lrclk_d;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_rx.vhd:120:9 */
   always @(negedge bclk_in)
-    n952 <= sdata_in;
+    n940 <= sdata_in;
   initial
-    n952 = 1'b0;
+    n940 = 1'b0;
 endmodule

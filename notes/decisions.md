@@ -110,6 +110,8 @@ line can ever stall longer than about 15 µs at 96 kHz.
 
 ## 2026-09-19 — Include the decimator (owner decision, needs re-confirmation)
 
+**Superseded 2026-10-26:** the decimator is removed. See the entry of that date.
+
 **Decision.** The ASIC includes `decimator`, so `C_DECIMATE` stays `true`, the
 frozen firmware's default. Chosen by the project owner from three options.
 
@@ -124,6 +126,9 @@ design. **Re-confirmed by the owner the same day, after seeing that figure**
 15.6 mm².
 
 ## 2026-09-19 — `SYNTH_STRATEGY "AREA 3"` for the decimator
+
+**Superseded 2026-10-26:** with the decimator gone, `config.json` is back to
+`AREA 0`, the brief's setting.
 
 **Decision.** Synthesise the decimator with OpenLane's `AREA 3` script.
 
@@ -231,3 +236,49 @@ a failure. Full evidence in [integration.md](integration.md).
 **Still not fixed:** the ten debug status bytes cross without coherency
 (crossing 3). They are diagnostics, a one-frame inconsistent value is harmless,
 and fixing it would mean a handshake or a hold register in the vendored source.
+
+## 2026-10-26 — Remove the decimator; the full chip carries 96 kHz
+
+**Decision.** `patches/0006-top-system-remove-decimator.patch` deletes
+`u_decim`, its component, `C_DECIMATE` and the selection mux, so
+`packet_formatter` takes `tdm16_merge` directly. `src/decimator.v` is gone.
+Owner's instruction ("full chip with no decimator, we strip decimator
+entirely"), given when asked how to proceed after the 8 October gate.
+
+**Context.** The gate passed with no full-chip layout. The brief's answer is
+the fallback scope (audio path only, no FIFO). The owner chose the full chip
+instead, minus the one block that made it infeasible: the decimator was about
+95 % of the area and alone did not finish routing in 4 hours.
+
+**Alternatives.** The fallback scope; the full chip with the decimator; setting
+`C_DECIMATE := false` and leaving the instance for synthesis to strip. The last
+was rejected because "stripped entirely" should mean the netlist and the
+provenance chain contain no decimator, not that an optimiser happened to remove
+it.
+
+**What it costs and what it changes.**
+
+- Packets are 96 kHz again, the configuration the FPGA source calls the
+  known-good reference. Wire format is unchanged; packet rate is 4x the
+  decimated build. Hosts set for 24 kHz need their rate constant changed.
+- Whole-chip synthesis, `synth/run_src.sh`: 637 127 cells and 4.21 mm² down to
+  **32 227 cells and 0.279 mm²**, `check` clean, no latches.
+- FIFO margin. At 96 kHz the 512-deep FIFO tolerates about 15 µs of line stall
+  against a realistic 7 µs ([fifo.md](fifo.md)): about 2x, not the 8x the
+  decimated stream had. The 2026-09-19 FIFO decision rests on the 96 kHz
+  figure and still holds; the margin is thinner.
+- Every other module is unchanged. With GHDL's net numbering normalised, only
+  `top_system.v` differs from the Phase 3 output, so the Phase 2 formal proofs
+  carry over.
+
+**Verification.** `tb/run_top_port.sh --fast`, 20 ms, now builds the legacy
+reference with `C_DECIMATE := false`, the configuration patch 0006 must equal
+(patches 0004/0005 still shift reset release, so `EXPECT_EQUAL=false`):
+
+| Run | Result |
+| --- | --- |
+| `SDATA_LFSR=false` | toggle counts identical on all 17 outputs; `lrclk_out` +81.38 ns (2 audio clocks), `adc_rst_n` +40 ns (2 board clocks), the 0004 shifts and nothing else |
+| `SDATA_LFSR=true` | identical except `rmii_txd(1:0)`, 0.03 %, the free-running-LFSR frame-phase artifact proved in [integration.md](integration.md); `rmii_tx_en` identical |
+
+`rmii_tx_en` toggles 478 times against 118 in the 24 kHz build: the 4x packet
+rate, so the stream really is undecimated.

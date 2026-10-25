@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Equivalence check for the top-level patches: PLL removal, tristate split,
-# FIFO binding, reset-release synchronisers, I2C pad synchronisers (0001..0005).
+# FIFO binding, reset-release synchronisers, I2C pad synchronisers, decimator
+# removal (0001..0006). The reference is built with C_DECIMATE false to match:
+# the patched top has no decimator, so that is the configuration it must equal.
 # See tb/tb_top_port.vhd, notes/clocking.md, notes/ports.md.
 # Needs ghdl on PATH (notes/environment.md, `tbrun`).
 #
@@ -40,7 +42,12 @@ patch -s -o top_dut1.vhd "$RTL/top_system.vhd" "$ROOT/patches/0001-top-system-re
 patch -s -o top_dut2.vhd top_dut1.vhd "$ROOT/patches/0002-top-system-split-tristates.patch"
 patch -s -o top_dut3.vhd top_dut2.vhd "$ROOT/patches/0003-top-system-bind-async-fifo.patch"
 patch -s -o top_dut4.vhd top_dut3.vhd "$ROOT/patches/0004-top-system-reset-release-sync.patch"
-patch -s -o top_dut.vhd top_dut4.vhd "$ROOT/patches/0005-top-system-sync-i2c-pads.patch"
+patch -s -o top_dut5.vhd top_dut4.vhd "$ROOT/patches/0005-top-system-sync-i2c-pads.patch"
+patch -s -o top_dut.vhd top_dut5.vhd "$ROOT/patches/0006-top-system-remove-decimator.patch"
+
+# reference: the legacy top in its 96 kHz configuration, what 0006 must equal
+[ "$(grep -c "constant C_DECIMATE : boolean := true;" top_ref.vhd)" -eq 1 ] || { echo "C_DECIMATE not found in reference" >&2; exit 2; }
+sed -i "s/constant C_DECIMATE : boolean := true;/constant C_DECIMATE : boolean := false;/" top_ref.vhd
 
 [ -n "$MUTATE" ] && sed -i "$MUTATE" top_dut.vhd
 [ -n "$MUTATE_FILE" ] && sed -i -f "$MUTATE_FILE" top_dut.vhd

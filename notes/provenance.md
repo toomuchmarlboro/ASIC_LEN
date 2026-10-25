@@ -31,9 +31,10 @@ diffs applied at build time, so the chain stays *our VHDL + our patches*.
 | `patches/0003-top-system-bind-async-fifo.patch` | FIFO bound to `src/async_fifo.v`, with the reset the megafunction lacked | `68751a654208907e…` |
 | `patches/0004-top-system-reset-release-sync.patch` | a two-flop reset-release synchroniser per clock domain | `044712fe27609b61…` |
 | `patches/0005-top-system-sync-i2c-pads.patch` | two flops on each I2C pad input, in the rmii domain | `8defdd0c03eaead7…` |
+| `patches/0006-top-system-remove-decimator.patch` | decimator and `C_DECIMATE` removed, 96 kHz packets | `dc3cee8aaf20ef9e…` |
 
 Rebuild: `patch -o t1.vhd legacy/rtl/top_system.vhd patches/0001-*.patch`, then
-0002 onto `t1.vhd`, and so on through 0005, in order. Verified byte-identical to the file the
+0002 onto `t1.vhd`, and so on through 0006, in order. Verified byte-identical to the file the
 conversion consumed. Patches 0001-0003 are verified bit-exact against the unpatched design by
 simulation ([clocking.md](clocking.md), [ports.md](ports.md)); 0004 and 0005
 change reset and sampling timing on purpose and are verified by measurement
@@ -46,12 +47,12 @@ change reset and sampling timing on purpose and are verified by measurement
 | Command | `ghdl --synth --std=08 --latches --out=verilog top_system`, one pass over the whole hierarchy |
 | Wrapper | `synth/convert_vhdl.sh` (applies the patches, converts, splits, adds provenance headers) |
 | Tool | GHDL 6.0.0 (mcode), see [environment.md](environment.md) |
-| Output | `src/*.v`, 14 generated modules, 19 539 lines |
+| Output | `src/*.v`, 13 generated modules, 13 768 lines (14 and 19 539 before patch 0006) |
 
 | File | sha256 |
 | --- | --- |
-| `src/top_system.v` | `c124f87b9e85e066…` |
-| all of `src/*.v` concatenated | `32178b353e58982d…` |
+| `src/top_system.v` | `029225f80130e6af…` |
+| all of `src/*.v` concatenated | `8a6073bbc71bb246…` |
 
 `src/async_fifo.v` (sha256 `f101cc17cba97dbe…`) is **not** converted: it is
 written from scratch to replace the vendor megafunction, which is a legal
@@ -66,7 +67,8 @@ rest: [conversion.md](conversion.md).
 
 | File | Design | sha256 |
 | --- | --- | --- |
-| `config.json` | `top_system`, the full chip | `3c3d901821a147a8…` |
+| `config.json` | `top_system`, the full chip | `e52a1864b476f365…` |
+| `top_system.sdc` | three asynchronous clocks, per-domain IO | `82b6b39ecc6fc87f…` |
 | `config_tdm8_rx.json` | `tdm8_rx` alone, Phase 0 | `9f2f5856d3b52450…` |
 
 ## Link 4 — layout

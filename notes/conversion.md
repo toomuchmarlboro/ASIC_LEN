@@ -50,12 +50,22 @@ differently.
 
 | File | From | Notes |
 | --- | --- | --- |
-| `crc32.v`, `tdm8_master.v`, `tdm8_rx.v`, `tdm16_merge.v`, `decimator.v`, `packet_formatter.v`, `rmii_rx.v`, `rmii_tx.v`, `udp_tx_core.v`, `udp_rx_core.v`, `arp_responder.v`, `i2c_master.v`, `adau1978_sequencer.v` | the matching `legacy/rtl/*.vhd` | generated |
+| `crc32.v`, `tdm8_master.v`, `tdm8_rx.v`, `tdm16_merge.v`, `packet_formatter.v`, `rmii_rx.v`, `rmii_tx.v`, `udp_tx_core.v`, `udp_rx_core.v`, `arp_responder.v`, `i2c_master.v`, `adau1978_sequencer.v` | the matching `legacy/rtl/*.vhd` | generated |
 | `top_system.v` | `legacy/rtl/top_system.vhd` + patches 0001-0005 | generated |
 | `async_fifo.v` | nothing - written by hand | the replacement for the vendor FIFO, [fifo.md](fifo.md) |
 
 19 539 lines in total. `tdm16_rx` is excluded, as the brief says, and is not
 instantiated by the top. `ip/` is gone: the PLL was deleted in Phase 1a.
+
+**2026-10-26: the decimator is gone.** Patch 0006 removes it from the top
+(owner's decision, [decisions.md](decisions.md)), so `src/decimator.v` was
+deleted and the converter no longer analyses `decimator.vhd` or
+`decim_coef_pkg.vhd`. `src/` is now 13 generated modules plus the FIFO,
+13 768 lines. Normalised for GHDL's numbering, every module except
+`top_system.v` is identical to the Phase 3 output, so the proofs below
+still apply. Where this file says "the chip" below, the figures are the
+pre-0006 design with the decimator; the current whole-chip synthesis is
+**32 227 cells, 0.279 mm²**, `check` clean (`synth/run_src.sh`).
 
 **Regenerating renumbers everything.** GHDL numbers internal signals globally,
 so adding anything to the top shifts the `nNNN` names in every module and the

@@ -7,8 +7,10 @@
     "clk_50m_board"
   ],
   "CLOCK_PERIOD": 40,
+  "PNR_SDC_FILE": "dir::top_system.sdc",
+  "SIGNOFF_SDC_FILE": "dir::top_system.sdc",
   "FP_CORE_UTIL": 35,
   "PL_TARGET_DENSITY_PCT": 40,
-  "SYNTH_STRATEGY": "AREA 3",
+  "SYNTH_STRATEGY": "AREA 0",
   "RUN_LINTER": true
 }

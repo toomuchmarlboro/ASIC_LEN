@@ -20,12 +20,36 @@ its own. Pick one:
 
 | How | What to do | Notes |
 | --- | --- | --- |
-| At the machine, or AnyDesk to its desktop | open a terminal there, `export DISPLAY=:0` | best for layout work |
-| SSH with X forwarding | `ssh -X user@server` from the laptop | works, sluggish on big layouts |
+| Pull the GDS to the laptop | `scp` the `.gds` and `$LYP`, open in Windows KLayout, **File > Load Layer Properties** | the reliable route |
+| SSH with X forwarding | `ssh -X user@server` from the laptop (on Windows, start an X server such as VcXsrv first); do **not** set `DISPLAY` yourself | works, sluggish on big layouts |
+| Qt's VNC output | `QT_QPA_PLATFORM=vnc:size=1600x1000:port=5917` in front of `klayout`, then `ssh -L 5917:localhost:5917` and a VNC viewer on `localhost:5917` | no password on that port: close KLayout when done, the server is shared |
+| No GUI at all | `tb/render_layout.py`, see *Headless images* below | images only, no interaction |
 
-Check it before launching anything: `echo $DISPLAY` must print something
-(`:0`, `localhost:10.0`). If it is empty, KLayout will start and immediately
+**`DISPLAY=:0` does not work for this account (checked 2026-10-26).** Display
+`:0` on the server is the desktop session of another user (`viblab`, on
+`tty7`), so KLayout fails with "Authorization required, but no authorization
+protocol specified" and then "could not load the Qt platform plugin xcb". That
+is a permissions question, not a KLayout one; only that user or an admin can
+change it.
+
+For X forwarding, check before launching anything: `echo $DISPLAY` must print
+something (`localhost:10.0`). If it is empty, KLayout will start and immediately
 fail with "cannot connect to X server".
+
+### Headless images
+
+When no display is available, KLayout renders straight to PNG. Run from the repo
+root:
+
+```bash
+source ~/tools/olenv.sh
+olrun "cd <repo> && GDS=runs/full1/final/gds/top_system.gds OUT=notes/figures TAG=full1 \
+       LYP=$LYP QT_QPA_PLATFORM=offscreen klayout -z -nc -rx -r tb/render_layout.py"
+```
+
+It writes the whole die and two zooms centred on it, 150 µm and 30 µm, as
+`layout_<TAG>_*.png`. The output is deterministic: a rerun is byte-identical.
+The images are listed in [waveforms.md](waveforms.md).
 
 ## 2. Launch KLayout on the layout
 
