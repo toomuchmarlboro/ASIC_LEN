@@ -195,3 +195,59 @@ is **not** evidence that the block cannot route. What the run does establish:
 
 Next time it needs a longer limit and a quiet machine. The server has 46 GB, so
 memory is not yet the binding constraint; wall time is.
+
+## full1 — 2026-10-26 — first full-chip run, decimator removed
+
+The whole chip, `src/*.v` after patches 0001-0006 (no decimator, 96 kHz
+packets), three clocks under `top_system.sdc`.
+
+| | |
+| --- | --- |
+| Command | `olrun "cd <repo> && nice -n 10 timeout 21600 openlane --run-tag full1 config.json"` |
+| Config | `config.json` sha256 `e52a1864b476f365…`: as the brief except three `CLOCK_PORT`s, `PNR_SDC_FILE` / `SIGNOFF_SDC_FILE` = `top_system.sdc`. Hold margin and CTS at OpenLane defaults |
+| Source | `src/*.v` concatenated sha256 `8a6073bbc71bb246…`; SDC `82b6b39ecc6fc87f…` |
+| Tools | as `tdm8rx4`: OpenLane 2.3.10 `a7b0e6d`, PDK sky130A `0fe599b2` |
+| Wall time | 22 min (00:12 to 00:34), detailed routing 1 min 47 s, 2 GB peak in routing |
+| Outcome | **Flow complete, GDSII produced. DRC and LVS pass, antenna fails** (`74-misc-reportmanufacturability`) |
+| GDSII | `runs/full1/final/gds/top_system.gds`, 64 890 716 bytes, sha256 `6275b5aa3561a7daa906dfeeb401cf4549d96a999aa6287e35c35ee825674c97` |
+| Synthesis netlist | `06-yosys-synthesis/top_system.nl.v` sha256 `29dfba707041d2d2…` |
+| Post-route netlist | `final/nl/top_system.nl.v` sha256 `abf6cf655b1052d7…` |
+
+Key numbers, `final/metrics.json`:
+
+| | |
+| --- | --- |
+| Die | 918.255 x 928.975 µm, 0.853 mm²; core 0.822 mm² |
+| Instances | 40 850 (excluding 52 373 fill): 6 839 flops, 11 741 logic, 11 725 tap, 8 504 timing-repair buffers, 6 638 of them hold buffers, 1 619 clock-tree cells, 170 antenna diodes |
+| Instance area | 0.396 mm², 48.2 % utilisation |
+| Setup | worst slack **+7.86 ns**, `max_ss_100C_1v60`, 0 violations |
+| Hold | worst slack **+0.102 ns**, `max_ff_n40C_1v95`, 0 violations |
+| DRC | 0 Magic, 0 KLayout, 0 router |
+| LVS | 0 errors, 0 unmatched nets, 0 unmatched devices |
+| Antenna | **18 nets, 19 pins**, worst ratio 2.70 (`net892`, met2) |
+| Max slew / cap / fanout | 142 / 38 / 391 violations; `design__violations` 0, so the flow does not count them |
+| Power | 17.1 mW at default activity (12.9 internal, 4.2 switching) |
+
+### What it showed
+
+**1. The fallback SDC would have timed one clock.** OpenLane's base SDC
+constrains only the first `CLOCK_PORT` (it warns "Multi-clock files are not
+currently supported"). `top_system.sdc` was written before this run; see
+[integration.md](integration.md).
+
+**2. Pre-placement setup was -23 ns, all in `clk_rmii`, all from one net.**
+`u_fifo.rbin[0]`, the FIFO read address, drives 1 113 multiplexer selects
+across the 512-word read mux; unbuffered, that net alone was 30 ns. The
+resizer buffered it and post-route setup is +7.86 ns. Read pre-placement
+timing on this design accordingly.
+
+**3. Antenna repair was not enough at defaults.** The pre-repair check had 83
+lines; 3 iterations at a 10 % margin left 18 nets. All are long fanout or
+data nets on met1-met3.
+
+**4. Hold fixing is a large share of the cells.** 6 638 hold buffers at the
+default 0.1 ns margin, against 4 096 storage flops in the FIFO. Same effect as
+Phase 0, where margin 0 halved them. Left at default here: this design has real
+CDC and the margin is the safer setting.
+
+Images of this layout: [waveforms.md](waveforms.md), *Layout*.

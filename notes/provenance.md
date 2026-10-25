@@ -86,12 +86,17 @@ rest: [conversion.md](conversion.md).
 Full record: [runs.md](runs.md). The netlist was simulated against the VHDL,
 [phase0.md](phase0.md).
 
-### Full chip — not yet built
+### Full chip
 
-Phase 4. The synthesis half is proven: `src/*.v` maps to 637 127 sky130 cells,
-4.21 mm², with `check` clean ([conversion.md](conversion.md)). Place and route
-of the whole chip has not been run; the decimator's feasibility run
-([runs.md](runs.md), `decflow`) is what is known so far.
+Every full-chip run's GDSII is committed, compressed, in `gds/`, with both
+hashes: [../gds/README.md](../gds/README.md). Runs are recorded in
+[runs.md](runs.md).
+
+| Run | Input | Config | GDSII sha256 | Signoff |
+| --- | --- | --- | --- | --- |
+| `full1` | `src/*.v` `8a6073bbc71bb246…` (patches 0001-0006) | `config.json` `e52a1864b476f365…`, `top_system.sdc` `82b6b39ecc6fc87f…` | `6275b5aa3561a7da…`, in git as `gds/top_system_full1.gds.gz` | DRC 0, LVS 0, antenna 18 nets: **not the filing candidate** |
+
+Flow: OpenLane 2.3.10 commit `a7b0e6db…`, PDK sky130A `0fe599b2…`, as Phase 0.
 
 ## What this chain does not cover
 
@@ -100,4 +105,5 @@ of the whole chip has not been run; the decimator's feasibility run
 - `legacy/ip/` is deliberately absent: the vendor megafunctions are not
   vendored into the repository that carries the ownership declaration.
 - The Phase 0 GDSII is of `tdm8_rx` alone, not the registered design. The
-  artifact for filing is the full-chip GDSII, which does not exist yet.
+  artifact for filing is a full-chip GDSII, from the first run that passes
+  signoff (see *Full chip* above).
