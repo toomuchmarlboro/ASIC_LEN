@@ -16,9 +16,10 @@
 | [waveforms.md](waveforms.md) | Every figure in `figures/`, what it shows, how to regenerate it |
 | [decisions.md](decisions.md) | Non-obvious choices, with alternatives and cost |
 | [results.md](results.md) | Numbers, each traceable to the command that produced it |
+| [channels24.md](channels24.md) | The 24-channel design that is filed: patches 0007-0010, what changed, verification |
 | [tdm8_rx.md](tdm8_rx.md) | `tdm8_rx` conversion record — folds into `conversion.md` at Phase 2 |
-
-Not yet written, one per WORKFLOW.md: `drc.md`, `filing.md` (Phase 4 and 5).
+| [drc.md](drc.md) | Physical verification of the filed layout (`full8`): DRC, LVS, antenna, all zero |
+| [filing.md](filing.md) | DTLST artifacts: the plots, how each was made, the uraian claims and their evidence |
 
 ## Where Phase 0 stands
 

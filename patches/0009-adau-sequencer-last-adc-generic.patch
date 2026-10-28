@@ -1,0 +1,46 @@
+--- a/adau_sequencer.vhd
++++ b/adau_sequencer.vhd
+@@ -7,7 +7,12 @@
+         -- 50 MHz clock = 20 ns period. 
+         -- Datasheet requires ~10 ms after DVDD > 1.2V and stable clocks for PLL lock.
+         -- We wait 40 ms just to be absolutely safe (2,000,000 clock cycles).
+-        BOOT_DELAY_CYCLES : integer := 2000000 
++        BOOT_DELAY_CYCLES : integer := 2000000;
++        -- [ASIC] Index of the last part on this bus. 3 = four parts at
++        -- 0x11/0x31/0x51/0x71, the FPGA build. The ASIC's second I2C bus
++        -- carries two parts (0x11/0x31) and sets 1, so boot and the runtime
++        -- poll stop there instead of addressing parts that are not fitted.
++        G_LAST_ADC : integer range 0 to 3 := 3
+     );
+     port (
+         clk         : in  std_logic;
+@@ -700,7 +705,7 @@
+                         if srst_pass = '1' or pwup_pass = '1'
+                            or reg_idx = LAST_REG - 1 then
+                             reg_idx <= (others => '0');
+-                            if adc_idx = 3 then
++                            if adc_idx = G_LAST_ADC then
+                                 adc_idx <= (others => '0');
+                                 -- Settle after BOTH passes: once to let the
+                                 -- PLLs lock before PWUP, once after PWUP before
+@@ -823,14 +828,18 @@
+                                 pll_mask(to_integer(poll_idx)) <= '0';
+                             end if;
+                             -- walk all four parts, then advance the register
+-                            if poll_idx = 3 then
++                            if poll_idx = G_LAST_ADC then
+                                 if poll_reg = 5 then
+                                     poll_reg <= "000";
+                                 else
+                                     poll_reg <= poll_reg + 1;
+                                 end if;
+                             end if;
+-                            poll_idx    <= poll_idx + 1;
++                            if G_LAST_ADC /= 3 and poll_idx = G_LAST_ADC then
++                                poll_idx <= (others => '0');  -- [ASIC] at 3 it wraps by itself
++                            else
++                                poll_idx <= poll_idx + 1;
++                            end if;
+                             polling     <= '0';
+                             i2c_rd_mode <= '0';
+                             state       <= ST_IDLE;

@@ -19,6 +19,9 @@
 module tb_fifo_system;
 
     parameter AW = 10;
+    // audio bytes per frame: 48 = 16 channels (FPGA), 72 = 24 channels (ASIC)
+    parameter NB = 48;
+    localparam PAY = 10 + 8 * (2 + NB);     // 410 or 602
     localparam DEPTH = 1 << AW;
 
     integer PERIOD, STALL, NPKT;
@@ -34,7 +37,7 @@ module tb_fifo_system;
     // ---- producer ---------------------------------------------------------
 
     reg          tdm_valid = 1'b0;
-    reg  [383:0] tdm_data  = 384'd0;
+    reg  [8*NB-1:0] tdm_data = {8*NB{1'b0}};
     wire         fifo_wr_en;
     wire [7:0]   fifo_wr_data;
     wire         packet_ready;
@@ -143,18 +146,18 @@ module tb_fifo_system;
         if (!tx_start) byte_k = 0;
         else if (tx_ready) begin
             if (byte_k >= 42) begin
-                if (pkts * 410 + (byte_k - 42) >= w) begin
+                if (pkts * PAY + (byte_k - 42) >= w) begin
                     errors = errors + 1;
                     if (errors < 6) $display("ERROR pkt %0d byte %0d: read before written", pkts, byte_k);
-                end else if (tx_data !== sb[pkts * 410 + (byte_k - 42)]) begin
+                end else if (tx_data !== sb[pkts * PAY + (byte_k - 42)]) begin
                     errors = errors + 1;
                     if (errors < 6) $display("ERROR pkt %0d byte %0d: got %h expected %h",
-                                             pkts, byte_k, tx_data, sb[pkts * 410 + (byte_k - 42)]);
+                                             pkts, byte_k, tx_data, sb[pkts * PAY + (byte_k - 42)]);
                 end
                 payload_bytes = payload_bytes + 1;
             end
             byte_k = byte_k + 1;
-            if (byte_k == 452) begin
+            if (byte_k == 42 + PAY) begin
                 pkts = pkts + 1;
                 byte_k = 0;
             end
@@ -177,15 +180,15 @@ module tb_fifo_system;
         repeat (4) @(posedge clk24);
 
         for (f = 0; f < NPKT * 8; f = f + 1) begin
-            // frame data: byte i of frame f is (f*48 + i), so any loss shows
-            for (i = 0; i < 48; i = i + 1) tdm_data[383 - 8*i -: 8] = (f * 48 + i) & 8'hFF;
+            // frame data: byte i of frame f is (f*NB + i), so any loss shows
+            for (i = 0; i < NB; i = i + 1) tdm_data[8*NB-1 - 8*i -: 8] = (f * NB + i) & 8'hFF;
             @(posedge clk24); tdm_valid <= 1'b1;
             @(posedge clk24); tdm_valid <= 1'b0;
             repeat (PERIOD - 2) @(posedge clk24);
         end
         repeat (4000) @(posedge clk50);
-        $display("period=%0d clks (%0d Hz)  stall=%0d ns  AW=%0d depth=%0d",
-                 PERIOD, 24576000 / PERIOD, STALL, AW, DEPTH);
+        $display("period=%0d clks (%0d Hz)  stall=%0d ns  AW=%0d depth=%0d  payload=%0d",
+                 PERIOD, 24576000 / PERIOD, STALL, AW, DEPTH, PAY);
         $display("packets sent=%0d  payload bytes checked=%0d  written=%0d read=%0d  peak occupancy=%0d  dropped writes=%0d  errors=%0d",
                  pkts, payload_bytes, w, r, peak, overflow_drops, errors);
         if (errors == 0 && overflow_drops == 0 && pkts >= NPKT - 1) $display("SYSTEM PASS");

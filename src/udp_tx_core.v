@@ -1,5 +1,5 @@
 // DO NOT EDIT. Regenerate with synth/convert_vhdl.sh; see notes/conversion.md.
-// Generated from legacy/rtl/udp_tx_core.vhd,
+// Generated from legacy/rtl/udp_tx_core.vhd with patches/0008 applied,
 // by `ghdl --synth --std=08 --latches --out=verilog top_system`, which converts
 // the whole hierarchy in one pass so the top's generic values are applied.
 // Source: UATR_TDM commit c1fc108c68fad7cef11b884a3e889c5dd4281cc6, vendored in legacy/rtl.
@@ -25,554 +25,554 @@ module udp_tx_core
   reg sync_ready_3;
   reg trigger;
   reg state;
-  reg [8:0] byte_cnt;
+  reg [9:0] byte_cnt;
   reg tx_req;
   wire [7:0] next_byte;
   wire [15:0] ip_checksum;
-  wire [15:0] n1382;
-  wire [31:0] n1384;
-  wire [31:0] n1385;
-  wire [15:0] n1387;
-  wire [31:0] n1388;
-  wire [31:0] n1389;
-  wire [15:0] n1390;
-  wire [31:0] n1391;
-  wire [31:0] n1392;
-  wire [15:0] n1393;
-  wire [31:0] n1394;
-  wire [31:0] n1395;
-  wire [31:0] n1397;
-  wire [31:0] n1399;
-  wire [31:0] n1400;
-  wire [31:0] n1402;
-  wire [31:0] n1404;
-  wire [31:0] n1405;
-  wire [15:0] n1406;
-  wire [15:0] n1407;
-  wire n1411;
-  wire n1414;
-  wire [7:0] n1422;
-  wire n1424;
-  wire [7:0] n1425;
-  wire n1427;
-  wire [7:0] n1428;
-  wire n1430;
-  wire [7:0] n1431;
-  wire n1433;
-  wire [7:0] n1434;
-  wire n1436;
-  wire [7:0] n1437;
-  wire n1439;
-  wire [7:0] n1440;
-  wire n1442;
-  wire [7:0] n1443;
-  wire n1445;
-  wire [7:0] n1446;
-  wire n1448;
-  wire [7:0] n1449;
-  wire n1451;
-  wire [7:0] n1452;
-  wire n1454;
-  wire [7:0] n1455;
-  wire n1457;
-  wire n1459;
-  wire n1461;
-  wire n1463;
-  wire n1465;
-  wire n1467;
-  wire n1469;
-  wire n1471;
-  wire n1473;
-  wire n1475;
-  wire n1477;
-  wire n1479;
-  wire n1481;
-  wire [7:0] n1482;
-  wire n1484;
-  wire [7:0] n1485;
-  wire n1487;
-  wire [7:0] n1488;
-  wire n1490;
-  wire [7:0] n1491;
-  wire n1493;
-  wire [7:0] n1494;
-  wire n1496;
-  wire [7:0] n1497;
-  wire n1499;
-  wire [7:0] n1500;
-  wire n1502;
-  wire [7:0] n1503;
-  wire n1505;
-  wire [7:0] n1506;
-  wire n1508;
-  wire [7:0] n1509;
-  wire n1511;
-  wire [7:0] n1512;
-  wire n1514;
-  wire [7:0] n1515;
-  wire n1517;
-  wire [7:0] n1518;
-  wire n1520;
-  wire [7:0] n1521;
-  wire n1523;
-  wire n1525;
-  wire n1527;
-  wire n1529;
-  wire n1531;
-  wire [41:0] n1532;
-  reg [7:0] n1549;
-  wire [7:0] n1554;
-  wire n1556;
-  wire [8:0] n1558;
-  wire n1560;
-  wire n1562;
-  wire [31:0] n1563;
-  wire n1565;
-  wire [31:0] n1566;
-  wire [31:0] n1568;
-  wire [8:0] n1569;
-  wire [31:0] n1570;
-  wire n1572;
-  wire [31:0] n1573;
-  wire n1575;
+  wire [15:0] n1507;
+  wire [31:0] n1509;
+  wire [31:0] n1510;
+  wire [15:0] n1512;
+  wire [31:0] n1513;
+  wire [31:0] n1514;
+  wire [15:0] n1515;
+  wire [31:0] n1516;
+  wire [31:0] n1517;
+  wire [15:0] n1518;
+  wire [31:0] n1519;
+  wire [31:0] n1520;
+  wire [31:0] n1522;
+  wire [31:0] n1524;
+  wire [31:0] n1525;
+  wire [31:0] n1527;
+  wire [31:0] n1529;
+  wire [31:0] n1530;
+  wire [15:0] n1531;
+  wire [15:0] n1532;
+  wire n1536;
+  wire n1539;
+  wire [7:0] n1547;
+  wire n1549;
+  wire [7:0] n1550;
+  wire n1552;
+  wire [7:0] n1553;
+  wire n1555;
+  wire [7:0] n1556;
+  wire n1558;
+  wire [7:0] n1559;
+  wire n1561;
+  wire [7:0] n1562;
+  wire n1564;
+  wire [7:0] n1565;
+  wire n1567;
+  wire [7:0] n1568;
+  wire n1570;
+  wire [7:0] n1571;
+  wire n1573;
+  wire [7:0] n1574;
   wire n1576;
+  wire [7:0] n1577;
   wire n1579;
-  wire n1581;
-  wire [7:0] n1582;
+  wire [7:0] n1580;
+  wire n1582;
   wire n1584;
-  wire [8:0] n1586;
+  wire n1586;
   wire n1588;
   wire n1590;
-  wire [7:0] n1591;
   wire n1592;
-  wire [8:0] n1593;
   wire n1594;
   wire n1596;
-  wire [1:0] n1597;
-  reg n1600;
-  reg [7:0] n1603;
-  reg n1605;
-  reg [8:0] n1607;
-  reg n1609;
-  reg n1626;
-  reg [7:0] n1627;
-  reg n1628;
-  reg n1629;
-  reg n1630;
-  reg n1631;
-  reg n1632;
-  reg [8:0] n1633;
-  reg n1634;
-  assign fifo_rd_en = n1626; //(module output)
+  wire n1598;
+  wire n1600;
+  wire n1602;
+  wire n1604;
+  wire n1606;
+  wire [7:0] n1607;
+  wire n1609;
+  wire [7:0] n1610;
+  wire n1612;
+  wire [7:0] n1613;
+  wire n1615;
+  wire [7:0] n1616;
+  wire n1618;
+  wire [7:0] n1619;
+  wire n1621;
+  wire [7:0] n1622;
+  wire n1624;
+  wire [7:0] n1625;
+  wire n1627;
+  wire [7:0] n1628;
+  wire n1630;
+  wire [7:0] n1631;
+  wire n1633;
+  wire [7:0] n1634;
+  wire n1636;
+  wire [7:0] n1637;
+  wire n1639;
+  wire [7:0] n1640;
+  wire n1642;
+  wire [7:0] n1643;
+  wire n1645;
+  wire [7:0] n1646;
+  wire n1648;
+  wire n1650;
+  wire n1652;
+  wire n1654;
+  wire n1656;
+  wire [41:0] n1657;
+  reg [7:0] n1674;
+  wire [7:0] n1679;
+  wire n1681;
+  wire [9:0] n1683;
+  wire n1685;
+  wire n1687;
+  wire [31:0] n1688;
+  wire n1690;
+  wire [31:0] n1691;
+  wire [31:0] n1693;
+  wire [9:0] n1694;
+  wire [31:0] n1695;
+  wire n1697;
+  wire [31:0] n1698;
+  wire n1700;
+  wire n1701;
+  wire n1704;
+  wire n1706;
+  wire [7:0] n1707;
+  wire n1709;
+  wire [9:0] n1711;
+  wire n1713;
+  wire n1715;
+  wire [7:0] n1716;
+  wire n1717;
+  wire [9:0] n1718;
+  wire n1719;
+  wire n1721;
+  wire [1:0] n1722;
+  reg n1725;
+  reg [7:0] n1728;
+  reg n1730;
+  reg [9:0] n1732;
+  reg n1734;
+  reg n1751;
+  reg [7:0] n1752;
+  reg n1753;
+  reg n1754;
+  reg n1755;
+  reg n1756;
+  reg n1757;
+  reg [9:0] n1758;
+  reg n1759;
+  assign fifo_rd_en = n1751; //(module output)
   assign tx_start = tx_req; //(module output)
-  assign tx_data = n1627; //(module output)
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:42:12 */
+  assign tx_data = n1752; //(module output)
+  /*# udp_tx_core.vhd:49:12 */
   always @*
-    sync_ready_1 = n1628; // (isignal)
+    sync_ready_1 = n1753; // (isignal)
   initial
     sync_ready_1 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:43:12 */
+  /*# udp_tx_core.vhd:50:12 */
   always @*
-    sync_ready_2 = n1629; // (isignal)
+    sync_ready_2 = n1754; // (isignal)
   initial
     sync_ready_2 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:44:12 */
+  /*# udp_tx_core.vhd:51:12 */
   always @*
-    sync_ready_3 = n1630; // (isignal)
+    sync_ready_3 = n1755; // (isignal)
   initial
     sync_ready_3 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:45:12 */
+  /*# udp_tx_core.vhd:52:12 */
   always @*
-    trigger = n1631; // (isignal)
+    trigger = n1756; // (isignal)
   initial
     trigger = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:48:12 */
+  /*# udp_tx_core.vhd:55:12 */
   always @*
-    state = n1632; // (isignal)
+    state = n1757; // (isignal)
   initial
     state = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:59:12 */
+  /*# udp_tx_core.vhd:66:12 */
   always @*
-    byte_cnt = n1633; // (isignal)
+    byte_cnt = n1758; // (isignal)
   initial
-    byte_cnt = 9'b000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:60:12 */
+    byte_cnt = 10'b0000000000;
+  /*# udp_tx_core.vhd:67:12 */
   always @*
-    tx_req = n1634; // (isignal)
+    tx_req = n1759; // (isignal)
   initial
     tx_req = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:61:12 */
-  assign next_byte = n1549; // (signal)
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:83:12 */
-  assign ip_checksum = n1407; // (signal)
+  /*# udp_tx_core.vhd:68:12 */
+  assign next_byte = n1674; // (signal)
+  /*# udp_tx_core.vhd:90:12 */
+  assign ip_checksum = n1532; // (signal)
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:44:30 */
-  assign n1382 = fpga_ip[31:16]; // extract
+  assign n1507 = fpga_ip[31:16]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:44:16 */
-  assign n1384 = {16'b0, n1382};  // uext
+  assign n1509 = {16'b0, n1507};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:44:16 */
-  assign n1385 = 32'b00000000000000001100011011000111 + n1384;
+  assign n1510 = 32'b00000000000000001100011110000111 + n1509;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:45:30 */
-  assign n1387 = fpga_ip[15:0]; // extract
+  assign n1512 = fpga_ip[15:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:45:16 */
-  assign n1388 = {16'b0, n1387};  // uext
+  assign n1513 = {16'b0, n1512};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:45:16 */
-  assign n1389 = n1385 + n1388;
+  assign n1514 = n1510 + n1513;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:46:30 */
-  assign n1390 = pc_ip[31:16]; // extract
+  assign n1515 = pc_ip[31:16]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:46:16 */
-  assign n1391 = {16'b0, n1390};  // uext
+  assign n1516 = {16'b0, n1515};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:46:16 */
-  assign n1392 = n1389 + n1391;
+  assign n1517 = n1514 + n1516;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:47:30 */
-  assign n1393 = pc_ip[15:0]; // extract
+  assign n1518 = pc_ip[15:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:47:16 */
-  assign n1394 = {16'b0, n1393};  // uext
+  assign n1519 = {16'b0, n1518};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:47:16 */
-  assign n1395 = n1392 + n1394;
+  assign n1520 = n1517 + n1519;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:52:17 */
-  assign n1397 = n1395 & 32'b00000000000000001111111111111111;
+  assign n1522 = n1520 & 32'b00000000000000001111111111111111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:52:39 */
-  assign n1399 = n1395 >> 32'b00000000000000000000000000010000;
+  assign n1524 = n1520 >> 32'b00000000000000000000000000010000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:52:34 */
-  assign n1400 = n1397 + n1399;
+  assign n1525 = n1522 + n1524;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:53:17 */
-  assign n1402 = n1400 & 32'b00000000000000001111111111111111;
+  assign n1527 = n1525 & 32'b00000000000000001111111111111111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:53:39 */
-  assign n1404 = n1400 >> 32'b00000000000000000000000000010000;
+  assign n1529 = n1525 >> 32'b00000000000000000000000000010000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:53:34 */
-  assign n1405 = n1402 + n1404;
+  assign n1530 = n1527 + n1529;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:55:38 */
-  assign n1406 = n1405[15:0]; // extract
+  assign n1531 = n1530[15:0]; // extract
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/net_pkg.vhd:55:33 */
-  assign n1407 = ~n1406;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:98:29 */
-  assign n1411 = sync_ready_2 != sync_ready_3;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:98:13 */
-  assign n1414 = n1411 ? 1'b1 : 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:116:43 */
-  assign n1422 = pc_mac[47:40]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:116:13 */
-  assign n1424 = byte_cnt == 9'b000000000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:117:43 */
-  assign n1425 = pc_mac[39:32]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:117:13 */
-  assign n1427 = byte_cnt == 9'b000000001;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:118:43 */
-  assign n1428 = pc_mac[31:24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:118:13 */
-  assign n1430 = byte_cnt == 9'b000000010;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:119:43 */
-  assign n1431 = pc_mac[23:16]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:119:13 */
-  assign n1433 = byte_cnt == 9'b000000011;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:120:43 */
-  assign n1434 = pc_mac[15:8]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:120:13 */
-  assign n1436 = byte_cnt == 9'b000000100;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:121:43 */
-  assign n1437 = pc_mac[7:0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:121:13 */
-  assign n1439 = byte_cnt == 9'b000000101;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:122:45 */
-  assign n1440 = fpga_mac[47:40]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:122:13 */
-  assign n1442 = byte_cnt == 9'b000000110;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:123:45 */
-  assign n1443 = fpga_mac[39:32]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:123:13 */
-  assign n1445 = byte_cnt == 9'b000000111;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:124:45 */
-  assign n1446 = fpga_mac[31:24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:124:13 */
-  assign n1448 = byte_cnt == 9'b000001000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:125:45 */
-  assign n1449 = fpga_mac[23:16]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:125:13 */
-  assign n1451 = byte_cnt == 9'b000001001;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:126:45 */
-  assign n1452 = fpga_mac[15:8]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:126:13 */
-  assign n1454 = byte_cnt == 9'b000001010;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:127:45 */
-  assign n1455 = fpga_mac[7:0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:127:13 */
-  assign n1457 = byte_cnt == 9'b000001011;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:128:13 */
-  assign n1459 = byte_cnt == 9'b000001100;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:129:13 */
-  assign n1461 = byte_cnt == 9'b000001101;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:132:13 */
-  assign n1463 = byte_cnt == 9'b000001110;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:133:13 */
-  assign n1465 = byte_cnt == 9'b000001111;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:134:13 */
-  assign n1467 = byte_cnt == 9'b000010000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:135:13 */
-  assign n1469 = byte_cnt == 9'b000010001;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:136:13 */
-  assign n1471 = byte_cnt == 9'b000010010;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:137:13 */
-  assign n1473 = byte_cnt == 9'b000010011;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:138:13 */
-  assign n1475 = byte_cnt == 9'b000010100;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:139:13 */
-  assign n1477 = byte_cnt == 9'b000010101;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:140:13 */
-  assign n1479 = byte_cnt == 9'b000010110;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:141:13 */
-  assign n1481 = byte_cnt == 9'b000010111;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:142:48 */
-  assign n1482 = ip_checksum[15:8]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:142:13 */
-  assign n1484 = byte_cnt == 9'b000011000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:143:48 */
-  assign n1485 = ip_checksum[7:0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:143:13 */
-  assign n1487 = byte_cnt == 9'b000011001;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:144:44 */
-  assign n1488 = fpga_ip[31:24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:144:13 */
-  assign n1490 = byte_cnt == 9'b000011010;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:145:44 */
-  assign n1491 = fpga_ip[23:16]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:145:13 */
-  assign n1493 = byte_cnt == 9'b000011011;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:146:44 */
-  assign n1494 = fpga_ip[15:8]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:146:13 */
-  assign n1496 = byte_cnt == 9'b000011100;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:147:44 */
-  assign n1497 = fpga_ip[7:0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:147:13 */
-  assign n1499 = byte_cnt == 9'b000011101;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:148:42 */
-  assign n1500 = pc_ip[31:24]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:148:13 */
-  assign n1502 = byte_cnt == 9'b000011110;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:149:42 */
-  assign n1503 = pc_ip[23:16]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:149:13 */
-  assign n1505 = byte_cnt == 9'b000011111;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:150:42 */
-  assign n1506 = pc_ip[15:8]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:150:13 */
-  assign n1508 = byte_cnt == 9'b000100000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:151:42 */
-  assign n1509 = pc_ip[7:0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:151:13 */
-  assign n1511 = byte_cnt == 9'b000100001;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:154:45 */
-  assign n1512 = udp_port[15:8]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:154:13 */
-  assign n1514 = byte_cnt == 9'b000100010;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:155:45 */
-  assign n1515 = udp_port[7:0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:155:13 */
-  assign n1517 = byte_cnt == 9'b000100011;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:156:45 */
-  assign n1518 = udp_port[15:8]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:156:13 */
-  assign n1520 = byte_cnt == 9'b000100100;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:157:45 */
-  assign n1521 = udp_port[7:0]; // extract
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:157:13 */
-  assign n1523 = byte_cnt == 9'b000100101;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:158:13 */
-  assign n1525 = byte_cnt == 9'b000100110;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:159:13 */
-  assign n1527 = byte_cnt == 9'b000100111;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:160:13 */
-  assign n1529 = byte_cnt == 9'b000101000;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:161:13 */
-  assign n1531 = byte_cnt == 9'b000101001;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:114:9 */
-  assign n1532 = {n1531, n1529, n1527, n1525, n1523, n1520, n1517, n1514, n1511, n1508, n1505, n1502, n1499, n1496, n1493, n1490, n1487, n1484, n1481, n1479, n1477, n1475, n1473, n1471, n1469, n1467, n1465, n1463, n1461, n1459, n1457, n1454, n1451, n1448, n1445, n1442, n1439, n1436, n1433, n1430, n1427, n1424};
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:114:9 */
+  assign n1532 = ~n1531;
+  /*# udp_tx_core.vhd:105:29 */
+  assign n1536 = sync_ready_2 != sync_ready_3;
+  /*# udp_tx_core.vhd:105:13 */
+  assign n1539 = n1536 ? 1'b1 : 1'b0;
+  /*# udp_tx_core.vhd:123:43 */
+  assign n1547 = pc_mac[47:40]; // extract
+  /*# udp_tx_core.vhd:123:13 */
+  assign n1549 = byte_cnt == 10'b0000000000;
+  /*# udp_tx_core.vhd:124:43 */
+  assign n1550 = pc_mac[39:32]; // extract
+  /*# udp_tx_core.vhd:124:13 */
+  assign n1552 = byte_cnt == 10'b0000000001;
+  /*# udp_tx_core.vhd:125:43 */
+  assign n1553 = pc_mac[31:24]; // extract
+  /*# udp_tx_core.vhd:125:13 */
+  assign n1555 = byte_cnt == 10'b0000000010;
+  /*# udp_tx_core.vhd:126:43 */
+  assign n1556 = pc_mac[23:16]; // extract
+  /*# udp_tx_core.vhd:126:13 */
+  assign n1558 = byte_cnt == 10'b0000000011;
+  /*# udp_tx_core.vhd:127:43 */
+  assign n1559 = pc_mac[15:8]; // extract
+  /*# udp_tx_core.vhd:127:13 */
+  assign n1561 = byte_cnt == 10'b0000000100;
+  /*# udp_tx_core.vhd:128:43 */
+  assign n1562 = pc_mac[7:0]; // extract
+  /*# udp_tx_core.vhd:128:13 */
+  assign n1564 = byte_cnt == 10'b0000000101;
+  /*# udp_tx_core.vhd:129:45 */
+  assign n1565 = fpga_mac[47:40]; // extract
+  /*# udp_tx_core.vhd:129:13 */
+  assign n1567 = byte_cnt == 10'b0000000110;
+  /*# udp_tx_core.vhd:130:45 */
+  assign n1568 = fpga_mac[39:32]; // extract
+  /*# udp_tx_core.vhd:130:13 */
+  assign n1570 = byte_cnt == 10'b0000000111;
+  /*# udp_tx_core.vhd:131:45 */
+  assign n1571 = fpga_mac[31:24]; // extract
+  /*# udp_tx_core.vhd:131:13 */
+  assign n1573 = byte_cnt == 10'b0000001000;
+  /*# udp_tx_core.vhd:132:45 */
+  assign n1574 = fpga_mac[23:16]; // extract
+  /*# udp_tx_core.vhd:132:13 */
+  assign n1576 = byte_cnt == 10'b0000001001;
+  /*# udp_tx_core.vhd:133:45 */
+  assign n1577 = fpga_mac[15:8]; // extract
+  /*# udp_tx_core.vhd:133:13 */
+  assign n1579 = byte_cnt == 10'b0000001010;
+  /*# udp_tx_core.vhd:134:45 */
+  assign n1580 = fpga_mac[7:0]; // extract
+  /*# udp_tx_core.vhd:134:13 */
+  assign n1582 = byte_cnt == 10'b0000001011;
+  /*# udp_tx_core.vhd:135:13 */
+  assign n1584 = byte_cnt == 10'b0000001100;
+  /*# udp_tx_core.vhd:136:13 */
+  assign n1586 = byte_cnt == 10'b0000001101;
+  /*# udp_tx_core.vhd:139:13 */
+  assign n1588 = byte_cnt == 10'b0000001110;
+  /*# udp_tx_core.vhd:140:13 */
+  assign n1590 = byte_cnt == 10'b0000001111;
+  /*# udp_tx_core.vhd:141:13 */
+  assign n1592 = byte_cnt == 10'b0000010000;
+  /*# udp_tx_core.vhd:142:13 */
+  assign n1594 = byte_cnt == 10'b0000010001;
+  /*# udp_tx_core.vhd:143:13 */
+  assign n1596 = byte_cnt == 10'b0000010010;
+  /*# udp_tx_core.vhd:144:13 */
+  assign n1598 = byte_cnt == 10'b0000010011;
+  /*# udp_tx_core.vhd:145:13 */
+  assign n1600 = byte_cnt == 10'b0000010100;
+  /*# udp_tx_core.vhd:146:13 */
+  assign n1602 = byte_cnt == 10'b0000010101;
+  /*# udp_tx_core.vhd:147:13 */
+  assign n1604 = byte_cnt == 10'b0000010110;
+  /*# udp_tx_core.vhd:148:13 */
+  assign n1606 = byte_cnt == 10'b0000010111;
+  /*# udp_tx_core.vhd:149:48 */
+  assign n1607 = ip_checksum[15:8]; // extract
+  /*# udp_tx_core.vhd:149:13 */
+  assign n1609 = byte_cnt == 10'b0000011000;
+  /*# udp_tx_core.vhd:150:48 */
+  assign n1610 = ip_checksum[7:0]; // extract
+  /*# udp_tx_core.vhd:150:13 */
+  assign n1612 = byte_cnt == 10'b0000011001;
+  /*# udp_tx_core.vhd:151:44 */
+  assign n1613 = fpga_ip[31:24]; // extract
+  /*# udp_tx_core.vhd:151:13 */
+  assign n1615 = byte_cnt == 10'b0000011010;
+  /*# udp_tx_core.vhd:152:44 */
+  assign n1616 = fpga_ip[23:16]; // extract
+  /*# udp_tx_core.vhd:152:13 */
+  assign n1618 = byte_cnt == 10'b0000011011;
+  /*# udp_tx_core.vhd:153:44 */
+  assign n1619 = fpga_ip[15:8]; // extract
+  /*# udp_tx_core.vhd:153:13 */
+  assign n1621 = byte_cnt == 10'b0000011100;
+  /*# udp_tx_core.vhd:154:44 */
+  assign n1622 = fpga_ip[7:0]; // extract
+  /*# udp_tx_core.vhd:154:13 */
+  assign n1624 = byte_cnt == 10'b0000011101;
+  /*# udp_tx_core.vhd:155:42 */
+  assign n1625 = pc_ip[31:24]; // extract
+  /*# udp_tx_core.vhd:155:13 */
+  assign n1627 = byte_cnt == 10'b0000011110;
+  /*# udp_tx_core.vhd:156:42 */
+  assign n1628 = pc_ip[23:16]; // extract
+  /*# udp_tx_core.vhd:156:13 */
+  assign n1630 = byte_cnt == 10'b0000011111;
+  /*# udp_tx_core.vhd:157:42 */
+  assign n1631 = pc_ip[15:8]; // extract
+  /*# udp_tx_core.vhd:157:13 */
+  assign n1633 = byte_cnt == 10'b0000100000;
+  /*# udp_tx_core.vhd:158:42 */
+  assign n1634 = pc_ip[7:0]; // extract
+  /*# udp_tx_core.vhd:158:13 */
+  assign n1636 = byte_cnt == 10'b0000100001;
+  /*# udp_tx_core.vhd:161:45 */
+  assign n1637 = udp_port[15:8]; // extract
+  /*# udp_tx_core.vhd:161:13 */
+  assign n1639 = byte_cnt == 10'b0000100010;
+  /*# udp_tx_core.vhd:162:45 */
+  assign n1640 = udp_port[7:0]; // extract
+  /*# udp_tx_core.vhd:162:13 */
+  assign n1642 = byte_cnt == 10'b0000100011;
+  /*# udp_tx_core.vhd:163:45 */
+  assign n1643 = udp_port[15:8]; // extract
+  /*# udp_tx_core.vhd:163:13 */
+  assign n1645 = byte_cnt == 10'b0000100100;
+  /*# udp_tx_core.vhd:164:45 */
+  assign n1646 = udp_port[7:0]; // extract
+  /*# udp_tx_core.vhd:164:13 */
+  assign n1648 = byte_cnt == 10'b0000100101;
+  /*# udp_tx_core.vhd:165:13 */
+  assign n1650 = byte_cnt == 10'b0000100110;
+  /*# udp_tx_core.vhd:166:13 */
+  assign n1652 = byte_cnt == 10'b0000100111;
+  /*# udp_tx_core.vhd:167:13 */
+  assign n1654 = byte_cnt == 10'b0000101000;
+  /*# udp_tx_core.vhd:168:13 */
+  assign n1656 = byte_cnt == 10'b0000101001;
+  /*# udp_tx_core.vhd:121:9 */
+  assign n1657 = {n1656, n1654, n1652, n1650, n1648, n1645, n1642, n1639, n1636, n1633, n1630, n1627, n1624, n1621, n1618, n1615, n1612, n1609, n1606, n1604, n1602, n1600, n1598, n1596, n1594, n1592, n1590, n1588, n1586, n1584, n1582, n1579, n1576, n1573, n1570, n1567, n1564, n1561, n1558, n1555, n1552, n1549};
+  /*# udp_tx_core.vhd:121:9 */
   always @*
-    case (n1532)
-      42'b100000000000000000000000000000000000000000: n1549 = 8'b00000000;
-      42'b010000000000000000000000000000000000000000: n1549 = 8'b00000000;
-      42'b001000000000000000000000000000000000000000: n1549 = 8'b10100010;
-      42'b000100000000000000000000000000000000000000: n1549 = 8'b00000001;
-      42'b000010000000000000000000000000000000000000: n1549 = n1521;
-      42'b000001000000000000000000000000000000000000: n1549 = n1518;
-      42'b000000100000000000000000000000000000000000: n1549 = n1515;
-      42'b000000010000000000000000000000000000000000: n1549 = n1512;
-      42'b000000001000000000000000000000000000000000: n1549 = n1509;
-      42'b000000000100000000000000000000000000000000: n1549 = n1506;
-      42'b000000000010000000000000000000000000000000: n1549 = n1503;
-      42'b000000000001000000000000000000000000000000: n1549 = n1500;
-      42'b000000000000100000000000000000000000000000: n1549 = n1497;
-      42'b000000000000010000000000000000000000000000: n1549 = n1494;
-      42'b000000000000001000000000000000000000000000: n1549 = n1491;
-      42'b000000000000000100000000000000000000000000: n1549 = n1488;
-      42'b000000000000000010000000000000000000000000: n1549 = n1485;
-      42'b000000000000000001000000000000000000000000: n1549 = n1482;
-      42'b000000000000000000100000000000000000000000: n1549 = 8'b00010001;
-      42'b000000000000000000010000000000000000000000: n1549 = 8'b01000000;
-      42'b000000000000000000001000000000000000000000: n1549 = 8'b00000000;
-      42'b000000000000000000000100000000000000000000: n1549 = 8'b01000000;
-      42'b000000000000000000000010000000000000000000: n1549 = 8'b00000000;
-      42'b000000000000000000000001000000000000000000: n1549 = 8'b00000000;
-      42'b000000000000000000000000100000000000000000: n1549 = 8'b10110110;
-      42'b000000000000000000000000010000000000000000: n1549 = 8'b00000001;
-      42'b000000000000000000000000001000000000000000: n1549 = 8'b00000000;
-      42'b000000000000000000000000000100000000000000: n1549 = 8'b01000101;
-      42'b000000000000000000000000000010000000000000: n1549 = 8'b00000000;
-      42'b000000000000000000000000000001000000000000: n1549 = 8'b00001000;
-      42'b000000000000000000000000000000100000000000: n1549 = n1455;
-      42'b000000000000000000000000000000010000000000: n1549 = n1452;
-      42'b000000000000000000000000000000001000000000: n1549 = n1449;
-      42'b000000000000000000000000000000000100000000: n1549 = n1446;
-      42'b000000000000000000000000000000000010000000: n1549 = n1443;
-      42'b000000000000000000000000000000000001000000: n1549 = n1440;
-      42'b000000000000000000000000000000000000100000: n1549 = n1437;
-      42'b000000000000000000000000000000000000010000: n1549 = n1434;
-      42'b000000000000000000000000000000000000001000: n1549 = n1431;
-      42'b000000000000000000000000000000000000000100: n1549 = n1428;
-      42'b000000000000000000000000000000000000000010: n1549 = n1425;
-      42'b000000000000000000000000000000000000000001: n1549 = n1422;
-      default: n1549 = fifo_rd_data;
+    case (n1657)
+      42'b100000000000000000000000000000000000000000: n1674 = 8'b00000000;
+      42'b010000000000000000000000000000000000000000: n1674 = 8'b00000000;
+      42'b001000000000000000000000000000000000000000: n1674 = 8'b01100010;
+      42'b000100000000000000000000000000000000000000: n1674 = 8'b00000010;
+      42'b000010000000000000000000000000000000000000: n1674 = n1646;
+      42'b000001000000000000000000000000000000000000: n1674 = n1643;
+      42'b000000100000000000000000000000000000000000: n1674 = n1640;
+      42'b000000010000000000000000000000000000000000: n1674 = n1637;
+      42'b000000001000000000000000000000000000000000: n1674 = n1634;
+      42'b000000000100000000000000000000000000000000: n1674 = n1631;
+      42'b000000000010000000000000000000000000000000: n1674 = n1628;
+      42'b000000000001000000000000000000000000000000: n1674 = n1625;
+      42'b000000000000100000000000000000000000000000: n1674 = n1622;
+      42'b000000000000010000000000000000000000000000: n1674 = n1619;
+      42'b000000000000001000000000000000000000000000: n1674 = n1616;
+      42'b000000000000000100000000000000000000000000: n1674 = n1613;
+      42'b000000000000000010000000000000000000000000: n1674 = n1610;
+      42'b000000000000000001000000000000000000000000: n1674 = n1607;
+      42'b000000000000000000100000000000000000000000: n1674 = 8'b00010001;
+      42'b000000000000000000010000000000000000000000: n1674 = 8'b01000000;
+      42'b000000000000000000001000000000000000000000: n1674 = 8'b00000000;
+      42'b000000000000000000000100000000000000000000: n1674 = 8'b01000000;
+      42'b000000000000000000000010000000000000000000: n1674 = 8'b00000000;
+      42'b000000000000000000000001000000000000000000: n1674 = 8'b00000000;
+      42'b000000000000000000000000100000000000000000: n1674 = 8'b01110110;
+      42'b000000000000000000000000010000000000000000: n1674 = 8'b00000010;
+      42'b000000000000000000000000001000000000000000: n1674 = 8'b00000000;
+      42'b000000000000000000000000000100000000000000: n1674 = 8'b01000101;
+      42'b000000000000000000000000000010000000000000: n1674 = 8'b00000000;
+      42'b000000000000000000000000000001000000000000: n1674 = 8'b00001000;
+      42'b000000000000000000000000000000100000000000: n1674 = n1580;
+      42'b000000000000000000000000000000010000000000: n1674 = n1577;
+      42'b000000000000000000000000000000001000000000: n1674 = n1574;
+      42'b000000000000000000000000000000000100000000: n1674 = n1571;
+      42'b000000000000000000000000000000000010000000: n1674 = n1568;
+      42'b000000000000000000000000000000000001000000: n1674 = n1565;
+      42'b000000000000000000000000000000000000100000: n1674 = n1562;
+      42'b000000000000000000000000000000000000010000: n1674 = n1559;
+      42'b000000000000000000000000000000000000001000: n1674 = n1556;
+      42'b000000000000000000000000000000000000000100: n1674 = n1553;
+      42'b000000000000000000000000000000000000000010: n1674 = n1550;
+      42'b000000000000000000000000000000000000000001: n1674 = n1547;
+      default: n1674 = fifo_rd_data;
     endcase
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:187:21 */
-  assign n1554 = trigger ? next_byte : n1627;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:187:21 */
-  assign n1556 = trigger ? 1'b1 : state;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:187:21 */
-  assign n1558 = trigger ? 9'b000000001 : byte_cnt;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:187:21 */
-  assign n1560 = trigger ? 1'b1 : tx_req;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:186:17 */
-  assign n1562 = state == 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:200:37 */
-  assign n1563 = {23'b0, byte_cnt};  // uext
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:200:37 */
-  assign n1565 = n1563 == 32'b00000000000000000000000111000100;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:209:50 */
-  assign n1566 = {23'b0, byte_cnt};  // uext
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:209:50 */
-  assign n1568 = n1566 + 32'b00000000000000000000000000000001;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:209:41 */
-  assign n1569 = n1568[8:0];  // trunc
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:215:41 */
-  assign n1570 = {23'b0, byte_cnt};  // uext
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:215:41 */
-  assign n1572 = $signed(n1570) >= $signed(32'b00000000000000000000000000101001);
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:215:71 */
-  assign n1573 = {23'b0, byte_cnt};  // uext
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:215:71 */
-  assign n1575 = $signed(n1573) <= $signed(32'b00000000000000000000000111000010);
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:215:58 */
-  assign n1576 = n1575 & n1572;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:215:29 */
-  assign n1579 = n1576 ? 1'b1 : 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:200:25 */
-  assign n1581 = n1565 ? 1'b0 : n1579;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:200:25 */
-  assign n1582 = n1565 ? n1627 : next_byte;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:199:21 */
-  assign n1584 = n1592 ? 1'b0 : state;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:200:25 */
-  assign n1586 = n1565 ? 9'b000000000 : n1569;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:199:21 */
-  assign n1588 = n1594 ? 1'b0 : tx_req;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:199:21 */
-  assign n1590 = tx_ready ? n1581 : 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:199:21 */
-  assign n1591 = tx_ready ? n1582 : n1627;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:199:21 */
-  assign n1592 = n1565 & tx_ready;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:199:21 */
-  assign n1593 = tx_ready ? n1586 : byte_cnt;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:199:21 */
-  assign n1594 = n1565 & tx_ready;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:198:17 */
-  assign n1596 = state == 1'b1;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:185:13 */
-  assign n1597 = {n1596, n1562};
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:185:13 */
+  /*# udp_tx_core.vhd:194:21 */
+  assign n1679 = trigger ? next_byte : n1752;
+  /*# udp_tx_core.vhd:194:21 */
+  assign n1681 = trigger ? 1'b1 : state;
+  /*# udp_tx_core.vhd:194:21 */
+  assign n1683 = trigger ? 10'b0000000001 : byte_cnt;
+  /*# udp_tx_core.vhd:194:21 */
+  assign n1685 = trigger ? 1'b1 : tx_req;
+  /*# udp_tx_core.vhd:193:17 */
+  assign n1687 = state == 1'b0;
+  /*# udp_tx_core.vhd:207:37 */
+  assign n1688 = {22'b0, byte_cnt};  // uext
+  /*# udp_tx_core.vhd:207:37 */
+  assign n1690 = n1688 == 32'b00000000000000000000001010000100;
+  /*# udp_tx_core.vhd:216:50 */
+  assign n1691 = {22'b0, byte_cnt};  // uext
+  /*# udp_tx_core.vhd:216:50 */
+  assign n1693 = n1691 + 32'b00000000000000000000000000000001;
+  /*# udp_tx_core.vhd:216:41 */
+  assign n1694 = n1693[9:0];  // trunc
+  /*# udp_tx_core.vhd:222:41 */
+  assign n1695 = {22'b0, byte_cnt};  // uext
+  /*# udp_tx_core.vhd:222:41 */
+  assign n1697 = $signed(n1695) >= $signed(32'b00000000000000000000000000101001);
+  /*# udp_tx_core.vhd:222:71 */
+  assign n1698 = {22'b0, byte_cnt};  // uext
+  /*# udp_tx_core.vhd:222:71 */
+  assign n1700 = $signed(n1698) <= $signed(32'b00000000000000000000001010000010);
+  /*# udp_tx_core.vhd:222:58 */
+  assign n1701 = n1700 & n1697;
+  /*# udp_tx_core.vhd:222:29 */
+  assign n1704 = n1701 ? 1'b1 : 1'b0;
+  /*# udp_tx_core.vhd:207:25 */
+  assign n1706 = n1690 ? 1'b0 : n1704;
+  /*# udp_tx_core.vhd:207:25 */
+  assign n1707 = n1690 ? n1752 : next_byte;
+  /*# udp_tx_core.vhd:206:21 */
+  assign n1709 = n1717 ? 1'b0 : state;
+  /*# udp_tx_core.vhd:207:25 */
+  assign n1711 = n1690 ? 10'b0000000000 : n1694;
+  /*# udp_tx_core.vhd:206:21 */
+  assign n1713 = n1719 ? 1'b0 : tx_req;
+  /*# udp_tx_core.vhd:206:21 */
+  assign n1715 = tx_ready ? n1706 : 1'b0;
+  /*# udp_tx_core.vhd:206:21 */
+  assign n1716 = tx_ready ? n1707 : n1752;
+  /*# udp_tx_core.vhd:206:21 */
+  assign n1717 = n1690 & tx_ready;
+  /*# udp_tx_core.vhd:206:21 */
+  assign n1718 = tx_ready ? n1711 : byte_cnt;
+  /*# udp_tx_core.vhd:206:21 */
+  assign n1719 = n1690 & tx_ready;
+  /*# udp_tx_core.vhd:205:17 */
+  assign n1721 = state == 1'b1;
+  /*# udp_tx_core.vhd:192:13 */
+  assign n1722 = {n1721, n1687};
+  /*# udp_tx_core.vhd:192:13 */
   always @*
-    case (n1597)
-      2'b10: n1600 = n1590;
-      2'b01: n1600 = 1'b0;
-      default: n1600 = 1'bX;
+    case (n1722)
+      2'b10: n1725 = n1715;
+      2'b01: n1725 = 1'b0;
+      default: n1725 = 1'bX;
     endcase
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:185:13 */
+  /*# udp_tx_core.vhd:192:13 */
   always @*
-    case (n1597)
-      2'b10: n1603 = n1591;
-      2'b01: n1603 = n1554;
-      default: n1603 = 8'bX;
+    case (n1722)
+      2'b10: n1728 = n1716;
+      2'b01: n1728 = n1679;
+      default: n1728 = 8'bX;
     endcase
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:185:13 */
+  /*# udp_tx_core.vhd:192:13 */
   always @*
-    case (n1597)
-      2'b10: n1605 = n1584;
-      2'b01: n1605 = n1556;
-      default: n1605 = 1'bX;
+    case (n1722)
+      2'b10: n1730 = n1709;
+      2'b01: n1730 = n1681;
+      default: n1730 = 1'bX;
     endcase
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:185:13 */
+  /*# udp_tx_core.vhd:192:13 */
   always @*
-    case (n1597)
-      2'b10: n1607 = n1593;
-      2'b01: n1607 = n1558;
-      default: n1607 = 9'bX;
+    case (n1722)
+      2'b10: n1732 = n1718;
+      2'b01: n1732 = n1683;
+      default: n1732 = 10'bX;
     endcase
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:185:13 */
+  /*# udp_tx_core.vhd:192:13 */
   always @*
-    case (n1597)
-      2'b10: n1609 = n1588;
-      2'b01: n1609 = n1560;
-      default: n1609 = 1'bX;
+    case (n1722)
+      2'b10: n1734 = n1713;
+      2'b01: n1734 = n1685;
+      default: n1734 = 1'bX;
     endcase
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:181:9 */
+  /*# udp_tx_core.vhd:188:9 */
   always @(posedge clk_50m or posedge rst)
     if (rst)
-      n1626 <= 1'b0;
+      n1751 <= 1'b0;
     else
-      n1626 <= n1600;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:181:9 */
+      n1751 <= n1725;
+  /*# udp_tx_core.vhd:188:9 */
   always @(posedge clk_50m or posedge rst)
     if (rst)
-      n1627 <= 8'b00000000;
+      n1752 <= 8'b00000000;
     else
-      n1627 <= n1603;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:92:9 */
+      n1752 <= n1728;
+  /*# udp_tx_core.vhd:99:9 */
   always @(posedge clk_50m)
-    n1628 <= packet_ready;
+    n1753 <= packet_ready;
   initial
-    n1628 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:92:9 */
+    n1753 = 1'b0;
+  /*# udp_tx_core.vhd:99:9 */
   always @(posedge clk_50m)
-    n1629 <= sync_ready_1;
+    n1754 <= sync_ready_1;
   initial
-    n1629 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:92:9 */
+    n1754 = 1'b0;
+  /*# udp_tx_core.vhd:99:9 */
   always @(posedge clk_50m)
-    n1630 <= sync_ready_2;
+    n1755 <= sync_ready_2;
   initial
-    n1630 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:92:9 */
+    n1755 = 1'b0;
+  /*# udp_tx_core.vhd:99:9 */
   always @(posedge clk_50m)
-    n1631 <= n1414;
+    n1756 <= n1539;
   initial
-    n1631 = 1'b0;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:181:9 */
+    n1756 = 1'b0;
+  /*# udp_tx_core.vhd:188:9 */
   always @(posedge clk_50m or posedge rst)
     if (rst)
-      n1632 <= 1'b0;
+      n1757 <= 1'b0;
     else
-      n1632 <= n1605;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:181:9 */
+      n1757 <= n1730;
+  /*# udp_tx_core.vhd:188:9 */
   always @(posedge clk_50m or posedge rst)
     if (rst)
-      n1633 <= 9'b000000000;
+      n1758 <= 10'b0000000000;
     else
-      n1633 <= n1607;
-  /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/udp_tx_core.vhd:181:9 */
+      n1758 <= n1732;
+  /*# udp_tx_core.vhd:188:9 */
   always @(posedge clk_50m or posedge rst)
     if (rst)
-      n1634 <= 1'b0;
+      n1759 <= 1'b0;
     else
-      n1634 <= n1609;
+      n1759 <= n1734;
 endmodule

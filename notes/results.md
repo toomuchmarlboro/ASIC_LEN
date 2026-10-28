@@ -181,3 +181,43 @@ this flow's result. Why they differ: [runs.md](runs.md), `tdm8rx1`.
 - LVS proves the layout matches the synthesised netlist. It does not prove
   the netlist matches the RTL. That gate-level check was done afterwards, on
   the `tdm8rx4` netlists: [phase0.md](phase0.md).
+
+## Full chip, 24 channels — run `full8`, the filed design
+
+OpenLane 2.3.10 (`flow/uatr_flow.py`: Classic plus antenna repair after
+detailed routing), sky130A `0fe599b2…`, `sky130_fd_sc_hd`. Every number is
+from `runs/full8/final/metrics.json` unless noted. Record: [runs.md](runs.md).
+
+| | |
+| --- | --- |
+| Die | 1243.245 × 1253.965 µm = **1.559 mm²** (automatic floorplan, `FP_CORE_UTIL` 35) |
+| Standard-cell area | 722 235 µm², core utilisation 47.6 % |
+| Cells | **81 173** standard cells: 26 359 logic, 11 978 flip-flops, 16 899 timing-repair buffers, 3 298 clock-tree cells, 772 antenna-diode cells, plus fill and tap |
+| Cells out of synthesis | 38 605 (`06-yosys-synthesis/reports/stat.rpt`), 0.531 mm² |
+| Clocks | `clk_24m576` 24.576 MHz (40.69 ns), `rmii_ref_clk` 50 MHz (20 ns), `clk_50m_board` 50 MHz (20 ns), mutually asynchronous (`top_system.sdc`) |
+| Setup | worst slack **+5.47 ns** over all corners; no violations |
+| Hold | worst slack **+0.09 ns** (ff −40 °C); no violations |
+| Power | **31.1 mW**, typical corner: internal 23.7, switching 7.4, leakage 0.001 |
+| DRC | 0 (Magic, KLayout) |
+| LVS | 0 errors |
+| Antenna | 0 nets |
+| Ports | 37 (39 bits), plus power |
+
+Where the area goes (placed logic cells, attributed by `tb/floorplan_blocks.py`):
+FIFO 43 420 of 58 789 (74 %), the three TDM receivers and two merges 7 147, LRCLK generator 76,
+packet formatter 2 302, Ethernet (UDP TX/RX, ARP, RMII TX/RX) 2 102, I2C
+(two masters, two sequencers) 2 771, glue 971.
+
+The 16-channel reference, `full7`, for comparison: 0.853 mm², 41 150 cells,
+setup +7.85 ns, 17.1 mW, all checks pass. It is not filed.
+
+### Caveats
+
+- Power is at default switching activity, not from simulation.
+- The electrical-rule warnings (max slew 130, max cap 1, max fanout 460) are
+  reported and do not fail signoff; they would matter for a fabricated part.
+- LVS proves the layout matches the post-route netlist. That the netlist
+  matches the RTL is checked by simulation: tests 1-4 of `tb/run_top24.sh`
+  pass on `runs/full8/final/nl/top_system.nl.v` with the sky130 cell models,
+  zero delay ([channels24.md](channels24.md)). Zero delay, so hold rests on
+  STA. The 400 ms I2C test (5) was run on `src/*.v` only.

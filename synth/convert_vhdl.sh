@@ -22,14 +22,21 @@ patch -s -o t2.vhd t1.vhd "$ROOT/patches/0002-top-system-split-tristates.patch"
 patch -s -o t3.vhd t2.vhd "$ROOT/patches/0003-top-system-bind-async-fifo.patch"
 patch -s -o t4.vhd t3.vhd "$ROOT/patches/0004-top-system-reset-release-sync.patch"
 patch -s -o t5.vhd t4.vhd "$ROOT/patches/0005-top-system-sync-i2c-pads.patch"
-patch -s -o top_asic.vhd t5.vhd "$ROOT/patches/0006-top-system-remove-decimator.patch"
+patch -s -o t6.vhd t5.vhd "$ROOT/patches/0006-top-system-remove-decimator.patch"
+patch -s -o top_asic.vhd t6.vhd "$ROOT/patches/0010-top-system-24-channels.patch"
+
+# 24 channels: three modules take a generic whose default is the FPGA build
+# (same netlist, notes/decisions.md); the top sets the 24-channel value.
+patch -s -o packet_formatter.vhd "$L/packet_formatter.vhd" "$ROOT/patches/0007-packet-formatter-audio-bytes-generic.patch"
+patch -s -o udp_tx_core.vhd "$L/udp_tx_core.vhd" "$ROOT/patches/0008-udp-tx-core-payload-generic.patch"
+patch -s -o adau_sequencer.vhd "$L/adau_sequencer.vhd" "$ROOT/patches/0009-adau-sequencer-last-adc-generic.patch"
 
 # decimator.vhd and decim_coef_pkg.vhd are not analysed: patch 0006 removes the block.
 ghdl -a --std=08 "$L/net_pkg.vhd" "$L/crc32.vhd" \
     "$L/tdm8_master.vhd" "$L/tdm8_rx.vhd" "$L/tdm16_merge.vhd" \
-    "$L/packet_formatter.vhd" "$L/rmii_rx.vhd" "$L/rmii_tx.vhd" "$L/udp_tx_core.vhd" \
+    packet_formatter.vhd "$L/rmii_rx.vhd" "$L/rmii_tx.vhd" udp_tx_core.vhd \
     "$L/udp_rx_core.vhd" "$L/arp_responder.vhd" "$L/i2c_master.vhd" \
-    "$L/adau_sequencer.vhd" top_asic.vhd
+    adau_sequencer.vhd top_asic.vhd
 
 # --latches: adau_sequencer's dead poll_ot signal infers one. See notes/conversion.md.
 ghdl --synth --std=08 --latches --out=verilog top_system > all.v
@@ -42,16 +49,25 @@ commit = os.environ.get("COMMIT", "unknown")
 names = re.findall(r'^module ([A-Za-z0-9_]+)', src, re.M)
 # ghdl mangles the architecture and generic values into the module name
 clean = {n: (re.match(r'^(.*?)_Brtl(_.*)?$', n).group(1) if '_Brtl' in n else n) for n in names}
+# Two sequencer instances with different G_LAST_ADC are two modules. The bus 1
+# one (four parts, the FPGA default) keeps the plain name.
+for n in names:
+    if n.startswith('adau1978_sequencer_Brtl_') and n.endswith('_1'):
+        clean[n] = 'adau1978_sequencer_bus2'
+
 assert len(set(clean.values())) == len(clean), "name collision after stripping suffixes"
 for old, new in clean.items():
     if old != new:
         src = re.sub(r'\b%s\b' % re.escape(old), new, src)
-vhd_of = {'adau1978_sequencer': 'adau_sequencer.vhd', 'top_system': 'top_system.vhd'}
+vhd_of = {'adau1978_sequencer': 'adau_sequencer.vhd', 'adau1978_sequencer_bus2': 'adau_sequencer.vhd', 'top_system': 'top_system.vhd'}
 n = 0
 for part in re.split(r'(?m)^(?=module [A-Za-z0-9_]+\s*$)', src)[1:]:
     mod = re.match(r'module ([A-Za-z0-9_]+)', part).group(1)
     vhd = vhd_of.get(mod, mod + '.vhd')
-    extra = (" with patches/0001..0006 applied," if mod == 'top_system' else ",")
+    patched = {'top_system': '0001..0006 and 0010', 'packet_formatter': '0007',
+               'udp_tx_core': '0008', 'adau1978_sequencer': '0009',
+               'adau1978_sequencer_bus2': '0009'}
+    extra = (" with patches/%s applied," % patched[mod]) if mod in patched else ","
     hdr = ("// DO NOT EDIT. Regenerate with synth/convert_vhdl.sh; see notes/conversion.md.\n"
            f"// Generated from legacy/rtl/{vhd}{extra}\n"
            "// by `ghdl --synth --std=08 --latches --out=verilog top_system`, which converts\n"

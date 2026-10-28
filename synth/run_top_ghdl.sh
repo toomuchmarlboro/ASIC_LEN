@@ -29,14 +29,18 @@ patch -s -o t2.vhd t1.vhd "$ROOT/patches/0002-top-system-split-tristates.patch"
 patch -s -o t3.vhd t2.vhd "$ROOT/patches/0003-top-system-bind-async-fifo.patch"
 patch -s -o t4.vhd t3.vhd "$ROOT/patches/0004-top-system-reset-release-sync.patch"
 patch -s -o t5.vhd t4.vhd "$ROOT/patches/0005-top-system-sync-i2c-pads.patch"
-patch -s -o top_asic.vhd t5.vhd "$ROOT/patches/0006-top-system-remove-decimator.patch"
+patch -s -o t6.vhd t5.vhd "$ROOT/patches/0006-top-system-remove-decimator.patch"
+patch -s -o top_asic.vhd t6.vhd "$ROOT/patches/0010-top-system-24-channels.patch"
+patch -s -o packet_formatter.vhd "$RTL/packet_formatter.vhd" "$ROOT/patches/0007-packet-formatter-audio-bytes-generic.patch"
+patch -s -o udp_tx_core.vhd "$RTL/udp_tx_core.vhd" "$ROOT/patches/0008-udp-tx-core-payload-generic.patch"
+patch -s -o adau_sequencer.vhd "$RTL/adau_sequencer.vhd" "$ROOT/patches/0009-adau-sequencer-last-adc-generic.patch"
 
 # dependency order; tdm16_rx is excluded (built but not active), ip/ is gone,
 # the decimator is removed by patch 0006
 FILES="$RTL/net_pkg.vhd $RTL/crc32.vhd $RTL/tdm8_master.vhd \
-$RTL/tdm8_rx.vhd $RTL/tdm16_merge.vhd $RTL/packet_formatter.vhd \
-$RTL/rmii_rx.vhd $RTL/rmii_tx.vhd $RTL/udp_tx_core.vhd $RTL/udp_rx_core.vhd \
-$RTL/arp_responder.vhd $RTL/i2c_master.vhd $RTL/adau_sequencer.vhd top_asic.vhd"
+$RTL/tdm8_rx.vhd $RTL/tdm16_merge.vhd packet_formatter.vhd \
+$RTL/rmii_rx.vhd $RTL/rmii_tx.vhd udp_tx_core.vhd $RTL/udp_rx_core.vhd \
+$RTL/arp_responder.vhd $RTL/i2c_master.vhd adau_sequencer.vhd top_asic.vhd"
 
 # lpflow_* are power-gating cells with no logic function; one power domain here.
 NOUSE="-dont_use sky130_fd_sc_hd__lpflow_*"

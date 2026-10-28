@@ -282,3 +282,33 @@ reference with `C_DECIMATE := false`, the configuration patch 0006 must equal
 
 `rmii_tx_en` toggles 478 times against 118 in the 24 kHz build: the 4x packet
 rate, so the stream really is undecimated.
+
+## 2026-10-28 — 24 channels: six ADAU1978s, second I2C bus, ASIC-only
+
+**Decision (owner).** The registered design becomes 24 channels: two more
+4-channel ADAU1978s on a third TDM8 line, six parts in all. The 16-channel
+layout is **not** filed; only the 24-channel one is.
+
+- **I2C.** The ADAU1978 has four addresses (0x11/0x31/0x51/0x71), so parts 5
+  and 6 sit on a **second, full I2C bus**: its own SCL and SDA, split into
+  `_i/_o/_oe` like the first (six new pins), its own `i2c_master` instance.
+- **Provenance.** ASIC-only. The change is written as patches 0007 onward on
+  the vendored VHDL and verified in simulation; the 24-channel design has not
+  run on the FPGA board. Recorded so the filing does not claim otherwise.
+
+**As built** (the plan had five patches; the merge needed none, see below).
+Detail and verification: [channels24.md](channels24.md).
+
+| Patch | Change |
+| --- | --- |
+| 0007 | `packet_formatter`: generic `G_AUDIO_BYTES` (48); the top sets 72, a 602-byte packet |
+| 0008 | `udp_tx_core`: generics `G_PAYLOAD_BYTES` (410), `G_CNT_MAX` (511); the top sets 602 / 1023 |
+| 0009 | `adau_sequencer`: generic `G_LAST_ADC` (3); the second bus's instance sets 1 |
+| 0010 | `top_system`: `sdata_in_C`, `u_rx_C`, a second unmodified `tdm16_merge` for line C, FIFO 1024, second I2C bus (master + sequencer, six pins) |
+
+`tdm16_merge` is not patched: line C goes through a second instance, which
+keeps it on the same edge-detect chain as A and B. Each module patch is
+byte-identical in netlist to the FPGA source at its defaults, so the 16-channel
+proofs carry over and only the top's instances are new. Synthesis
+(`synth/run_src.sh`): 56 997 cells, 0.472 mm², against 32 227 and 0.279 mm²;
+the FIFO's storage doubling is most of it.

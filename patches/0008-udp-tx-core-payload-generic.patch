@@ -1,0 +1,31 @@
+--- a/udp_tx_core.vhd
++++ b/udp_tx_core.vhd
+@@ -5,6 +5,13 @@
+ use work.net_pkg.all;
+ 
+ entity udp_tx_core is
++    -- [ASIC] Payload length and the width of the byte counter. The defaults,
++    -- 410 bytes and 0 to 511, are the FPGA build; the 24-channel ASIC top sets
++    -- 602 and 0 to 1023 (602 + 42 header bytes = 644 > 511).
++    generic (
++        G_PAYLOAD_BYTES : integer := 410;
++        G_CNT_MAX       : integer := 511
++    );
+     port (
+         clk_50m      : in  std_logic;
+         rst          : in  std_logic;
+@@ -51,12 +58,12 @@
+     --             +  8 byte UDP header + 410 byte payload = 452 bytes.
+     -- rmii_tx appends the 4 byte FCS.
+     constant HDR_BYTES     : integer := 42;
+-    constant PAYLOAD_BYTES : integer := 410;
++    constant PAYLOAD_BYTES : integer := G_PAYLOAD_BYTES;
+     constant TOTAL_BYTES   : integer := HDR_BYTES + PAYLOAD_BYTES;
+ 
+     -- Index of the byte to present at the NEXT acknowledge from rmii_tx. Byte 0
+     -- is preloaded at request time, so this always runs one ahead of the wire.
+-    signal byte_cnt  : integer range 0 to 511 := 0;
++    signal byte_cnt  : integer range 0 to G_CNT_MAX := 0;
+     signal tx_req    : std_logic := '0';
+     signal next_byte : std_logic_vector(7 downto 0);
+ 

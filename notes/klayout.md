@@ -158,6 +158,81 @@ routine step.
 per-layer plots come out consistent between sessions. Keep it next to the
 plots; Phase 5's `filing.md` has to record the exact recipe for each image.
 
+## 9. A tour of the full chip, on the laptop
+
+For `top_system`, any full-chip run in `gds/`. Coordinates are µm from the
+lower-left corner of the die; numbers are from `full1` and move slightly from
+run to run.
+
+### Get it open
+
+1. **The layout.** Pull the repo and use `gds/top_system_<run>.gds.gz`.
+   KLayout opens the `.gz` as it is.
+2. **The colours.** Copy `$LYP` (top of this file) from the server once:
+   `scp <user>@<server>:<LYP path> .` It is a PDK file, so it stays out of the
+   repo.
+3. **File > Open** the `.gds.gz`, then **File > Load Layer Properties** with
+   `sky130A.lyp`, ticking "Apply to all layouts".
+4. **View > Show Texts** off. The pin and net labels cover the whole die.
+
+### Know the stack before you look
+
+Bottom to top, what this layout uses (43 layer/datatype pairs, 21 of them
+drawn):
+
+| Layer | What it is | On this chip |
+| --- | --- | --- |
+| `nwell`, `diff`, `tap`, implants | the transistors themselves | inside every cell |
+| `poly` | transistor gates | short vertical stripes inside cells |
+| `licon1`, `li1` | local interconnect | wiring inside and just between cells |
+| `mcon`, `met1` | first metal | the power rail of every cell row, plus short routes |
+| `via`, `met2` | second metal | most signal routing, vertical |
+| `via2`, `met3` | third metal | longer routes, horizontal |
+| `via3`, `met4` | fourth metal | six vertical power straps, a few long signals |
+| `via4`, `met5` | top metal | horizontal power straps only |
+
+### Walk through it
+
+1. **The power grid.** Hide everything, then show only `met4` and `met5`. A
+   regular mesh across the core. That is what feeds every cell; LVS and the
+   power-grid check found no gaps.
+2. **The routing.** Show only `met2`, then only `met3`: vertical and horizontal
+   wiring, the routing direction of each layer. `met2` is dense where the logic
+   is dense.
+3. **The blocks.** Open `notes/figures/` floorplan image next to KLayout. The
+   design is flattened, so blocks are not boxes in the GDS; the image says
+   which cells belong to what. Then go to each region with **Display > Goto
+   Position** (or drag a zoom box):
+
+   | Region | Roughly | What is there |
+   | --- | --- | --- |
+   | FIFO | x 20-850, y 10-590 | 4 096 storage flops in a sea of read multiplexers: the bottom 60 % of the die |
+   | Audio path | x 480-900, y 550-910 | both `tdm8_rx`, `tdm16_merge`, `packet_formatter` |
+   | Ethernet MAC | x 30-520, y 540-700 | `rmii_rx`, `arp`, `udp_rx`, `rmii` (TX), `udp` |
+   | I2C and boot | x 30-420, y 700-910 | `i2c_master`, `adau1978_sequencer`, top-level glue |
+
+4. **One cell, close up.** Zoom to about 20 µm anywhere in the core. Cells sit
+   in rows that alternate orientation and share their power rails. Click a
+   cell (**select mode**, then **Edit > Properties** or double-click) to see its
+   name, e.g. `sky130_fd_sc_hd__dfrtp_1` is a flip-flop with reset,
+   `__mux2_1` a multiplexer, `__tapvpwrvgnd_1` a well tap, `__fill_*` and
+   `__decap_*` filler.
+5. **Inside a cell.** In the cell tree on the left, find a standard cell (e.g.
+   `sky130_fd_sc_hd__inv_1`), right-click > **Show As New Top**. Now the whole
+   window is one inverter: two transistors, `poly` crossing `diff` once for
+   each, `li1` joining them. Every cell on the chip is built from that.
+6. **Find all of one kind.** **Edit > Search and Replace**, query
+   `instances of cell sky130_fd_sc_hd__dfxtp_1`: lists every flop with no
+   reset. Those are almost all the FIFO storage; select them all and they light
+   up across the bottom of the die.
+
+### What the GDS cannot tell you
+
+Net and instance names. A GDS holds shapes and cell names only, so clicking a
+wire does not say it is `u_fifo.rbin[0]`. Names live in the run's
+`final/def/top_system.def` and netlist; `tb/floorplan_blocks.py` reads those to
+draw the block image.
+
 ## If something looks wrong
 
 | Symptom | Cause |

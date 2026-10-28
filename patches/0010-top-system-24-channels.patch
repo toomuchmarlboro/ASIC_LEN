@@ -1,0 +1,297 @@
+--- a/top_system.vhd
++++ b/top_system.vhd
+@@ -41,12 +41,24 @@
+         i2c_sda_i     : in  std_logic;
+         i2c_sda_o     : out std_logic;
+         i2c_sda_oe    : out std_logic;
++        -- [ASIC] second I2C bus, for parts 5 and 6: the ADAU1978 has four
++        -- addresses, all used on the first bus. Split like the first; no
++        -- C_I2C_SWAP here, that compensates a schematic error on bus 1 only.
++        i2c2_scl_i    : in  std_logic;
++        i2c2_scl_o    : out std_logic;
++        i2c2_scl_oe   : out std_logic;
++        i2c2_sda_i    : in  std_logic;
++        i2c2_sda_o    : out std_logic;
++        i2c2_sda_oe   : out std_logic;
+ 
+         -- ADAU1978 ADC Interface
+         bclk_out      : out std_logic;
+         lrclk_out     : out std_logic;
+         sdata_in_A    : in  std_logic;
+         sdata_in_B    : in  std_logic;
++        -- [ASIC] third TDM8 line: ADAU1978 parts 5 and 6, channels 17-24.
++        -- Clocked by the same BCLK and LRCLK as lines A and B.
++        sdata_in_C    : in  std_logic;
+ 
+         -- LAN8720A RMII Interface
+         phy_rst_n     : out std_logic;
+@@ -123,11 +135,14 @@
+     -- [ASIC] component decimator removed. See notes/decisions.md.
+ 
+     component packet_formatter is
++        generic (
++            G_AUDIO_BYTES : integer := 48
++        );
+         port (
+             clk_18m      : in  std_logic;
+             rst          : in  std_logic;
+             tdm16_valid  : in  std_logic;
+-            tdm16_data   : in  std_logic_vector(383 downto 0);
++            tdm16_data   : in  std_logic_vector(8*G_AUDIO_BYTES-1 downto 0);
+             dbg_byte0    : in  std_logic_vector(7 downto 0);
+             dbg_byte1    : in  std_logic_vector(7 downto 0);
+             dbg_status   : in  std_logic_vector(7 downto 0);
+@@ -148,6 +163,9 @@
+     -- reset the megafunction did not have: silicon powers up unknown. Driven
+     -- from sys_rst_n, the audio-domain reset. See notes/fifo.md.
+     component async_fifo is
++        generic (
++            ADDR_WIDTH : integer := 9
++        );
+         port (
+             rst_n   : in  std_logic;
+             data    : in  std_logic_vector(7 downto 0);
+@@ -178,6 +196,10 @@
+     end component;
+ 
+     component udp_tx_core is
++        generic (
++            G_PAYLOAD_BYTES : integer := 410;
++            G_CNT_MAX       : integer := 511
++        );
+         port (
+             clk_50m      : in  std_logic;
+             rst          : in  std_logic;
+@@ -260,7 +282,8 @@
+ 
+     component adau1978_sequencer is
+         generic (
+-            BOOT_DELAY_CYCLES : integer := 2000000 
++            BOOT_DELAY_CYCLES : integer := 2000000;
++            G_LAST_ADC        : integer range 0 to 3 := 3
+         );
+         port (
+             clk          : in  std_logic;
+@@ -412,9 +435,15 @@
+     signal ch_data_B_int : std_logic_vector(191 downto 0);
+     signal tdm16_out_int : std_logic_vector(383 downto 0);
+     signal tdm16_val_int : std_logic;
++    -- [ASIC] 24 channels. Line C goes through a second tdm16_merge so it is
++    -- latched by the identical edge-detect chain on the same clock edge as A
++    -- and B (see the alignment note in tdm16_merge.vhd); its B half is tied
++    -- to zero and its low 192 bits are not used.
++    signal ch_data_C_int : std_logic_vector(191 downto 0);
++    signal merge_c_out   : std_logic_vector(383 downto 0);
+ 
+-    -- The pair that feeds the formatter.
+-    signal fmt_data      : std_logic_vector(383 downto 0);
++    -- The pair that feeds the formatter: channels 1-24, 3 bytes each.
++    signal fmt_data      : std_logic_vector(575 downto 0);
+     signal fmt_valid     : std_logic;
+     
+     -- Bridge / FIFO Signals
+@@ -468,6 +497,16 @@
+     signal sda_i_meta, sda_i_sync : std_logic;
+     signal i2c_scl_drv_ok, i2c_sda_drv_ok, i2c_st_done : std_logic;
+     signal i2c_recovered : std_logic;
++
++    -- [ASIC] second I2C bus: its own i2c_master and sequencer, parts 5 and 6
++    signal b2_ena, b2_busy, b2_ack_err, b2_rd_mode, b2_probe, b2_nack : std_logic;
++    signal b2_addr      : std_logic_vector(6 downto 0);
++    signal b2_reg_addr  : std_logic_vector(7 downto 0);
++    signal b2_data_wr   : std_logic_vector(7 downto 0);
++    signal b2_data_rd   : std_logic_vector(7 downto 0);
++    signal b2_scl_o, b2_sda_o : std_logic;
++    signal b2_scl_meta, b2_scl_sync : std_logic;
++    signal b2_sda_meta, b2_sda_sync : std_logic;
+     signal dbg_status2_int : std_logic_vector(7 downto 0);
+     signal dbgt_meta, dbgt_sync : std_logic_vector(7 downto 0) := (others => '0');
+     signal dbgu_meta, dbgu_sync : std_logic_vector(7 downto 0) := (others => '0');
+@@ -867,6 +906,28 @@
+     m_scl_i <= sda_i_sync when C_I2C_SWAP else scl_i_sync;
+     m_sda_i <= scl_i_sync when C_I2C_SWAP else sda_i_sync;
+ 
++    -- [ASIC] second I2C bus pads: open drain as bus 1, not swapped, and the
++    -- same two-flop synchroniser on each input.
++    i2c2_scl_o  <= '0';
++    i2c2_scl_oe <= '1' when b2_scl_o = '0' else '0';
++    i2c2_sda_o  <= '0';
++    i2c2_sda_oe <= '1' when b2_sda_o = '0' else '0';
++
++    process(rmii_ref_clk, sys_rst)
++    begin
++        if sys_rst = '1' then
++            b2_scl_meta <= '1';
++            b2_scl_sync <= '1';
++            b2_sda_meta <= '1';
++            b2_sda_sync <= '1';
++        elsif rising_edge(rmii_ref_clk) then
++            b2_scl_meta <= to_x01(i2c2_scl_i);
++            b2_scl_sync <= b2_scl_meta;
++            b2_sda_meta <= to_x01(i2c2_sda_i);
++            b2_sda_sync <= b2_sda_meta;
++        end if;
++    end process;
++
+     -- Count SDATA transitions over a 65536-cycle window in the audio clock
+     -- domain: 2.7 ms at 24.576 MHz, 3.5 ms at 18.432 MHz, 5.3 ms at 12.288 MHz.
+     -- The absolute duration does not matter - the counter saturates at 255
+@@ -1378,6 +1439,15 @@
+         ch_data_out => ch_data_B_int
+     );
+ 
++    -- [ASIC] third TDM8 line, parts 5 and 6
++    u_rx_C : tdm8_rx port map (
++        rst         => sys_rst_a,
++        bclk_in     => clk_18m,
++        lrclk_in    => lrclk_int,
++        sdata_in    => sdata_in_C,
++        ch_data_out => ch_data_C_int
++    );
++
+     -- ================= SWITCHING THIS FILE TO TDM16 =================
+     -- Delete the two instances above, uncomment the one below, and fit the board
+     -- jumper (R21 pin 1 to R122 pin 1, or devboard header pins 32 and 119).
+@@ -1401,12 +1471,29 @@
+         tdm16_valid => tdm16_val_int
+     );
+ 
++    -- [ASIC] line C, latched exactly as A and B are. Its tdm16_valid fires on
++    -- the same edge as u_merge's and is not needed.
++    u_merge_C : tdm16_merge port map (
++        clk         => clk_18m,
++        rst         => sys_rst_a,
++        lrclk_pulse => lrclk_int,
++        ch_data_A   => ch_data_C_int,
++        ch_data_B   => (others => '0'),
++        tdm16_out   => merge_c_out,
++        tdm16_valid => open
++    );
++
+     -- [ASIC] u_decim removed; the formatter takes tdm16_merge directly, as
+-    -- it did with C_DECIMATE false.
+-    fmt_data  <= tdm16_out_int;
++    -- it did with C_DECIMATE false. Channels 1-16 then 17-24.
++    fmt_data  <= tdm16_out_int & merge_c_out(383 downto 192);
+     fmt_valid <= tdm16_val_int;
+ 
+-    u_fmt : packet_formatter port map (
++    -- [ASIC] 72 audio bytes per frame: 10 + 8 x (2 + 72) = 602-byte payload
++    u_fmt : packet_formatter
++    generic map (
++        G_AUDIO_BYTES => 72
++    )
++    port map (
+         clk_18m      => clk_18m,
+         rst          => sys_rst_a,
+         tdm16_valid  => fmt_valid,
+@@ -1444,7 +1531,13 @@
+         packet_ready => packet_ready_int
+     );
+ 
+-    u_fifo : async_fifo port map (
++    -- [ASIC] 1024 deep: one 602-byte packet has to fit while the previous
++    -- one drains. 512 held a 410-byte packet. See notes/fifo.md.
++    u_fifo : async_fifo
++    generic map (
++        ADDR_WIDTH => 10
++    )
++    port map (
+         rst_n   => sys_rst_n,
+         data    => fifo_wr_data_int,
+         rdclk   => rmii_ref_clk,
+@@ -1475,7 +1568,13 @@
+         rx_error     => rx_error_int
+     );
+ 
+-    u_udp : udp_tx_core port map (
++    -- [ASIC] 602-byte payload; 42 + 602 = 644 bytes needs a 10-bit counter
++    u_udp : udp_tx_core
++    generic map (
++        G_PAYLOAD_BYTES => 602,
++        G_CNT_MAX       => 1023
++    )
++    port map (
+         clk_50m      => rmii_ref_clk,
+         rst          => sys_rst_r,
+         fpga_mac     => C_FPGA_MAC,
+@@ -1677,6 +1776,79 @@
+         end if;
+     end process;
+ 
++    -- [ASIC] second I2C bus, parts 5 and 6 at 0x11 and 0x31. Same master and
++    -- sequencer as bus 1 at the same bus speed and boot delay; the sequencer
++    -- stops after its second part. Runtime gain commands from the network
++    -- address bus 1 only (udp_adc_sel is two bits), so parts 5 and 6 keep the
++    -- boot-time gain. Their diagnostics have no slot in the packet header,
++    -- which is full, and are left unconnected.
++    u_i2c_master_2 : i2c_master
++    generic map (
++        QUARTER_BIT_CYCLES => 250
++    )
++    port map (
++        clk          => rmii_ref_clk,
++        rst_n        => sys_rst_r_n,
++        ena          => b2_ena,
++        addr         => b2_addr,
++        reg_addr     => b2_reg_addr,
++        data_wr      => b2_data_wr,
++        rd_mode      => b2_rd_mode,
++        probe_mode   => b2_probe,
++        data_rd      => b2_data_rd,
++        busy         => b2_busy,
++        ack_error    => b2_ack_err,
++        addr_nack    => b2_nack,
++        bus_stuck    => open,
++        scl_stuck    => open,
++        sda_stuck    => open,
++        scl_drv_ok   => open,
++        sda_drv_ok   => open,
++        selftest_done=> open,
++        recovered    => open,
++        scl_o        => b2_scl_o,
++        sda_o        => b2_sda_o,
++        scl_i        => b2_scl_sync,
++        sda_i        => b2_sda_sync
++    );
++
++    u_adau_sequencer_2 : adau1978_sequencer
++    generic map (
++        BOOT_DELAY_CYCLES => 7500000,
++        G_LAST_ADC        => 1
++    )
++    port map (
++        clk          => rmii_ref_clk,
++        rst_n        => sys_rst_r_n,
++        boot_done    => open,
++        udp_req      => '0',
++        udp_ack      => open,
++        udp_adc_sel  => "00",
++        udp_ch_sel   => "00",
++        udp_gain     => x"00",
++        i2c_ena      => b2_ena,
++        i2c_addr     => b2_addr,
++        i2c_reg_addr => b2_reg_addr,
++        i2c_data_wr  => b2_data_wr,
++        i2c_busy     => b2_busy,
++        i2c_ack_error => b2_ack_err,
++        i2c_rd_mode  => b2_rd_mode,
++        i2c_probe    => b2_probe,
++        i2c_addr_nack => b2_nack,
++        i2c_data_rd  => b2_data_rd,
++        i2c_fault    => open,
++        adc_pll_lock => open,
++        adc_cfg_ok   => open,
++        dbg_rd_pll   => open,
++        dbg_rd_sai   => open,
++        dbg_scan_cnt  => open,
++        dbg_scan_addr => open,
++        dbg_scan_mask => open,
++        dbg_ot        => open,
++        dbg_health    => open,
++        dbg_vfy_mask  => open
++    );
++
+     u_udp_rx : udp_rx_core port map (
+         clk_50m      => rmii_ref_clk,
+         rst          => sys_rst_r,

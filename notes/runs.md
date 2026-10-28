@@ -251,3 +251,173 @@ Phase 0, where margin 0 halved them. Left at default here: this design has real
 CDC and the margin is the safer setting.
 
 Images of this layout: [waveforms.md](waveforms.md), *Layout*.
+
+## full2 — 2026-10-26 — antenna repair, CTS clustering 8
+
+| | |
+| --- | --- |
+| Command | `olrun "cd <repo> && nice -n 10 timeout 21600 openlane --run-tag full2 config.json"` |
+| Config change vs `full1` | `RUN_HEURISTIC_DIODE_INSERTION` true, `GRT_ANTENNA_ITERS` 3 → 10, `GRT_ANTENNA_MARGIN` 10 → 20 %, `CTS_SINK_CLUSTERING_SIZE` 25 → 8. `config.json` sha256 `56b4076c23f8385f…`, as committed in `0867c48` |
+| Source | unchanged from `full1` |
+| Wall time | 25 min (00:44 to 01:09) |
+| Outcome | **Flow complete. DRC and LVS pass, antenna fails** |
+| GDSII | `runs/full2/final/gds/top_system.gds`, sha256 `6a6ca148ddf73ee2c7fe60b9833fee345903b5b71fbe4ebeb765e56092f21049`; in git as `gds/top_system_full2.gds.gz` |
+| Post-route netlist | `final/nl/top_system.nl.v` sha256 `04dc2706753c32b5…` |
+
+| | `full1` | `full2` |
+| --- | --- | --- |
+| Antenna nets / pins | 18 / 19 | **7 / 7** |
+| Antenna diodes | 170 | **16 851** |
+| Instances (excl. fill) | 40 850 | 57 505 |
+| Instance area | 0.396 mm² | 0.436 mm² |
+| Setup / hold worst | +7.86 / +0.102 ns | +7.72 / +0.088 ns |
+| Max fanout / slew / cap | 391 / 142 / 38 | 1 661 / 347 / 46 |
+| DRC, LVS | 0, 0 | 0, 0 |
+| Power | 17.1 mW | 16.8 mW |
+
+### What it showed
+
+**Heuristic diode insertion is the wrong tool here.** It put a diode on almost
+every long net before routing: 16 700 extra cells, a tenth more cell area,
+worse slew and capacitance, for 11 fewer antenna violations. The 7 left are all
+on met1, at 1.01x to 1.70x the limit, on long wires into fanout buffers and
+multiplexer inputs.
+
+**CTS clustering 8 does not carry over from Phase 0.** Fanout violations rose
+to 1 661; the worst are clock-tree buffers on `rmii_ref_clk` and `clk_24m576`
+driving 35 to 39 sinks against a limit of 10. Size 8 was tuned to one clock and
+450 flops (`decisions.md`); this design has three clocks and 6 800 flops.
+
+Both changes are reverted for `full3`, which tries wire-length repair instead.
+
+## full3 — 2026-10-26 — wire-length repair instead of heuristic diodes
+
+| | |
+| --- | --- |
+| Command | `olrun "cd <repo> && nice -n 10 timeout 21600 openlane --run-tag full3 config.json"` |
+| Config change vs `full2` | heuristic diode insertion off and `CTS_SINK_CLUSTERING_SIZE` back to default (both reverted); `DESIGN_REPAIR_MAX_WIRE_LENGTH` and `GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH` 0 → 400 µm. Antenna repair kept at 10 iterations, 20 % margin. `config.json` sha256 `1c127d37cec5baa1…` |
+| Wall time | 22 min (01:11 to 01:33) |
+| Outcome | **Flow complete. DRC and LVS pass, antenna fails** |
+| GDSII | sha256 `b7669b6fadae42a6bb49f427dd71e30ad2fb0d7d0f29e7364554e53d1496e0b9`; in git as `gds/top_system_full3.gds.gz` |
+| Post-route netlist | `final/nl/top_system.nl.v` sha256 `fa7e7eb27bf97b94…` |
+
+| | `full1` | `full2` | `full3` |
+| --- | --- | --- | --- |
+| Antenna nets / pins | 18 / 19 | 7 / 7 | 20 / 21 |
+| Antenna diodes | 170 | 16 851 | 253 |
+| Instances (excl. fill) | 40 850 | 57 505 | 41 091 |
+| Instance area | 0.396 mm² | 0.436 mm² | 0.397 mm² |
+| Setup / hold worst | +7.86 / +0.102 ns | +7.72 / +0.088 ns | +7.85 / +0.101 ns |
+| Max fanout / slew / cap | 391 / 142 / 38 | 1 661 / 347 / 46 | 410 / 114 / **4** |
+| DRC, LVS | 0, 0 | 0, 0 | 0, 0 |
+| Power | 17.1 mW | 16.8 mW | 17.1 mW |
+
+### What it showed
+
+**Wire-length repair fixes capacitance, not antenna.** Cap violations 38 → 4,
+slew 142 → 114, at almost no cost (+241 cells). Antenna is back at the
+`full1` level: 20 nets, mostly 1.0x to 1.4x the limit, worst 1.95x.
+
+**Why antenna repair keeps falling short.** OpenROAD repairs antennas on the
+*global* route; the check that fails is on the *detailed* route, which comes
+out longer. 10 iterations at a 20 % margin converge on the global estimate and
+then routing exceeds it. Over-fixing with a much larger margin is the
+remaining knob.
+
+## full4 — 2026-10-26 — antenna repair margin 20 % → 100 %: worse
+
+| | |
+| --- | --- |
+| Command | `olrun "cd <repo> && nice -n 10 timeout 21600 openlane --run-tag full4 config.json"` |
+| Config change vs `full3` | `GRT_ANTENNA_MARGIN` 20 → 100. `config.json` sha256 `7672023a0ff1ca2e…` |
+| Wall time | 22 min (01:35 to 01:56) |
+| Outcome | Flow complete. DRC 0, LVS 0, setup +7.87 / hold +0.099 ns. **Antenna 51 nets / 55 pins**, worst 5.40x |
+| GDSII | sha256 `71ef7c85a45f2fd1804a31c4ec812f0a8e809bcb7a51569923cef94b1ef0bed8`; in git as `gds/top_system_full4.gds.gz` |
+
+**Over-fixing makes it worse, already at the global route.** `full3`'s check
+right after the global repair had 2 violations; `full4`'s had about 70. At a
+100 % margin the repair inserts far more diodes, which disturbs placement and
+lengthens other nets. Reverted.
+
+**What `full3` and `full4` together establish:** the global-route repair is
+the wrong stage. Its own check passes (`full3`: 2 left); the failures appear
+after detailed routing. OpenLane 2.3.10 has no repair at that stage, so
+`full5` adds one.
+
+## full5 — 2026-10-26 — failed: bug in the new post-DRT step
+
+First run of `flow/uatr_flow.py`, the Classic flow plus `UATR.PostDRTAntennaRepair`
+after detailed routing (`flow/drt_antenna_repair.tcl`). Config as `full3`.
+
+| | |
+| --- | --- |
+| Command | `olrun "cd <repo> && nice -n 10 timeout 21600 python3 flow/uatr_flow.py config.json full5"` |
+| Outcome | **Stopped in step 44, `UATR.PostDRTAntennaRepair`**: `can't read "::env(GRT_ANTENNA_MARGIN)"`. A step only receives the config variables it declares, and the new step did not declare that one |
+| What it did show | The step's own check on the routed design found **20 nets, 21 pins**: exactly `full3`, so the flow is deterministic up to that point and the check agrees with signoff's |
+
+Fixed by giving the step its own `UATR_DRT_ANTENNA_MARGIN` (default 20 %).
+The run directory is kept. An attempt before this one, with the script calling
+the Python API directly, stopped before any step ran (no PDK given: the API does
+not resolve it the way the CLI does); the script now hands over to OpenLane's
+own CLI with `--flow UATRFlow`.
+
+## full6 — 2026-10-26 — interrupted, no result
+
+`full5` with the step's margin variable fixed. **Killed during global
+placement** (step 27) when the Claude Code session that launched it ended: it
+ran as a child of that session. No layout, nothing to compare. The partial
+run directory is kept. Rerun as `full7`, launched with `setsid nohup` so it
+does not depend on any session.
+
+## full7 — 2026-10-28 — antenna clean: first full-chip run to pass signoff
+
+`full6` rerun, detached. Config as `full3` (`config.json` sha256
+`1c127d37cec5baa1…`), flow `flow/uatr_flow.py` (sha256 `299e8671ee8473a1…`) with
+`flow/drt_antenna_repair.tcl` (sha256 `3d75071360add37e…`).
+
+| | |
+| --- | --- |
+| Command | `setsid nohup ... olrun "cd <repo> && nice -n 10 timeout 21600 python3 flow/uatr_flow.py config.json full7"` |
+| Wall time | 24 min (21:44 to 22:08) |
+| Outcome | **Flow complete. DRC, LVS and antenna all pass** |
+| Post-DRT repair | 20 violating nets before pass 1 (as `full3`), 1 before pass 2, 0 before pass 3; final check 0 |
+| Antenna | 0 nets, 0 pins; 59 diodes inserted by the repairs |
+| DRC | Magic 0, KLayout 0, router 0; XOR 0 |
+| LVS | 0 errors |
+| Timing | setup WNS +7.85 ns (ss 100 °C), hold WNS +0.10 ns (ff −40 °C); no violations in any corner |
+| Area | die 853 036 µm² (0.853 mm²), core utilisation 48.3 % |
+| Cells | 41 150 standard cells, 6 839 flip-flops, 0 macros |
+| Power | 17.1 mW (typical corner) |
+| Design-rule warnings | max slew 118, max cap 4, max fanout 422; `full3` had 114 / 410. Electrical-rule checks that the signoff reports and does not fail; they matter for a fabricated part, not for the layout registration |
+| GDSII | `runs/full7/final/gds/top_system.gds` sha256 `e12d166c22d156a5…`, in git as `gds/top_system_full7.gds.gz` |
+
+The repair needed two passes and left timing as it was in `full3` (setup
++7.85 ns both). This is the 16-channel reference layout. By the 2026-10-28
+decision it is **not filed**; the 24-channel design is, built with this flow.
+
+## full8 — 2026-10-28 — 24 channels: passes signoff, the filing candidate
+
+First run of the 24-channel design (patches 0001-0010, `src/*.v` sha256
+`d86b1ac844f61f15…`, [channels24.md](channels24.md)). Config unchanged from
+`full7` (`config.json` `1c127d37cec5baa1…`); `top_system.sdc` `399e804ee83b5618…`
+(the 24-channel ports added); same flow, `flow/uatr_flow.py`.
+
+| | |
+| --- | --- |
+| Command | `setsid nohup ... olrun "cd <repo> && nice -n 10 timeout 21600 python3 flow/uatr_flow.py config.json full8"` |
+| Wall time | 49 min (22:29 to 23:18) |
+| Outcome | **Flow complete. DRC, LVS and antenna all pass** |
+| Post-DRT repair | 69 violating nets before pass 1, 2 before pass 2, 1 before pass 3, 0 before pass 4; final check 0 |
+| Antenna | 0 nets, 0 pins; 146 diodes inserted by the repairs |
+| DRC | Magic 0, KLayout 0, router 0; XOR 0 |
+| LVS | 0 errors |
+| Timing | setup WNS +5.47 ns over all corners (+5.83 nom ss 100 °C, +9.51 nom tt); hold WNS +0.09 ns (nom ff −40 °C); no violations |
+| Area | die 1243.2 × 1254.0 µm = 1.559 mm²; core utilisation 47.6 % |
+| Cells | 81 173 standard cells (38 605 out of synthesis), 11 978 flip-flops, 0 macros, 0 latches |
+| Power | 31.1 mW (typical corner, default activity) |
+| Design-rule warnings | max slew 130, max cap 1, max fanout 460: reported, not failing (see `full7`) |
+| GDSII | `runs/full8/final/gds/top_system.gds` sha256 `0e2d83b3ed1cade7…`, in git as `gds/top_system_full8.gds.gz` |
+
+Against `full7` (16 channels): die 1.83x, cells 1.97x, flops 1.75x, power
+1.82x; the FIFO is 43 420 of the 58 789 placed logic cells (74 %). Timing
+lost 2.4 ns of setup margin and still has more than 5 ns.

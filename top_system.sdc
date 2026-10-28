@@ -39,11 +39,12 @@ if { [info exists ::env(MAX_CAPACITANCE_CONSTRAINT)] } {
 # base SDC.
 proc io_delay {period} { return [expr $period * $::env(IO_DELAY_CONSTRAINT) / 100] }
 
-set audio_in  [get_ports {sdata_in_A sdata_in_B}]
+set audio_in  [get_ports {sdata_in_A sdata_in_B sdata_in_C}]
 set audio_out [get_ports {lrclk_out}]
 set rmii_in   [get_ports {rmii_crs_dv rmii_rxd[*]}]
 set rmii_out  [get_ports {rmii_tx_en rmii_txd[*] debug_led_rx debug_led_tx
                           i2c_scl_o i2c_scl_oe i2c_sda_o i2c_sda_oe
+                          i2c2_scl_o i2c2_scl_oe i2c2_sda_o i2c2_sda_oe
                           eth_mdc eth_mdio_o eth_mdio_oe}]
 set board_out [get_ports {adc_rst_n test_led en_15v en_48v phy_rst_n}]
 
@@ -56,8 +57,9 @@ set_output_delay [io_delay 20.000] -clock clk_board $board_out
 # Asynchronous inputs. rst_n asserts asynchronously and is released through a
 # two-flop synchroniser per domain (patch 0004), so recovery and removal are
 # checked at those flops, not from the pin. The I2C pads are synchronised in the
-# rmii domain (patch 0005). eth_mdio_i is never read.
-set async_in [get_ports {rst_n i2c_scl_i i2c_sda_i eth_mdio_i}]
+# rmii domain (patch 0005), the second bus's the same way (patch 0010).
+# eth_mdio_i is never read.
+set async_in [get_ports {rst_n i2c_scl_i i2c_sda_i i2c2_scl_i i2c2_sda_i eth_mdio_i}]
 set_false_path -from $async_in
 
 # buffer_state is rst_n through combinational logic, pin to pin, with no clock.

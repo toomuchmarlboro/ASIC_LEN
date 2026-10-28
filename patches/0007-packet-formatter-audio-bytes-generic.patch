@@ -1,0 +1,51 @@
+--- a/packet_formatter.vhd
++++ b/packet_formatter.vhd
+@@ -3,13 +3,19 @@
+ use ieee.numeric_std.all;
+ 
+ entity packet_formatter is
++    -- [ASIC] Audio bytes per frame: 3 bytes x channels. 48 = 16 channels, the
++    -- FPGA build; the ASIC top sets 72 for 24 channels. The default keeps this
++    -- entity identical to the FPGA source.
++    generic (
++        G_AUDIO_BYTES : integer := 48
++    );
+     port (
+         clk_18m      : in  std_logic;
+         rst          : in  std_logic;
+ 
+         -- Audio Domain Inputs
+         tdm16_valid  : in  std_logic;
+-        tdm16_data   : in  std_logic_vector(383 downto 0);
++        tdm16_data   : in  std_logic_vector(8*G_AUDIO_BYTES-1 downto 0);
+ 
+         -- Diagnostic bytes placed in the packet header. Static after ADC boot,
+         -- already synchronised into this clock domain by the caller.
+@@ -38,8 +44,8 @@
+     type state_type is (IDLE, WRITE_HEADER, WRITE_FRAME);
+     signal state        : state_type := IDLE;
+ 
+-    signal latched_tdm  : std_logic_vector(383 downto 0) := (others => '0');
+-    signal byte_cnt     : integer range 0 to 63 := 0;
++    signal latched_tdm  : std_logic_vector(8*G_AUDIO_BYTES-1 downto 0) := (others => '0');
++    signal byte_cnt     : integer range 0 to G_AUDIO_BYTES + 15 := 0;  -- [ASIC] 0 to 63 at the default
+     signal frame_count  : integer range 0 to 7 := 0;
+     signal seq_num      : unsigned(31 downto 0) := (others => '0');
+     
+@@ -129,13 +135,13 @@
+                         fifo_wr_data <= std_logic_vector(to_unsigned(frame_count, 8)); -- Frame Index LSB
+                     else
+                         -- Bytes 2 through 49 are the sliced audio payload
+-                        fifo_wr_data <= latched_tdm(383 downto 376);
++                        fifo_wr_data <= latched_tdm(8*G_AUDIO_BYTES-1 downto 8*G_AUDIO_BYTES-8);
+                         
+                         -- Shift the giant register left by 8 bits for the next clock cycle
+-                        latched_tdm <= latched_tdm(375 downto 0) & x"00";
++                        latched_tdm <= latched_tdm(8*G_AUDIO_BYTES-9 downto 0) & x"00";
+                     end if;
+ 
+-                    if byte_cnt = 49 then
++                    if byte_cnt = G_AUDIO_BYTES + 1 then  -- [ASIC] 49 at the default
+                         state <= IDLE;
+                         
+                         -- If we just finished the 8th frame, packet is fully in the FIFO!

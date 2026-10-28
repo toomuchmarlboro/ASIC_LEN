@@ -12,61 +12,61 @@ module tdm8_master
    output bclk_out,
    output lrclk_out);
   reg [7:0] bit_cnt;
-  wire [31:0] n865;
-  wire n867;
-  wire [31:0] n868;
-  wire [31:0] n870;
-  wire [7:0] n871;
-  wire [7:0] n873;
-  wire [31:0] n874;
-  wire n876;
-  wire [31:0] n877;
-  wire n879;
-  wire n881;
-  wire n883;
-  reg n891;
-  reg [7:0] n892;
+  wire [31:0] n990;
+  wire n992;
+  wire [31:0] n993;
+  wire [31:0] n995;
+  wire [7:0] n996;
+  wire [7:0] n998;
+  wire [31:0] n999;
+  wire n1001;
+  wire [31:0] n1002;
+  wire n1004;
+  wire n1006;
+  wire n1008;
+  reg n1016;
+  reg [7:0] n1017;
   assign bclk_out = clk_in; //(module output)
-  assign lrclk_out = n891; //(module output)
+  assign lrclk_out = n1016; //(module output)
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:89:12 */
   always @*
-    bit_cnt = n892; // (isignal)
+    bit_cnt = n1017; // (isignal)
   initial
     bit_cnt = 8'b00000000;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:152:24 */
-  assign n865 = {24'b0, bit_cnt};  // uext
+  assign n990 = {24'b0, bit_cnt};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:152:24 */
-  assign n867 = n865 == 32'b00000000000000000000000011111111;
+  assign n992 = n990 == 32'b00000000000000000000000011111111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:155:36 */
-  assign n868 = {24'b0, bit_cnt};  // uext
+  assign n993 = {24'b0, bit_cnt};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:155:36 */
-  assign n870 = n868 + 32'b00000000000000000000000000000001;
+  assign n995 = n993 + 32'b00000000000000000000000000000001;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:155:28 */
-  assign n871 = n870[7:0];  // trunc
+  assign n996 = n995[7:0];  // trunc
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:152:13 */
-  assign n873 = n867 ? 8'b00000000 : n871;
+  assign n998 = n992 ? 8'b00000000 : n996;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:161:24 */
-  assign n874 = {24'b0, bit_cnt};  // uext
+  assign n999 = {24'b0, bit_cnt};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:161:24 */
-  assign n876 = n874 == 32'b00000000000000000000000011111111;
+  assign n1001 = n999 == 32'b00000000000000000000000011111111;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:167:28 */
-  assign n877 = {24'b0, bit_cnt};  // uext
+  assign n1002 = {24'b0, bit_cnt};  // uext
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:167:28 */
-  assign n879 = n877 == 32'b00000000000000000000000000000011;
+  assign n1004 = n1002 == 32'b00000000000000000000000000000011;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:167:17 */
-  assign n881 = n879 ? 1'b0 : n891;
+  assign n1006 = n1004 ? 1'b0 : n1016;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:161:13 */
-  assign n883 = n876 ? 1'b1 : n881;
+  assign n1008 = n1001 ? 1'b1 : n1006;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:150:9 */
   always @(negedge clk_in or posedge rst)
     if (rst)
-      n891 <= 1'b0;
+      n1016 <= 1'b0;
     else
-      n891 <= n883;
+      n1016 <= n1008;
   /*# /mnt/Data1/Peoples/faiz836b/ASIC_UATR/legacy/rtl/tdm8_master.vhd:150:9 */
   always @(negedge clk_in or posedge rst)
     if (rst)
-      n892 <= 8'b00000000;
+      n1017 <= 8'b00000000;
     else
-      n892 <= n873;
+      n1017 <= n998;
 endmodule
