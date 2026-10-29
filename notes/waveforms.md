@@ -73,18 +73,19 @@ fine line work and JPEG smears it.
 | `layout_full1_zoom150um.png` | same | 150 µm at the die centre: standard-cell rows, met1-met3 routing, power straps crossing |
 | `layout_full1_zoom30um.png` | same | 30 µm at the die centre: individual cells and wires distinguishable, WORKFLOW's filing plot 3 in kind |
 
-The DTLST filing set, from the filed layout `full8` (24 channels,
-`runs/full8/final/gds/top_system.gds`, sha256 `0e2d83b3ed1cade7…`), with no
-text or pin labels. What each one is and the exact recipe:
-[filing.md](filing.md).
+The DTLST filing set, from the filed layout `full12` (24 channels, blocks
+fenced, `runs/full12/final/gds/top_system.gds`, sha256 `4e748585acc2f9aa…`),
+with no text or pin labels except in the annotated floorplan. What each one
+is and the exact recipe: [filing.md](filing.md). The same set with `full8` in
+the name is of the unfenced `full8` layout, kept for comparison.
 
 | Figure | What it shows |
 | --- | --- |
-| `filing_full8_die_all.png` | whole die, 1243 x 1254 µm, every drawn layer |
-| `filing_full8_die_{poly,li1,met1,met2,met3,met4,met5}.png` | one conductor layer each |
-| `filing_full8_die_cells.png` | device layers only: wells, diffusion, poly, implants |
-| `filing_full8_zoom_all.png`, `filing_full8_zoom_cells.png` | 25 µm at the die centre, all layers / device layers and li1 |
-| `filing_full8_floorplan.png` | placed logic cells coloured by RTL block, 17 blocks labelled |
+| `filing_full12_die_all.png` | whole die, 1243 x 1254 µm, every drawn layer |
+| `filing_full12_die_{poly,li1,met1,met2,met3,met4,met5}.png` | one conductor layer each |
+| `filing_full12_die_cells.png` | device layers only: wells, diffusion, poly, implants |
+| `filing_full12_zoom_all.png`, `filing_full12_zoom_cells.png` | 25 µm at the die centre, all layers / device layers and li1 |
+| `filing_full12_floorplan.png` | placed logic cells coloured by their block fence, 18 fences outlined and labelled, every pin named on the die edge |
 
 These are of `full1`, which fails the antenna check (18 nets). The filed
 layout and its plots will come from the run that passes; regenerate with the

@@ -312,3 +312,28 @@ byte-identical in netlist to the FPGA source at its defaults, so the 16-channel
 proofs carry over and only the top's instances are new. Synthesis
 (`synth/run_src.sh`): 56 997 cells, 0.472 mm², against 32 227 and 0.279 mm²;
 the FIFO's storage doubling is most of it.
+
+## 2026-10-29 — Fence each block; file `full12` instead of `full8`
+
+**Decision (owner).** Asked why the `full8` floorplan looked disorganised,
+and offered either a clearer figure of the same layout or a re-placed layout,
+the owner chose to fence every block. The filed layout becomes `full12`.
+
+- **Why it looked disorganised.** The flow flattens the design and the placer
+  optimises wire length, so blocks interleave wherever they talk. That is
+  normal for standard-cell layout and is not a defect; DJKI does not judge
+  tidiness. The change is presentational: in the filed layout, the
+  architecture can be read off the silicon.
+- **How.** OpenLane 2.3.10 has no fence setting; `flow/` adds one
+  ([fences.md](fences.md)). Same RTL, same synthesised netlist, same die.
+- **Cost.** 67 % more routed wire, 12 % more cells (buffers and diodes), 5 %
+  more power. Three flow settings changed to close signoff: hold-repair
+  margins 0.25 / 0.2 ns, post-GRT design repair on, post-DRT antenna margin
+  50 %. More electrical-rule warnings ([drc.md](drc.md)). Timing margins came
+  out slightly better.
+- **Alternatives not taken.** Hardening the FIFO as a separate macro (would
+  give one clean rectangle, leave the small blocks mixed); only redrawing the
+  figure (no layout change).
+
+Also from this request: the floorplan figure now names every pin at its place
+on the die edge.

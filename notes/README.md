@@ -18,7 +18,8 @@
 | [results.md](results.md) | Numbers, each traceable to the command that produced it |
 | [channels24.md](channels24.md) | The 24-channel design that is filed: patches 0007-0010, what changed, verification |
 | [tdm8_rx.md](tdm8_rx.md) | `tdm8_rx` conversion record — folds into `conversion.md` at Phase 2 |
-| [drc.md](drc.md) | Physical verification of the filed layout (`full8`): DRC, LVS, antenna, all zero |
+| [drc.md](drc.md) | Physical verification of the filed layout (`full12`): DRC, LVS, antenna, all zero |
+| [fences.md](fences.md) | Each RTL block placed in its own rectangle: why, how `flow/` does it, what failed on the way |
 | [filing.md](filing.md) | DTLST artifacts: the plots, how each was made, the uraian claims and their evidence |
 
 ## Where Phase 0 stands

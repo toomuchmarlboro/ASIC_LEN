@@ -3,31 +3,26 @@
 
 For the DTLST filing, WORKFLOW.md plot 4. See notes/filing.md.
 
-The flow flattens the design, so the placer interleaves blocks freely and there
-is no block rectangle to draw. What survives flattening is the hierarchical
-NAME of registered nets: a flop that drives `u_fifo.rbin[0]` is a FIFO flop.
-So the attribution is:
-
-  1. seed   a cell whose output drives a net named `u_<block>.*` is in <block>;
-            a block's OUTPUT registers instead carry the top-level net name
-            from the port map (`fmt_data` is tdm16_merge's output), so those
-            names are mapped by NET_OWNER below; and the top level's own
-            registers come out of GHDL as anonymous `nNNN`, so those are glue
-  2. spread an unassigned cell takes the majority block of the cells its output
-            drives, then (if still none) of the cells that drive its inputs;
-            repeated until nothing changes
-  3. rest   whatever is still unassigned is top-level glue (synchronisers,
-            arbiter, status registers) and is drawn as such
-
+Which block a cell belongs to comes from flow/blocks.py, the same code the
+flow uses to fence the blocks (notes/fences.md): the hierarchical names of the
+nets a block's registers drive, propagated through the logic between them.
 Physical-only cells (tap, fill, decap, antenna diodes) are not logic and are
-left out. Clock-tree and timing-repair buffers are assigned like any other cell
-by step 2, which places them with the block they serve.
+left out. Clock-tree and timing-repair buffers are assigned like any other
+cell, which places them with the block they serve.
 
-Usage: python3 tb/floorplan_blocks.py <final.def> <out.png> [title]
+Also drawn: every signal pin, at its position on the die edge, with its port
+name (labels spread apart where pins are close, with a leader line to the
+pin), and, given the fences.json written by UATR.CreateFences, each block's
+fence as a dashed outline. Given also the members.json written by
+UATR.RemoveFences, a cell is coloured by the fence it was placed in.
+
+Usage: python3 tb/floorplan_blocks.py <final.def> <out.png> [title] [fences.json] [members.json]
 Needs matplotlib (notes/environment.md: ~/tools/wave-venv).
 """
 
 import collections
+import json
+import os
 import re
 import sys
 
@@ -37,69 +32,17 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 DEF, OUT = sys.argv[1], sys.argv[2]
 TITLE = sys.argv[3] if len(sys.argv) > 3 else ""
+FENCES = sys.argv[4] if len(sys.argv) > 4 else ""   # fences.json from UATR.CreateFences
+MEMBERS = sys.argv[5] if len(sys.argv) > 5 else ""  # members.json from UATR.RemoveFences
 
-# What each instance is, for the legend. Instance names are from top_system.vhd.
-BLOCKS = [
-    ("u_fifo", "async_fifo, 1024 x 8 CDC FIFO"),
-    ("u_fmt", "packet_formatter"),
-    ("u_rx_a", "tdm8_rx A, channels 1-8"),
-    ("u_rx_b", "tdm8_rx B, channels 9-16"),
-    ("u_rx_c", "tdm8_rx C, channels 17-24"),
-    ("u_merge", "tdm16_merge, lines A and B"),
-    ("u_merge_c", "tdm16_merge, line C"),
-    ("u_master", "tdm8_master, LRCLK"),
-    ("u_udp", "udp_tx_core"),
-    ("u_udp_rx", "udp_rx_core"),
-    ("u_arp", "arp_responder"),
-    ("u_rmii", "rmii_tx + crc32"),
-    ("u_rmii_rx", "rmii_rx + crc32"),
-    ("u_i2c_master", "i2c_master"),
-    ("u_adau_sequencer", "adau1978_sequencer, I2C bus 1"),
-    ("u_i2c_master_2", "i2c_master, bus 2"),
-    ("u_adau_sequencer_2", "adau1978_sequencer, bus 2"),
-]
-GLUE = "top-level glue: synchronisers, arbiter, status, LEDs"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "flow"))
+from blocks import BLOCKS, GLUE, GLUE_DESC, attribute  # noqa: E402
+
 # One distinguishable hue per block plus a neutral for glue
 COLOURS = ["#e6194b", "#3cb44b", "#ffe119", "#f58231", "#911eb4", "#46f0f0",
            "#f032e6", "#bcf60c", "#4363d8", "#fabebe", "#008080", "#e6beff",
            "#9a6324", "#fffac8", "#800000", "#aaffc3", "#000075"]
 GLUE_COLOUR = "#808080"
-
-# Top-level net -> the instance that drives it, from the port maps in
-# legacy/rtl/top_system.vhd (patched). Nets not listed and not `u_*` or `nNNN`
-# are left to step 2.
-NET_OWNER = {
-    "fmt_data": "u_merge", "fmt_valid": "u_merge",
-    "ch_data_a_int": "u_rx_a", "ch_data_b_int": "u_rx_b", "ch_data_c_int": "u_rx_c",
-    "merge_c_out": "u_merge_c",
-    "b2_ena": "u_adau_sequencer_2", "b2_addr": "u_adau_sequencer_2",
-    "b2_reg_addr": "u_adau_sequencer_2", "b2_data_wr": "u_adau_sequencer_2",
-    "b2_rd_mode": "u_adau_sequencer_2", "b2_probe": "u_adau_sequencer_2",
-    "b2_busy": "u_i2c_master_2", "b2_ack_err": "u_i2c_master_2", "b2_nack": "u_i2c_master_2",
-    "b2_data_rd": "u_i2c_master_2", "b2_scl_o": "u_i2c_master_2", "b2_sda_o": "u_i2c_master_2",
-    "b2_scl_meta": None, "b2_scl_sync": None, "b2_sda_meta": None, "b2_sda_sync": None,
-    "lrclk_out": "u_master",
-    "fifo_wr_data_int": "u_fmt", "fifo_wr_en_int": "u_fmt", "packet_ready_int": "u_fmt",
-    "fifo_rd_data_int": "u_fifo", "fifo_rd_en_int": "u_udp",
-    "rx_data_int": "u_rmii_rx", "rx_valid_int": "u_rmii_rx", "rx_end_int": "u_rmii_rx",
-    "tx_ready_int": "u_rmii", "rmii_tx_en": "u_rmii", "rmii_txd": "u_rmii",
-    "arp_tx_data_int": "u_arp", "arp_tx_req_int": "u_arp", "arp_learn_val": "u_arp",
-    "i2c_data_rd_int": "u_i2c_master", "i2c_busy_int": "u_i2c_master",
-    "i2c_ack_err_int": "u_i2c_master", "i2c_stuck_int": "u_i2c_master",
-    "i2c_st_done": "u_i2c_master", "i2c_scl_stuck": "u_i2c_master",
-    "i2c_sda_stuck": "u_i2c_master", "i2c_scl_drv_ok": "u_i2c_master",
-    "i2c_sda_drv_ok": "u_i2c_master", "i2c_recovered": "u_i2c_master",
-    "m_scl_o": "u_i2c_master", "m_sda_o": "u_i2c_master",
-    "i2c_data_wr_int": "u_adau_sequencer", "i2c_addr_int": "u_adau_sequencer",
-    "i2c_reg_addr_int": "u_adau_sequencer", "i2c_rd_mode_int": "u_adau_sequencer",
-    "i2c_probe_int": "u_adau_sequencer", "i2c_fault_int": "u_adau_sequencer",
-    "i2c_ena_int": "u_adau_sequencer", "boot_done_int": "u_adau_sequencer",
-    "adc_cfg_ok_int": "u_adau_sequencer", "dbg_scan_cnt_int": "u_adau_sequencer",
-    # top-level registers with names: pad synchronisers (patch 0005), board outputs
-    "m_scl_i": None, "m_sda_i": None, "test_led": None, "phy_rst_n": None,
-    "adc_rst_n": None, "en_15v": None, "en_48v": None,
-    "debug_led_rx": None, "debug_led_tx": None,
-}
 
 PHYSICAL = re.compile(r"__(tapvpwrvgnd|fill|decap|diode)")
 OUTPINS = {"X", "Y", "Q", "Q_N", "HI", "LO"}
@@ -116,64 +59,35 @@ for m in re.finditer(r"^\s*- (\S+) (\S+)\s.*?\+ (?:PLACED|FIXED) \( (-?\d+) (-?\
     if not PHYSICAL.search(master):
         comps[name] = (x / units, y / units)
 
-drives = collections.defaultdict(list)   # cell -> nets it drives
-feeds = collections.defaultdict(list)    # cell -> nets it reads
-sinks, drivers, netname = {}, {}, {}
+nets = []
 sec = text[text.index("\nNETS"):text.index("END NETS")]
-for i, m in enumerate(re.finditer(r"^\s*- (\S+)((?:\s*\( \S+ \S+ \))*)", sec, re.M)):
-    net = m.group(1)
+for m in re.finditer(r"^\s*- (\S+)((?:\s*\( \S+ \S+ \))*)", sec, re.M):
     pins = re.findall(r"\( (\S+) (\S+) \)", m.group(2))
-    d = [c for c, p in pins if c in comps and p in OUTPINS]
-    s = [c for c, p in pins if c in comps and p not in OUTPINS]
-    netname[i], drivers[i], sinks[i] = net, d, s
-    for c in d:
-        drives[c].append(i)
-    for c in s:
-        feeds[c].append(i)
+    nets.append((m.group(1),
+                 [c for c, p in pins if c in comps and p in OUTPINS],
+                 [c for c, p in pins if c in comps and p not in OUTPINS]))
+
+# Signal pins: name, position, which die edge
+pins = []
+sec = text[text.index("\nPINS"):text.index("END PINS")]
+for m in re.finditer(r"- (\S+) \+ NET \S+ \+ DIRECTION (\w+) \+ USE SIGNAL.*?\+ PLACED \( (-?\d+) (-?\d+) \)", sec, re.S):
+    pins.append((m.group(1).replace("\\", ""), m.group(2), int(m.group(3)) / units, int(m.group(4)) / units))
 
 # ---------------------------------------------------------------- attribute
-prefixes = [b for b, _ in BLOCKS]
-block = {}
-for i, net in netname.items():
-    n = net.lstrip("\\")
-    owner = ""
-    for p in sorted(prefixes, key=len, reverse=True):      # u_udp_rx before u_udp
-        if n.startswith(p + ".") or n.startswith(p + "\\."):
-            owner = p
-            break
-    else:
-        base = re.sub(r"\\?\[.*", "", n)
-        idx = re.search(r"\[(\d+)\\?\]", n)
-        if base == "fmt_data" and idx and int(idx.group(1)) < 192:
-            owner = "u_merge_c"       # fmt_data = A&B (575:192) & C (191:0), patch 0010
-        elif base in NET_OWNER:
-            owner = NET_OWNER[base] or GLUE
-        elif re.fullmatch(r"n\d+", base):                 # GHDL's name for a top_system signal
-            owner = GLUE
-    if owner:
-        for c in drivers[i]:
-            block[c] = owner
-seeded = len(block)
-
-changed = True
-while changed:
-    changed = False
-    for c in comps:
-        if c in block:
-            continue
-        # glue never spreads: a cell is glue only if nothing named claims it
-        votes = collections.Counter(block[s] for i in drives[c] for s in sinks[i]
-                                    if block.get(s, GLUE) != GLUE)
-        if not votes:
-            votes = collections.Counter(block[d] for i in feeds[c] for d in drivers[i]
-                                        if block.get(d, GLUE) != GLUE)
-        if votes:
-            block[c] = votes.most_common(1)[0][0]
-            changed = True
+block = attribute(comps, nets)
+if MEMBERS:
+    # The fence each cell was actually placed in. Cells added after the fences
+    # were lifted (antenna diodes are not drawn; a few late timing buffers)
+    # keep the attribution above.
+    fenced = json.load(open(MEMBERS))
+    block.update({c: fenced[c] for c in comps if c in fenced})
+fence_box = {}
+if FENCES:
+    fence_box = {f["block"]: f for f in json.load(open(FENCES))}
 
 # ---------------------------------------------------------------- plot
-counts = collections.Counter(block.get(c, GLUE) for c in comps)
-print("cells: %d logic, %d seeded from net names, %d top-level glue" % (len(comps), seeded, counts[GLUE]))
+counts = collections.Counter(block[c] for c in comps)
+print("cells: %d logic, %d top-level glue, %d signal pins" % (len(comps), counts[GLUE], len(pins)))
 for p, desc in BLOCKS:
     print("  %-18s %6d  %s" % (p, counts[p], desc))
 
@@ -198,34 +112,111 @@ def free_spot(x, y, text):
     return x, y
 
 
-order = [(GLUE, GLUE_COLOUR, GLUE)] + [(p, COLOURS[k], d) for k, (p, d) in enumerate(BLOCKS)]
+order = [(GLUE, GLUE_COLOUR, GLUE_DESC)] + [(p, COLOURS[k], d) for k, (p, d) in enumerate(BLOCKS)]
 for p, col, desc in order:
-    pts = [comps[c] for c in comps if block.get(c, GLUE) == p]
+    pts = [comps[c] for c in comps if block[c] == p]
     if not pts:
         continue
     xs, ys = zip(*pts)
     ax.scatter(xs, ys, s=1.2 if p != GLUE else 0.8, c=col, lw=0,
                label="%s  %s  (%d cells)" % (p if p != GLUE else "top", desc, len(pts)))
-    if p != GLUE and len(pts) > 30:
-        # label at the median position, where the block's cells are densest
-        mx = sorted(xs)[len(xs) // 2]
-        my = sorted(ys)[len(ys) // 2]
-        ax.annotate(p[len("u_"):], free_spot(mx, my, p[len("u_"):]), color="white", fontsize=11, weight="bold",
+    if (p != GLUE or p in fence_box) and len(pts) > 30:
+        # label at the fence centre, or the median position, where an
+        # unfenced block's cells are densest
+        tag = "glue" if p == GLUE else p[len("u_"):]
+        if p in fence_box:
+            f = fence_box[p]
+            mx, my = (f["x0"] + f["x1"]) / 2, (f["y0"] + f["y1"]) / 2
+        else:
+            mx = sorted(xs)[len(xs) // 2]
+            my = sorted(ys)[len(ys) // 2]
+        size = 11
+        if p in fence_box:   # shrink the label to fit inside its fence
+            width = fence_box[p]["x1"] - fence_box[p]["x0"]
+            size = max(6, min(11, 11 * 0.75 * width / (UM_PER_CHAR * (len(tag) + 1))))
+        ax.annotate(tag, (mx, my) if p in fence_box else free_spot(mx, my, tag), color="white",
+                    fontsize=size, weight="bold",
                     ha="center", va="center",
                     bbox=dict(boxstyle="round,pad=0.25", fc=col, ec="white", lw=1, alpha=0.9))
 
-ax.set_xlim(-10, W + 10)
+if fence_box:
+    out = 0
+    for c, (x, y) in comps.items():
+        f = fence_box.get(block[c])
+        if f and not (f["x0"] <= x <= f["x1"] and f["y0"] <= y <= f["y1"]):
+            out += 1
+    print("cells outside their block's fence: %d of %d" % (out, len(comps)))
+
+# Fence outlines, when the layout was placed with fences (notes/fences.md)
+if FENCES:
+    colour_of = dict((p, c) for p, c, _ in order)
+    for f in json.load(open(FENCES)):
+        ax.add_patch(plt.Rectangle((f["x0"], f["y0"]), f["x1"] - f["x0"], f["y1"] - f["y0"],
+                                   fill=False, ec=colour_of.get(f["block"], "white"), lw=1.0, ls="--"))
+
+# Pins: a tick on the die edge, a leader line, and the port name outside it.
+# Pins can sit closer than a line of text, so labels are spread along each
+# edge to at least SEP apart; the leader shows which pin each name belongs to.
+TICK, LEAD, SEP = 0.008 * W, 0.035 * W, 0.0115 * W
+
+
+def spread(pos, lo, hi):
+    out = list(pos)
+    for i in range(1, len(out)):
+        out[i] = max(out[i], out[i - 1] + SEP)
+    shift = max(0.0, out[-1] - hi) if out else 0.0
+    out = [v - shift for v in out]
+    for i in range(len(out) - 2, -1, -1):
+        out[i] = min(out[i], out[i + 1] - SEP)
+    shift = max(0.0, lo - out[0]) if out else 0.0
+    return [v + shift for v in out]
+
+
+by_edge = collections.defaultdict(list)
+for name, direction, x, y in pins:
+    by_edge[min((x, "L"), (W - x, "R"), (y, "B"), (H - y, "T"))[1]].append((name, direction, x, y))
+for edge, ps in by_edge.items():
+    vertical = edge in "LR"
+    ps.sort(key=lambda q: q[3] if vertical else q[2])
+    at = spread([q[3] if vertical else q[2] for q in ps], 0, H if vertical else W)
+    for (name, direction, x, y), t in zip(ps, at):
+        mk = {"INPUT": "#58a6ff", "OUTPUT": "#ff9f43"}.get(direction, "#cccccc")
+        out = -1 if edge in "LB" else 1
+        if vertical:
+            e = 0 if edge == "L" else W
+            ax.plot([e, e + out * TICK, e + out * LEAD], [y, y, t], color=mk, lw=0.9, clip_on=False)
+            ax.text(e + out * (LEAD + 0.004 * W), t, name, fontsize=6, ha="right" if out < 0 else "left",
+                    va="center", color="#222222", clip_on=False)
+        else:
+            e = 0 if edge == "B" else H
+            ax.plot([x, x, t], [e, e + out * TICK, e + out * LEAD], color=mk, lw=0.9, clip_on=False)
+            ax.text(t, e + out * (LEAD + 0.004 * W), name, fontsize=6, ha="center",
+                    va="top" if out < 0 else "bottom", rotation=90, color="#222222", clip_on=False)
+ax.plot([], [], color="#58a6ff", lw=2, label="input pin")
+ax.plot([], [], color="#ff9f43", lw=2, label="output pin")
+
+ax.set_xlim(-10, W + 10)  # pin names extend outside, drawn unclipped
 ax.set_ylim(-10, H + 10)
 ax.set_aspect("equal")
-ax.set_xlabel("µm")
-ax.set_ylabel("µm")
+# No axis numbers: they would collide with the pin names. A scale bar instead.
+ax.set_xticks([])
+ax.set_yticks([])
+bar = 100.0 if W < 1500 else 200.0
+ax.plot([0.02 * W, 0.02 * W + bar], [0.015 * H] * 2, color="white", lw=2.5)
+ax.text(0.02 * W + bar / 2, 0.022 * H, "%d µm" % bar, color="white", fontsize=8, ha="center", va="bottom")
+ax.text(W, -0.012 * H - (0.06 * H if "B" in by_edge else 0), "die %.0f × %.0f µm" % (W, H),
+        fontsize=8, ha="right", va="top", color="#444444")
 if TITLE:
-    ax.set_title(TITLE, loc="left", fontsize=12, weight="bold", pad=34)
-ax.text(0, 1.008,
-        "Each dot is one placed logic cell (tap, fill, decap and diode cells omitted). Block from the "
+    ax.set_title(TITLE, loc="left", fontsize=12, weight="bold", pad=34 + (60 if "T" in by_edge else 0))
+NOTE = ("Each dot is one placed logic cell (tap, fill, decap and diode cells omitted). Block from the "
         "hierarchical names of the nets its registers drive,\npropagated through the logic between them; "
-        "tb/floorplan_blocks.py.", transform=ax.transAxes, fontsize=7.5, color="#444444", va="bottom")
-leg = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=2, fontsize=8.5,
+        "tb/floorplan_blocks.py.")
+if MEMBERS:
+    NOTE = ("Each dot is one placed logic cell (tap, fill, decap and diode cells omitted), coloured by the block "
+            "fence (dashed) it was placed in; flow/fences.py.\nPins: port name at the die edge, blue input, "
+            "orange output. tb/floorplan_blocks.py.")
+ax.text(0, 1.008 + (0.075 if "T" in by_edge else 0), NOTE, transform=ax.transAxes, fontsize=7.5, color="#444444", va="bottom")
+leg = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06 - (0.06 if "B" in by_edge else 0)), ncol=2, fontsize=8.5,
                 markerscale=8, frameon=False)
 fig.savefig(OUT, dpi=180, bbox_inches="tight")
 print("wrote", OUT)

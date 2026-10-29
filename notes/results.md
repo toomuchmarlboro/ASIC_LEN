@@ -182,7 +182,52 @@ this flow's result. Why they differ: [runs.md](runs.md), `tdm8rx1`.
   the netlist matches the RTL. That gate-level check was done afterwards, on
   the `tdm8rx4` netlists: [phase0.md](phase0.md).
 
-## Full chip, 24 channels — run `full8`, the filed design
+## Full chip, 24 channels, blocks fenced — run `full12`, the filed design
+
+The `full8` design (same synthesised netlist, same die), placed with each RTL
+block fenced into its own rectangle ([fences.md](fences.md)). Every number is
+from `runs/full12/final/metrics.json` unless noted. Record: [runs.md](runs.md).
+
+| | |
+| --- | --- |
+| Die | 1243.245 × 1253.965 µm = **1.559 mm²** (automatic floorplan, `FP_CORE_UTIL` 35; fences sliced from the core) |
+| Standard-cell area | 768 269 µm², utilisation 50.6 % |
+| Cells | **91 257** standard cells: 26 359 logic, 11 978 flip-flops, 19 263 timing-repair buffers, 3 461 clock-tree cells, 8 329 antenna-diode cells, 21 612 tap, plus fill |
+| Cells out of synthesis | 38 605, as `full8` |
+| Clocks | as `full8`: 24.576 MHz, 50 MHz, 50 MHz, mutually asynchronous |
+| Setup | worst slack **+5.97 ns** over all corners; no violations |
+| Hold | worst slack **+0.16 ns** (ff −40 °C); no violations |
+| Power | **32.6 mW**, typical corner: internal 23.7, switching 8.9, leakage 0.001 |
+| DRC | 0 (Magic, KLayout) |
+| LVS | 0 errors |
+| Antenna | 0 nets |
+| Routed wire | 3.30 m |
+| Ports | 37 (39 bits), plus power |
+
+Placed logic cells by fence (`tb/floorplan_blocks.py` with the fence
+membership): FIFO 44 227 of 61 316 (72 %), the three TDM receivers and two
+merges 6 401, LRCLK generator 113, packet formatter 3 673, Ethernet (UDP TX/RX,
+ARP, RMII TX/RX) 2 343, I2C (two masters, two sequencers) 3 257, glue 1 302.
+120 cells (0.2 %) lie outside their fence.
+
+**What fencing cost**, against `full8`: 67 % more routed wire (blocks can no
+longer interleave at their borders), so 12 % more cells (buffers and antenna
+diodes) and 5 % more power; three flow settings (hold-repair margins, post-GRT
+design repair, antenna margin) to close it. Timing margins are slightly
+better.
+
+### Caveats
+
+- Power is at default switching activity, not from simulation.
+- The electrical-rule warnings (max slew 4 803 at the slow corner, max cap
+  129, max fanout 898) are reported and do not fail signoff; they would
+  matter for a fabricated part ([drc.md](drc.md)).
+- LVS proves the layout matches the post-route netlist. That the netlist
+  matches the RTL is checked by simulation: [channels24.md](channels24.md).
+
+## Full chip, 24 channels — run `full8`, superseded by `full12`
+
+The same design without fences, the filing candidate until 2026-10-29.
 
 OpenLane 2.3.10 (`flow/uatr_flow.py`: Classic plus antenna repair after
 detailed routing), sky130A `0fe599b2…`, `sky130_fd_sc_hd`. Every number is

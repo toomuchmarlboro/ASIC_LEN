@@ -22,6 +22,7 @@ gunzip -c gds/top_system_<tag>.gds.gz | sha256sum    # must equal the GDS sha256
 | `top_system_full3.gds.gz` | `full3`, 2026-10-26 | `e2c9b191f1cb26768a468ce0e21a341c1ca3f1f7f778a18e7e537f31d174cbc6` | `b7669b6fadae42a6bb49f427dd71e30ad2fb0d7d0f29e7364554e53d1496e0b9` | DRC 0, LVS 0, **antenna 20 nets** |
 | `top_system_full4.gds.gz` | `full4`, 2026-10-26 | `d8256a82bfb26cc4b15772e0b72265a82659a624bb11a790b211d6d00d7c19d3` | `71ef7c85a45f2fd1804a31c4ec812f0a8e809bcb7a51569923cef94b1ef0bed8` | DRC 0, LVS 0, **antenna 51 nets** |
 | `top_system_full7.gds.gz` | `full7`, 2026-10-28 | `021425f36a29e1372857f0850d161c97bf46b7052ce74470700477c0fdf55a2d` | `e12d166c22d156a531f3c746e54fa0e531d724973f890caf86a46dcda9d58d15` | DRC 0, LVS 0, antenna 0: 16-channel reference, not filed |
-| `top_system_full8.gds.gz` | `full8`, 2026-10-28 | `660a68b04d41062ead83d0177264a2ce2c9f40ba20b13e9eab857d29c7a98555` | `0e2d83b3ed1cade7071df3c6f91f46b90d17bebe54488c6c522f68273bfe4b9a` | DRC 0, LVS 0, antenna 0: **24 channels, the filing candidate** |
+| `top_system_full8.gds.gz` | `full8`, 2026-10-28 | `660a68b04d41062ead83d0177264a2ce2c9f40ba20b13e9eab857d29c7a98555` | `0e2d83b3ed1cade7071df3c6f91f46b90d17bebe54488c6c522f68273bfe4b9a` | DRC 0, LVS 0, antenna 0: 24 channels, unfenced; superseded by `full12` |
+| `top_system_full12.gds.gz` | `full12`, 2026-10-29 | `5740981b645fc2d4e0aa9bcb5041c31735845430d7149e399b83f84ace8cd3f6` | `4e748585acc2f9aabb7813c8ff3f0b4cd8a941370a528cadcecb268e64e14f9e` | DRC 0, LVS 0, antenna 0: **24 channels, blocks fenced: the filed layout** |
 
 Run records: `notes/runs.md`. Which one is filed: `notes/provenance.md`.

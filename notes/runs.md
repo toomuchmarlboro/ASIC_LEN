@@ -421,3 +421,85 @@ First run of the 24-channel design (patches 0001-0010, `src/*.v` sha256
 Against `full7` (16 channels): die 1.83x, cells 1.97x, flops 1.75x, power
 1.82x; the FIFO is 43 420 of the 58 789 placed logic cells (74 %). Timing
 lost 2.4 ns of setup margin and still has more than 5 ns.
+
+## fencetest1-4 — 2026-10-29 — fencing each block (partial runs)
+
+Partial runs, resumed from `full8`'s state after step 22
+(`--with-initial-state runs/full8/22-odb-addroutingobstructions/state_out.json`),
+stopping at detailed placement, to develop the block fences
+([fences.md](fences.md)). `fencetest1` failed at once (no `dbRegionType` in the
+Python binding); `fencetest2` (fences as power domains before global
+placement) did not converge and was stopped at iteration 1 900; `fencetest3`
+(cells moved into fences by rank) placed legally but unevenly; `fencetest4`
+(recursive bisection) placed evenly, average legalisation move 2.8 µm. All
+kept.
+
+## full9 — 2026-10-29 — fenced: failed global routing
+
+First full run with `"UATR_FENCES": true` (`flow/` adds `UATR.CreateFences`,
+`UATR.GlobalPlacement`, `UATR.RemoveFences` and the dpl hook). Same
+`src/*.v` and SDC as `full8`.
+
+| | |
+| --- | --- |
+| Command | `setsid nohup ... olrun "cd <repo> && python3 flow/uatr_flow.py config.json full9"` |
+| Outcome | **Failed** at step 39, `OpenROAD.GlobalRouting`: GRT-0118, routing congestion too high |
+| Cause | rerun with `-allow_congestion`: total overflow 3, three routing cells one track over, at (262-269, 731) µm, the bottom-left corner of the `merge_c` fence; `fmt_data` nets. New buffers had piled into that corner ([fences.md](fences.md)) |
+
+## full10 — 2026-10-29 — fenced, corner pile-up fixed: routed, three faults
+
+`flow/fence_dpl.tcl` now moves a new buffer that lies outside its fence to the
+centre of its connected cells in that fence. Global routing 0 overflow
+(usage 45 %, against 28 % in `full8`).
+
+| | |
+| --- | --- |
+| Outcome | Flow complete. DRC 0 (Magic, KLayout), LVS 0, XOR 0 |
+| Antenna | **1 net** after five post-DRT passes (317 before pass 1): `net3297`, met1 side-area ratio 500.8 against 400 |
+| Timing | setup +6.26 ns; **hold −0.12 ns** at `max_ff_n40C_1v95` (3 paths), −0.06 nom ff; audio clock, a reg-to-reg hop in `u_rx_c` |
+| Design-rule warnings | max slew 4 804, max cap 212, max fanout 781 |
+
+Not filed. `anttest10` resumed the post-DRT antenna repair from `full10`'s
+routing with margin 50 % and 8 passes: 0 nets after pass 8.
+
+## full11 — 2026-10-29 — stopped
+
+`UATR_DRT_ANTENNA_MARGIN` 50, `UATR_DRT_ANTENNA_PASSES` 8. Stopped during
+synthesis once `full10`'s hold result showed it would fail the same way.
+Directory kept.
+
+## full12 — 2026-10-29 — fenced, passes signoff: the filed layout
+
+`config.json` `7032b4f34ddd081f…`: `full8`'s plus `UATR_FENCES` true,
+`UATR_DRT_ANTENNA_MARGIN` 50, `UATR_DRT_ANTENNA_PASSES` 8,
+`PL_RESIZER_HOLD_SLACK_MARGIN` 0.25, `GRT_RESIZER_HOLD_SLACK_MARGIN` 0.2,
+`RUN_POST_GRT_DESIGN_REPAIR` true. `src/*.v` `d86b1ac844f61f15…` and
+`top_system.sdc` `399e804ee83b5618…` as `full8`. Flow: `flow/uatr_flow.py`
+`ebbf059c3a2a7e2d…`, `fences.py` `82b25c2ad8e66b4b…`, `blocks.py`
+`add218628f659550…`, `fence_dpl.tcl` `773d338dc9417ba4…`,
+`drt_antenna_repair.tcl` `3d75071360add37e…`.
+
+| | |
+| --- | --- |
+| Command | `setsid nohup ... olrun "cd <repo> && python3 flow/uatr_flow.py config.json full12"` |
+| Wall time | 59 min (01:58 to 02:57) |
+| Outcome | **Flow complete. DRC, LVS and antenna all pass** |
+| Fences | 18 blocks, 38 605 synthesised cells; buffers fenced by the hook: 5 906 (design repair), 3 444 (CTS), 10 160 (post-CTS timing), 802 (post-GRT design repair); 7 defaulted to glue |
+| Global routing | 0 overflow, usage 46 % |
+| Post-DRT repair | 349 violating nets before pass 1, 20, 1, 1, 0 before pass 5; final check 0 |
+| Antenna | 0 nets, 0 pins; 8 329 diode cells |
+| DRC | Magic 0, KLayout 0, router 0; XOR 0 |
+| LVS | 0 errors |
+| Timing | setup WNS +5.97 ns (+6.43 nom ss, +9.27 nom tt); hold WNS +0.16 ns (max ff −40 °C); no violations |
+| Area | die 1243.2 × 1254.0 µm = 1.559 mm², as `full8`; utilisation 50.6 % |
+| Cells | 91 257 (fill excluded): 26 359 logic, 11 978 flip-flops, 19 263 timing-repair buffers, 3 461 clock-tree cells, 8 329 diodes, 21 612 tap |
+| Power | 32.6 mW (typical corner, default activity) |
+| Wire | 3.30 m routed (`full8` 1.98 m) |
+| Design-rule warnings | max slew 4 803 (slow corner; 344-486 at fast corners), max cap 129, max fanout 898: reported, not failing ([drc.md](drc.md)) |
+| GDSII | `runs/full12/final/gds/top_system.gds` sha256 `4e748585acc2f9aa…`, in git as `gds/top_system_full12.gds.gz` |
+
+Against `full8`: same die, same synthesised netlist; 12 % more cells (all
+buffers and diodes), 67 % more wire, setup margin +0.5 ns, hold +0.07 ns,
+power +5 %. 120 of 61 316 placed logic cells (0.2 %) lie outside their
+block's fence (`tb/floorplan_blocks.py`); most likely cells moved by the
+legalisations after the fences come off, not checked one by one.

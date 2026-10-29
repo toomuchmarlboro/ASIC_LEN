@@ -111,11 +111,17 @@ hashes: [../gds/README.md](../gds/README.md). Runs are recorded in
 | `full3` | same | `config.json` `1c127d37cec5baa1…` (wire-length repair 400 µm), same SDC | `b7669b6fadae42a6…`, in git as `gds/top_system_full3.gds.gz` | DRC 0, LVS 0, antenna 20 nets |
 | `full4` | same | `config.json` `7672023a0ff1ca2e…` (antenna margin 100 %), same SDC | `71ef7c85a45f2fd1…`, in git as `gds/top_system_full4.gds.gz` | DRC 0, LVS 0, antenna 51 nets |
 | `full7` | same | `config.json` `1c127d37cec5baa1…` as `full3`, same SDC; flow `flow/uatr_flow.py` `299e8671ee8473a1…` + `flow/drt_antenna_repair.tcl` `3d75071360add37e…` | `e12d166c22d156a5…`, in git as `gds/top_system_full7.gds.gz` | DRC 0, LVS 0, antenna 0: **passes signoff**; 16-channel, not filed (2026-10-28 decision) |
-| `full8` | `src/*.v` `d86b1ac844f61f15…` (patches 0001-0010, **24 channels**) | `config.json` `1c127d37cec5baa1…`, `top_system.sdc` `399e804ee83b5618…`; flow as `full7` | `0e2d83b3ed1cade7…`, in git as `gds/top_system_full8.gds.gz` | DRC 0, LVS 0, antenna 0: **the filing candidate** |
+| `full8` | `src/*.v` `d86b1ac844f61f15…` (patches 0001-0010, **24 channels**) | `config.json` `1c127d37cec5baa1…`, `top_system.sdc` `399e804ee83b5618…`; flow as `full7` | `0e2d83b3ed1cade7…`, in git as `gds/top_system_full8.gds.gz` | DRC 0, LVS 0, antenna 0: unfenced; superseded by `full12` (2026-10-29 decision) |
+| `full12` | same as `full8` | `config.json` `7032b4f34ddd081f…` (block fences, antenna margin 50 %, hold margins, post-GRT repair), same SDC; flow `flow/uatr_flow.py` `ebbf059c3a2a7e2d…`, `fences.py` `82b25c2ad8e66b4b…`, `blocks.py` `add218628f659550…`, `fence_dpl.tcl` `773d338dc9417ba4…`, `drt_antenna_repair.tcl` `3d75071360add37e…` | `4e748585acc2f9aa…`, in git as `gds/top_system_full12.gds.gz` | DRC 0, LVS 0, antenna 0: **the filed layout** |
 
 Flow: OpenLane 2.3.10 commit `a7b0e6db…`, PDK sky130A `0fe599b2…`, as Phase 0.
 From `full5` on, OpenLane's Classic flow with one added step, the antenna
-repair after detailed routing in `flow/` ([runs.md](runs.md), `full5`).
+repair after detailed routing in `flow/` ([runs.md](runs.md), `full5`). From
+`full9` on, `flow/` also fences each block ([fences.md](fences.md)): it adds
+steps and swaps OpenLane's `common/dpl.tcl` for `flow/fence_dpl.tcl` through
+a symlinked copy of OpenLane's scripts made at each start
+(`runs/.uatr_scripts`); OpenLane's own files are not modified. `full9`-`full11`
+failed or were stopped and have no archived GDSII.
 
 ## What this chain does not cover
 
