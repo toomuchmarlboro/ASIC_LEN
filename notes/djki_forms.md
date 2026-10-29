@@ -1,0 +1,85 @@
+# djki_forms — the DJKI templates and what each needs from us
+
+The blank DJKI forms are in `filing_templates/` (added in `f037c4c`). This
+note says which ones this filing needs, what goes in each, where the content
+comes from, and what is still to be decided. Read 2026-10-29; nothing filled
+in yet. What the artifacts themselves are: [filing.md](filing.md).
+
+## Which forms apply
+
+| Template | Needed? | Why |
+| --- | --- | --- |
+| `Template Uraian DTLST.doc` | **yes** | the description of the layout |
+| `Template Gambar DTLST.doc` | **yes** | the drawings; figure 1 is mandatory |
+| `Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc` | **yes** | the designers' declaration of ownership and original work |
+| `Surat Pernyataan Pengalihan Hak Atas Desain Tata Letak Sirkuit Terpadu.doc` | depends | only if the applicant is a company or institution and not the designers: it transfers the right from the designers to it |
+| `Surat Keterangan Telah Dieksploitasi Secara Komersial Desain Tata Letak Sirkuit Terpadu.doc` | probably not | declares the date the layout was first exploited commercially. This layout has not been: it is not fabricated, and the FPGA product is not this layout. **Confirm with DJKI or the IP consultant**: that date bounds the filing deadline |
+| `Formulir Permohonan Pencatatan Perjanjian Lisensi DTLST.docx` | no | recording a licence |
+| `Formulir Permohonan Pencatatan Perjanjian Sub Lisensi DTLST.docx` | no | recording a sub-licence |
+| `Surat Pernyataan Pencatatan Perjanjian Lisensi Kekayaan Intelektual.doc` | no | goes with a licence recording |
+
+## Uraian
+
+The template asks for, in order: the title (`JUDUL DESAIN TATA LETAK SIRKUIT
+TERPADU`); a paragraph "(title) adalah/merupakan …" on function, performance
+and specification; then one short line per figure ("Gambar 1, adalah desain
+tata letak dari …"). Its suggested specification list, with our source for
+each (numbers are `full12`; update if a later run is filed):
+
+| Template item | Value | Source |
+| --- | --- | --- |
+| Ukuran layout | 1243.2 × 1254.0 µm, 1.559 mm² | [results.md](results.md) `full12` |
+| Teknologi | SkyWater SKY130, 130 nm CMOS, `sky130_fd_sc_hd` standard cells | [environment.md](environment.md) |
+| Konsumsi daya | 32.6 mW, typical corner, default switching activity | [results.md](results.md); say it is an estimate |
+| Kecepatan / efisiensi | 24 channels × 24 bit × 96 kHz into one UDP stream | [channels24.md](channels24.md) |
+| Jumlah layer | routing on li1 + met1-met5 (6 conductor layers above poly) | [filing.md](filing.md), per-layer plots |
+| Kinerja | setup slack +5.97 ns, hold +0.16 ns over all corners; DRC/LVS/antenna 0 | [results.md](results.md), [drc.md](drc.md) |
+| Frekuensi | 24.576 MHz audio clock, 50 MHz RMII and board clocks | [clocking.md](clocking.md) |
+| Frekuensi maksimum | **open**: not measured. Either state the operating clocks only, or derive one per clock domain from STA and say how | — |
+| Routing | 3.30 m routed wire, 91 257 cells, 8 329 antenna diodes | [results.md](results.md), [drc.md](drc.md) |
+
+The claims for the description paragraph, and what must be said plainly about
+hardware vs. simulation, are in [filing.md](filing.md), "The uraian".
+
+## Gambar
+
+| Template figure | Status | Candidate |
+| --- | --- | --- |
+| 1. Desain tata letak (layout), mandatory | have | `figures/filing_full12_die_all.png`; per-layer and zoom plots as extra pages if wanted |
+| 2. Floorplan | have | `figures/filing_full12_floorplan.png` (fences, pins) |
+| 3. Diagram blok (block/module level) | **to make** | from the RTL hierarchy: receivers → merges → formatter → FIFO → UDP/RMII; I2C/sequencers; clock domains marked. Should match the fences in figure 2 |
+| 4. Desain logika (gate level) | **to make** | a readable gate-level excerpt of the post-route netlist, e.g. one `tdm8_rx` capture bit (flop + feedback mux) |
+| 5. Diagram skematik (circuit level) | **decide** | a transistor schematic would show SkyWater's standard-cell circuits, not ours. Leave out unless the consultant asks |
+
+## Surat pernyataan
+
+Kepemilikan: per designer name, occupation (`Pekerjaan`) and address; the
+title in quotes; signatures, stamp duty (materai) on designer 1 only (delete
+the template's note on that). Pengalihan, if used: the same designers plus the
+company or institution, its address, and who signs for it.
+
+## Open decisions
+
+1. The registered title (used in every form; must be identical in all).
+2. Who the applicant is: the designers, or an institution (→ Pengalihan Hak).
+3. Commercial exploitation: confirm the layout counts as not yet exploited.
+4. Frekuensi maksimum: operating clocks only, or STA-derived.
+5. Figure 5: include or not.
+6. Which run is filed: `full12` now; the pin-order run (planned, not started)
+   or a pad-ring variant (later, see [decisions.md](decisions.md) once
+   decided) would change figures 1-2 and the layout size.
+
+## Reading the templates
+
+The `.doc` files are Word 97 binaries; nothing on the server opens them by
+default. Text for reading (not for editing):
+
+```bash
+cd filing_templates
+~/tools/nix-portable nix-shell -p antiword pandoc --run \
+  'for f in *.doc; do LC_ALL=C.UTF-8 antiword -w 0 -m UTF-8.txt "$f"; done;
+   for f in *.docx; do pandoc -t plain --wrap=none "$f"; done'
+```
+
+Fill the forms in Word or LibreOffice; keep the filled copies next to the
+blanks under a clear name so the blanks stay as DJKI issued them.

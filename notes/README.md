@@ -21,6 +21,7 @@
 | [drc.md](drc.md) | Physical verification of the filed layout (`full12`): DRC, LVS, antenna, all zero |
 | [fences.md](fences.md) | Each RTL block placed in its own rectangle: why, how `flow/` does it, what failed on the way |
 | [filing.md](filing.md) | DTLST artifacts: the plots, how each was made, the uraian claims and their evidence |
+| [djki_forms.md](djki_forms.md) | The DJKI templates in `filing_templates/`: which apply, what goes in each, open decisions |
 
 ## Where Phase 0 stands
 
