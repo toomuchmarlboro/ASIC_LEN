@@ -53,6 +53,10 @@ hardware vs. simulation, are in [filing.md](filing.md), "The uraian".
 | 4. Desain logika (gate level) | have | `figures/datasheet/filing_full14_logic.png`: one `tdm8_rx` output bit, cell types and instance names from the routed netlist |
 | 5. Diagram skematik (circuit level) | have; include (owner, 2026-11-08) | `figures/datasheet/filing_full14_schematic.png`: transistor circuits of `and2b_2` and `mux2_1` from figure 4. They are SkyWater's cell circuits (Apache-2.0), and the figure says so |
 
+Beyond the template's five, `filing.md` lists extra figures 6-20 (each
+layer, the 25 µm zoom, five timing diagrams) that back *Jumlah Layer* and
+*Kinerja* in the uraian; they are in the filled Gambar.
+
 ## Surat pernyataan
 
 Kepemilikan: per designer name, occupation (`Pekerjaan`) and address; the

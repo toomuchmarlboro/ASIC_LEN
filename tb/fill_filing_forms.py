@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fill the DJKI templates with the text of notes/filing.md ("Filling in the DJKI
-documents"): the title, the Uraian, the Gambar pictures and the title in the
+documents"): the title, the Uraian, the Gambar pictures (figures 1-5 in the
+template's own slots, then the extra figures after them) and the title in the
 ownership statement. Only text and pictures are put in; the templates'
 paragraphs, fonts, spacing and page set-up are left as they are.
 
@@ -83,7 +84,19 @@ def read_text():
     figs = [sub(" ".join(g)) for g in
             groups(quote_after(md, "**Under *Uraian Singkat Gambar*:**"))]
     assert len(paras) == 4 and len(specs) == 8 and len(figs) == 5, (len(paras), len(specs), len(figs))
-    return title, paras, specs, figs
+    extra_lines = [sub(" ".join(g)) for g in groups(quote_after(md, "**Extra figure lines**"))]
+    extras = []                                         # (caption, picture path)
+    tbl = md[md.index("| Gambar | Printed caption | File |"):].split("\n")[2:]
+    for ln in tbl:
+        if not ln.startswith("|"):
+            break
+        _, n, cap, f, _ = [c.strip() for c in ln.split("|")]
+        extras.append((cap, ROOT / f.strip("`")))
+    assert len(extras) == len(extra_lines) == 15, (len(extras), len(extra_lines))
+    for n, (cap, path) in enumerate(extras, 6):
+        assert cap.startswith(f"GAMBAR {n}:") and extra_lines[n - 6].startswith(f"Gambar {n},"), n
+        assert path.is_file(), path
+    return title, paras, specs, figs, extra_lines, extras
 
 
 # ---- helpers ----------------------------------------------------------------
@@ -120,7 +133,7 @@ def clone_after(par, text):
 
 # ---- Uraian -----------------------------------------------------------------
 
-def fill_uraian(src, dst, title, paras, specs, figs):
+def fill_uraian(src, dst, title, paras, specs, figs, extra_lines):
     d = docx.Document(str(src))
     P = d.paragraphs
     p_title, p_desc = P[2], P[5]
@@ -167,7 +180,7 @@ def fill_uraian(src, dst, title, paras, specs, figs):
     gl[1].runs[0].text = figs[1]
     gl[2].runs[0].text = figs[2]
     nxt = gl[2]
-    for t in figs[3:]:
+    for t in figs[3:] + extra_lines:
         nxt = clone_after(nxt, t)
 
     left = [p.text for p in d.paragraphs if "...." in p.text]
@@ -181,6 +194,37 @@ def png_size(path):
     from PIL import Image
     with Image.open(path) as im:
         return im.size
+
+
+MAX_PIC_HEIGHT_EMU = 7_740_000      # 215 mm: a picture and its caption fit on a page
+
+
+def add_extra_figures(path, extras):
+    """After the template's last caption: for each extra figure a picture
+    paragraph and a caption paragraph, copies of the template's own (centred, the
+    caption bold), the picture kept with its caption."""
+    from docx.shared import Emu
+    d = docx.Document(str(path))
+    P = d.paragraphs
+    pic_tpl = [p for p in P if p._p.xpath(".//w:drawing") and not p.text.strip()][-1]
+    cap_tpl = [p for p in P if p.text.startswith("GAMBAR 3:")][0]
+    last = P[-1]
+    assert last.text.startswith("(SCHEMATIC DIAGRAM")
+    for cap, pic in extras:
+        w, h = png_size(pic)
+        width = min(TEXT_WIDTH_EMU, round(MAX_PIC_HEIGHT_EMU * w / h))
+        pp = copy.deepcopy(pic_tpl._p)
+        for ch in list(pp):
+            if ch.tag != pic_tpl._p.pPr.tag:
+                pp.remove(ch)
+        last._p.addnext(pp)
+        par = Paragraph(pp, last._parent)
+        par.add_run().add_picture(str(pic), width=Emu(width))
+        par.paragraph_format.keep_with_next = True
+        last = clone_after(cap_tpl, cap)
+        # clone_after puts the copy after cap_tpl; move it after the picture
+        pp.addnext(last._p)
+    d.save(str(path))
 
 
 def fill_gambar(src, dst, pics):
@@ -240,7 +284,7 @@ def main():
     if tag != "full14":
         print(f"warning: the text carries full14's numbers; check them for {tag}", file=sys.stderr)
     outdir.mkdir(parents=True, exist_ok=True)
-    title, paras, specs, figs = read_text()
+    title, paras, specs, figs, extra_lines, extras = read_text()
 
     pics = [FIGDIR / f"filing_{tag}_die_all.png",
             FIGDIR / f"filing_{tag}_floorplan.png",
@@ -250,8 +294,9 @@ def main():
     for p in pics:
         assert p.is_file(), p
 
-    fill_uraian(srcdir / f"{URAIAN}.docx", outdir / f"{URAIAN}.docx", title, paras, specs, figs)
+    fill_uraian(srcdir / f"{URAIAN}.docx", outdir / f"{URAIAN}.docx", title, paras, specs, figs, extra_lines)
     fill_gambar(srcdir / f"{GAMBAR}.docx", outdir / f"{GAMBAR}.docx", pics)
+    add_extra_figures(outdir / f"{GAMBAR}.docx", extras)
     fill_kepemilikan(srcdir / f"{KEPEMILIKAN}.docx", outdir / f"{KEPEMILIKAN}.docx", title)
     print("title:", title)
     print("written to", outdir)

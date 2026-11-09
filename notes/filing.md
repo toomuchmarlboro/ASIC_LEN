@@ -121,7 +121,8 @@ LibreOffice), made by `tb/fill_filing_forms.py`, which takes the text from
 this section. The owner's instruction (2026-11-09) is to fill and not change
 the formatting, so the templates' own text, fonts and styles are kept: the red
 hint lines and the empty bullet stay, the values are typed into the template's
-list, and the sample pictures are replaced in place. The one change in layout:
+list, the sample pictures are replaced in place, and the extra figures 6-20
+(below) follow figure 5. The one change in layout:
 the template's 16 empty lines before *Uraian Singkat Gambar* are removed, as
 they only pushed that heading away from its lines. The blanks in
 `filing_templates/` stay as DJKI issued them. To rebuild after a change here:
@@ -185,8 +186,8 @@ format. If filling by hand, do the same.
 > - Teknologi: SkyWater SKY130, CMOS 130 nm, tegangan inti 1,8 V; pustaka sel standar sky130_fd_sc_hd; sintesis dan place-and-route dengan OpenLane 2.3.10.
 > - Konsumsi Daya: 32,4 mW (daya internal 23,5 mW, daya switching 8,9 mW, daya bocor 1,1 µW); estimasi analisis daya pada sudut tipikal (1,8 V, 25 °C) dengan aktivitas switching default, bukan hasil pengukuran.
 > - Kecepatan / Efisiensi: 24 channel × 24 bit × 96 kHz = 55,3 Mbit/s data audio dalam 12.000 paket UDP per detik, sekitar 64 % kapasitas jalur Ethernet 100 Mbit/s.
-> - Jumlah Layer: enam lapisan interkoneksi di atas polisilikon, yaitu local interconnect (li1) dan lima lapisan logam (met1–met5); met4 dan met5 terutama membawa jaringan catu daya.
-> - Kinerja: tidak ada pelanggaran timing setup maupun hold pada sembilan sudut proses, tegangan, dan suhu (ss 1,60 V 100 °C; tt 1,80 V 25 °C; ff 1,95 V −40 °C; masing-masing dengan parasitik minimum, nominal, dan maksimum); slack terburuk setup +4,68 ns dan hold +0,14 ns. DRC (Magic dan KLayout) 0 pelanggaran, LVS 0 kesalahan, antena 0 pelanggaran.
+> - Jumlah Layer: enam lapisan interkoneksi di atas polisilikon, yaitu local interconnect (li1) dan lima lapisan logam (met1–met5); met4 dan met5 terutama membawa jaringan catu daya. Setiap lapisan diperlihatkan pada Gambar 6–13.
+> - Kinerja: tidak ada pelanggaran timing setup maupun hold pada sembilan sudut proses, tegangan, dan suhu (ss 1,60 V 100 °C; tt 1,80 V 25 °C; ff 1,95 V −40 °C; masing-masing dengan parasitik minimum, nominal, dan maksimum); slack terburuk setup +4,68 ns dan hold +0,14 ns. DRC (Magic dan KLayout) 0 pelanggaran, LVS 0 kesalahan, antena 0 pelanggaran. Perilaku fungsional diperlihatkan oleh diagram pewaktuan hasil simulasi pada Gambar 16–20.
 > - Frekuensi: clock audio 24,576 MHz, clock referensi RMII 50 MHz, clock papan 50 MHz; laju frame audio 96 kHz; bus I²C 50 kHz.
 > - Routing: perutean otomatis pada li1 dan met1–met5 dengan panjang kawat total 3,35 m; 91.373 sel standar, di antaranya 11.978 flip-flop, 19.364 buffer perbaikan timing, 3.456 sel pohon clock, dan 8.349 dioda antena; 37 port (39 bit) ditambah pin catu daya.
 
@@ -232,10 +233,73 @@ printed size in the table):
 | GAMBAR 5: DIAGRAM SKEMATIK (SCHEMATIC DIAGRAM/CIRCUIT LEVEL) | `notes/figures/datasheet/filing_full14_schematic.png` | 100 %: 16.5 × 18.2 cm, a page of its own |
 
 Figures 3-5 carry their own NOTES and no caption: the template's caption
-is their caption. If the page's text width is under 16.5 cm, shrinking
-them to fit is fine. The die and floorplan images are larger than the
-page. More layout plots (per layer, the 25 µm zoom) may follow as Gambar 6
-onward, each with its own line under *Uraian Singkat Gambar*.
+is their caption. The pictures are put in at the page's text width (15.8 cm),
+so figures 3-5 are 96 % of their printed size.
+
+**Extra figures, Gambar 6-20** (the template allows more: *"Gambar lainnya
+dapat berupa"*). They back the Uraian's *Jumlah Layer* (6-13) and *Kinerja*
+(16-20). *Konsumsi Daya* has no figure: it is one number from the power
+analysis and nothing was plotted. Each picture goes above its caption, in this
+order, after Gambar 5:
+
+| Gambar | Printed caption | File |
+| --- | --- | --- |
+| 6 | GAMBAR 6: LAPISAN POLISILIKON (POLYSILICON LAYER) | `notes/figures/filing_full14_die_poly.png` |
+| 7 | GAMBAR 7: LAPISAN LOCAL INTERCONNECT (LI1) | `notes/figures/filing_full14_die_li1.png` |
+| 8 | GAMBAR 8: LAPISAN LOGAM 1 (MET1) | `notes/figures/filing_full14_die_met1.png` |
+| 9 | GAMBAR 9: LAPISAN LOGAM 2 (MET2) | `notes/figures/filing_full14_die_met2.png` |
+| 10 | GAMBAR 10: LAPISAN LOGAM 3 (MET3) | `notes/figures/filing_full14_die_met3.png` |
+| 11 | GAMBAR 11: LAPISAN LOGAM 4 (MET4) | `notes/figures/filing_full14_die_met4.png` |
+| 12 | GAMBAR 12: LAPISAN LOGAM 5 (MET5) | `notes/figures/filing_full14_die_met5.png` |
+| 13 | GAMBAR 13: LAPISAN PERANTI (DEVICE LAYERS) | `notes/figures/filing_full14_die_cells.png` |
+| 14 | GAMBAR 14: PERBESARAN 25 µm × 25 µm, SEMUA LAPISAN (ZOOM, ALL LAYERS) | `notes/figures/filing_full14_zoom_all.png` |
+| 15 | GAMBAR 15: PERBESARAN 25 µm × 25 µm, LAPISAN PERANTI (ZOOM, DEVICE LAYERS) | `notes/figures/filing_full14_zoom_cells.png` |
+| 16 | GAMBAR 16: DIAGRAM PEWAKTUAN PENERIMA TDM8 (TIMING DIAGRAM) | `notes/figures/datasheet/tdm8_rx_overview.png` |
+| 17 | GAMBAR 17: DIAGRAM PEWAKTUAN BATAS FRAME TDM8_RX (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/tdm8_rx_capture_zoom.png` |
+| 18 | GAMBAR 18: DIAGRAM PEWAKTUAN FIFO DUA-CLOCK (TIMING DIAGRAM) | `notes/figures/datasheet/fifo_fill_drain.png` |
+| 19 | GAMBAR 19: DIAGRAM PEWAKTUAN PENGISIAN FIFO (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/fifo_fill_zoom.png` |
+| 20 | GAMBAR 20: DIAGRAM PEWAKTUAN PENGOSONGAN FIFO (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/fifo_drain_zoom.png` |
+
+Left out on purpose: the four timing diagrams recorded with the 16-channel
+configuration (`fifo_system_*`, `top_port_*`, [waveforms.md](waveforms.md)).
+They say so in their notes, but in a 24-channel filing they invite the
+question which design they show. They are in `figures/datasheet/` if wanted.
+The five above are channel-count independent: `tdm8_rx` is one line of eight
+channels and the FIFO test is the unit test. All five are simulation
+(RTL, VHDL reference, post-route netlist), not the layout, and the lines
+below say *hasil simulasi*.
+
+**Extra figure lines**, to type under *Uraian Singkat Gambar* after Gambar 5:
+
+> Gambar 6, adalah lapisan polisilikon dari [JUDUL]: gerbang transistor seluruh sel standar.
+>
+> Gambar 7, adalah lapisan local interconnect (li1) dari [JUDUL]: penghubung lokal di dalam sel dan antarsel yang berdekatan.
+>
+> Gambar 8, adalah lapisan logam 1 (met1) dari [JUDUL]: rel catu daya sel standar dan jalur sinyal.
+>
+> Gambar 9, adalah lapisan logam 2 (met2) dari [JUDUL]: jalur sinyal.
+>
+> Gambar 10, adalah lapisan logam 3 (met3) dari [JUDUL]: jalur sinyal.
+>
+> Gambar 11, adalah lapisan logam 4 (met4) dari [JUDUL]: sebagian besar jaringan catu daya.
+>
+> Gambar 12, adalah lapisan logam 5 (met5) dari [JUDUL]: terutama jaringan catu daya.
+>
+> Gambar 13, adalah lapisan peranti dari [JUDUL]: sumur (well), difusi, polisilikon, dan implan; transistor seluruh sel yang ditempatkan.
+>
+> Gambar 14, adalah perbesaran 25 µm × 25 µm di pusat die dari [JUDUL], semua lapisan: sel individual dan perutean di antaranya.
+>
+> Gambar 15, adalah perbesaran yang sama dengan Gambar 14, hanya lapisan peranti dan li1.
+>
+> Gambar 16, adalah diagram pewaktuan hasil simulasi penerima TDM8 (tdm8_rx) dengan pola uji tiga frame: keluaran 192 bit dari acuan VHDL, RTL, dan netlist hasil routing menangkap nilai yang sama.
+>
+> Gambar 17, adalah perbesaran batas frame pada Gambar 16: LRCLK naik pada 21.036,7 ns dan latch keluaran 192 bit diperbarui pada 21.097,8 ns.
+>
+> Gambar 18, adalah diagram pewaktuan hasil simulasi FIFO dua-clock (uji unit berkedalaman 8 agar terbaca; chip memakai kedalaman 1.024): FIFO diisi hingga penuh lalu dikosongkan hingga kosong.
+>
+> Gambar 19, adalah perbesaran pengisian FIFO: satu bit pointer berkode Gray berubah pada tiap penulisan, dan sinyal penuh (wrfull) naik ketika FIFO penuh.
+>
+> Gambar 20, adalah perbesaran pengosongan FIFO: keluaran data terdaftar satu clock baca setelah permintaan baca, dan sinyal kosong (rdempty) naik ketika FIFO kosong.
 
 ### 3. `Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc`
 
