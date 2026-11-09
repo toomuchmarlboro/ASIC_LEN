@@ -14,7 +14,9 @@ next to their pins and post-routing hold repair. It passes everything
 `full12` does, including the gate-level simulation ([runs.md](runs.md)); its
 figures are `figures/filing_full14_*.png`, made the same way, and its GDSII
 is `gds/top_system_full14.gds.gz`. Which of the two is filed is the owner's
-decision; everything below still describes `full12`. A third variant, the
+decision; everything below still describes `full12`, except [Filling in the
+DJKI documents](#filling-in-the-djki-documents), which is written for
+`full14` and lists what changes for `full12`. A third variant, the
 chip with an I/O ring of SkyWater's pad cells (`chip8`,
 [padring.md](padring.md)), is not for filing as it stands: the ownership
 declaration covers our layout, not SkyWater's cells.
@@ -103,6 +105,207 @@ WORKFLOW.md's outline, updated for 24 channels.
 Cyclone IV hardware; the 24-channel extension (patches 0007-0010) is
 verified in simulation (the audio-to-Ethernet path also on the post-route
 netlist, [channels24.md](channels24.md)) and has not run on hardware. The filing must not imply otherwise.
+
+## Filling in the DJKI documents
+
+What to type into each form in `filing_templates/`, field by field.
+[djki_forms.md](djki_forms.md) says which forms apply and why. The
+application is made in Indonesian (UU 32/2000, Pasal 10), so the text to
+type is Indonesian, with Indonesian number format: decimal comma, thousands
+point. The numbers are **`full14`**'s; if `full12` is filed, change the
+values listed under [If `full12` is filed](#if-full12-is-filed).
+
+**Filled copies are in `filing_templates/filled/`** (Uraian, Gambar and the
+Kepemilikan with its title; `.docx`, converted from the `.doc` templates with
+LibreOffice), made by `tb/fill_filing_forms.py`, which takes the text from
+this section. The owner's instruction (2026-11-09) is to fill and not change
+the formatting, so the templates' own text, fonts and styles are kept: the red
+hint lines and the empty bullet stay, the values are typed into the template's
+list, and the sample pictures are replaced in place. The one change in layout:
+the template's 16 empty lines before *Uraian Singkat Gambar* are removed, as
+they only pushed that heading away from its lines. The blanks in
+`filing_templates/` stay as DJKI issued them. To rebuild after a change here:
+
+```bash
+cd filing_templates && D=$(mktemp -d)       # LibreOffice from nix-portable; DBUS_... skips a /run/user mkdir that fails here
+~/tools/nix-portable nix-shell -p libreoffice --run "export DBUS_SESSION_BUS_ADDRESS=unix:path=$D/none; \
+  soffice -env:UserInstallation=file://$D/profile --headless --convert-to docx --outdir $D/docx \
+  'Template Uraian DTLST.doc' 'Template Gambar DTLST.doc' \
+  'Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc'"
+cd .. && ~/tools/wave-venv/bin/python tb/fill_filing_forms.py $D/docx filing_templates/filled full14
+```
+
+Still empty in them, because only the owner has it: the designers' name,
+occupation and address (Kepemilikan), and the choice *saya/kami*.
+
+**Only the owner can fill these.** They appear in square brackets below:
+
+| Placeholder | What | How |
+| --- | --- | --- |
+| `[JUDUL]` | the title | identical, letter for letter, in every document and in the online form; suggestions below |
+| `[NAMA]`, `[PEKERJAAN]`, `[ALAMAT]` | each designer | name and full address as on the KTP; occupation as on the KTP (*Mahasiswa*, *Dosen*, *Karyawan Swasta* …) |
+| `[NAMA LEMBAGA]`, `[ALAMAT LEMBAGA]`, `[NAMA PEJABAT]`, `[JABATAN]` | the applicant institution or company, and who signs for it | Pengalihan only |
+| `[KOTA]`, `[TANGGAL]` | place and date of signing | Pengalihan only |
+
+**Working title** (owner's wording, 2026-11-09; the Ethernet part added,
+not yet final):
+
+> SIRKUIT TERPADU AKUISISI AKUSTIK BAWAH AIR 24 CHANNEL DENGAN ANTARMUKA ETHERNET UDP/IP
+
+Set in capitals, as the templates do. Open: whether to add the sampling rate
+(`... 24 CHANNEL 24-BIT 96 KHZ ...`). Technical terms are kept in English
+(*channel*, *clock*, *FIFO*), so the Uraian below says *channel*, not *kanal*.
+The title does not say TDM or aggregator; the Uraian does.
+
+Where a template offers *saya/kami*, *kami/saya* or *(PARA)*, keep the form
+that fits and delete the other: *saya* and *PENDESAIN* for one designer,
+*kami* and *PARA PENDESAIN* for more than one.
+
+### 1. `Template Uraian DTLST.doc`
+
+The filled copy keeps every heading, hint line and list item of the
+template. The title goes in capitals under *Uraian* (replacing the
+placeholder) and into the first sentence; the four paragraphs below replace
+the dotted line; each specification is typed after its template label; the
+figure lines replace the dotted ones, with lines 4 and 5 added in the same
+format. If filling by hand, do the same.
+
+**Under *Uraian Desain Tata Letak Sirkuit Terpadu*:**
+
+> [JUDUL] merupakan desain tata letak sirkuit terpadu digital untuk akuisisi data akustik bawah air 24 channel dan pengiriman datanya melalui jaringan Ethernet. Sirkuit membangkitkan sinyal frame TDM (LRCLK, 96 kHz) dan meneruskan clock bit (BCLK) ke enam ADC audio ADAU1978, lalu menerima data keenam ADC tersebut melalui tiga jalur serial TDM8 (dua ADC per jalur). Data diurai menjadi 24 channel 24 bit dengan laju sampel 96 kHz, disusun ke dalam paket UDP/IP dengan muatan 602 byte (delapan frame audio per paket, 12.000 paket per detik), dan dikirim melalui antarmuka RMII ke PHY Ethernet 100 Mbit/s. Sirkuit juga mengonfigurasi keenam ADC melalui dua bus I²C, menerima paket UDP perintah untuk mengatur penguatan (gain) ADC dan menyalakan catu phantom 48 V, menjawab permintaan ARP, mengatur urutan pelepasan reset ADC dan PHY serta penyalaan catu +15 V dan +48 V, dan menyalakan LED indikator.
+>
+> Rancangan memiliki tiga domain clock yang saling asinkron: clock audio 24,576 MHz dari sumber eksternal, clock referensi RMII 50 MHz, dan clock papan 50 MHz. Data audio berpindah dari domain clock audio ke domain clock Ethernet melalui FIFO dua-clock berkapasitas 1.024 × 8 bit dengan pointer berkode Gray.
+>
+> Tata letak disusun dari sel standar pustaka sumber terbuka SkyWater sky130_fd_sc_hd (lisensi Apache-2.0). Orisinalitas desain ini terletak pada arsitektur sirkuit serta penempatan dan perutean (routing) seluruh sel: setiap blok fungsional ditempatkan di dalam area tersendiri pada die, dan pin masukan/keluaran dikelompokkan menurut fungsinya pada tepi die.
+>
+> Versi 16 channel dari rancangan ini telah berjalan pada perangkat keras berbasis FPGA Intel Cyclone IV. Perluasan ke 24 channel yang dimohonkan ini telah diverifikasi melalui simulasi, termasuk simulasi tingkat gerbang jalur audio ke Ethernet pada netlist hasil routing, dan belum diuji pada perangkat keras. Desain tata letak ini belum difabrikasi.
+>
+> Spesifikasi:
+> - Ukuran Layout: 1.243,2 µm × 1.254,0 µm (luas die 1,559 mm²); luas sel standar 0,769 mm², utilisasi inti 50,6 %.
+> - Teknologi: SkyWater SKY130, CMOS 130 nm, tegangan inti 1,8 V; pustaka sel standar sky130_fd_sc_hd; sintesis dan place-and-route dengan OpenLane 2.3.10.
+> - Konsumsi Daya: 32,4 mW (daya internal 23,5 mW, daya switching 8,9 mW, daya bocor 1,1 µW); estimasi analisis daya pada sudut tipikal (1,8 V, 25 °C) dengan aktivitas switching default, bukan hasil pengukuran.
+> - Kecepatan / Efisiensi: 24 channel × 24 bit × 96 kHz = 55,3 Mbit/s data audio dalam 12.000 paket UDP per detik, sekitar 64 % kapasitas jalur Ethernet 100 Mbit/s.
+> - Jumlah Layer: enam lapisan interkoneksi di atas polisilikon, yaitu local interconnect (li1) dan lima lapisan logam (met1–met5); met4 dan met5 terutama membawa jaringan catu daya.
+> - Kinerja: tidak ada pelanggaran timing setup maupun hold pada sembilan sudut proses, tegangan, dan suhu (ss 1,60 V 100 °C; tt 1,80 V 25 °C; ff 1,95 V −40 °C; masing-masing dengan parasitik minimum, nominal, dan maksimum); slack terburuk setup +4,68 ns dan hold +0,14 ns. DRC (Magic dan KLayout) 0 pelanggaran, LVS 0 kesalahan, antena 0 pelanggaran.
+> - Frekuensi: clock audio 24,576 MHz, clock referensi RMII 50 MHz, clock papan 50 MHz; laju frame audio 96 kHz; bus I²C 50 kHz.
+> - Routing: perutean otomatis pada li1 dan met1–met5 dengan panjang kawat total 3,35 m; 91.373 sel standar, di antaranya 11.978 flip-flop, 19.364 buffer perbaikan timing, 3.456 sel pohon clock, dan 8.349 dioda antena; 37 port (39 bit) ditambah pin catu daya.
+
+**Under *Uraian Singkat Gambar*:**
+
+> Gambar 1, adalah desain tata letak dari [JUDUL]: seluruh die berukuran 1.243,2 µm × 1.254,0 µm dengan semua lapisan yang digambar.
+>
+> Gambar 2, adalah floorplan dari [JUDUL]: setiap sel logika diwarnai menurut blok fungsional tempat sel itu ditempatkan, dengan batas area setiap blok serta posisi dan nama pin masukan/keluaran pada tepi die.
+>
+> Gambar 3, adalah diagram blok dari [JUDUL]: blok-blok fungsional dan hubungannya, tiga domain clock, dan seluruh pin sirkuit.
+>
+> Gambar 4, adalah desain logika tingkat gerbang dari satu bit keluaran penerima TDM8 (tdm8_rx): penyampel data serial, register geser, multiplekser penangkap dengan flip-flop keluarannya, dan detektor tepi LRCLK yang membangkitkan sinyal penangkap; jenis sel dan nama instans diambil dari netlist hasil routing.
+>
+> Gambar 5, adalah diagram skematik tingkat transistor dari dua sel pada Gambar 4, yaitu and2b_2 (detektor tepi LRCLK) dan mux2_1 (multiplekser penangkap); rangkaian transistor kedua sel ini berasal dari pustaka sel standar SkyWater SKY130.
+
+Notes on this text:
+
+- **Third paragraph: keep it.** It says the cells are SkyWater's public
+  library and what is claimed as ours, as figure 5's notes do.
+- **Fourth paragraph: keep it.** It is the rule in *The uraian* above:
+  hardware for 16 channels, simulation only for 24.
+- **Frekuensi Maksimum is left out.** The template's list is what the
+  uraian *may* include (*dapat mencakup*), and no maximum was measured. If
+  DJKI or the consultant asks for one, it can be derived per clock domain
+  from the timing analysis (open decision 4 in
+  [djki_forms.md](djki_forms.md)).
+- Power is an estimate. The sentence says so, and must keep saying so.
+
+### 2. `Template Gambar DTLST.doc`
+
+Keep the template's text, including the two guidance lines *"Gambar yang
+wajib ada"* and *"Gambar lainnya dapat berupa"* and the five captions, and
+replace the sample picture above each caption with ours (each at the page's
+text width, 15.8 cm, keeping its proportions, so figures 3-5 are 96 % of the
+printed size in the table):
+
+| Template caption | Picture | Size |
+| --- | --- | --- |
+| GAMBAR 1: DESAIN TATA LETAK (LAYOUT DESIGN) | `notes/figures/filing_full14_die_all.png` | full text width |
+| GAMBAR 2: FLOORPLAN | `notes/figures/filing_full14_floorplan.png` | full text width (20.5 cm tall at 16.5 cm wide) |
+| GAMBAR 3: DIAGRAM BLOK (BLOCK DIAGRAM/MODUL LEVEL) | `notes/figures/datasheet/filing_full14_block.png` | 100 %: 16.5 × 12.6 cm |
+| GAMBAR 4: DESAIN LOGIKA (LOGIC DESIGN/GATE LEVEL) | `notes/figures/datasheet/filing_full14_logic.png` | 100 %: 16.5 × 10.0 cm |
+| GAMBAR 5: DIAGRAM SKEMATIK (SCHEMATIC DIAGRAM/CIRCUIT LEVEL) | `notes/figures/datasheet/filing_full14_schematic.png` | 100 %: 16.5 × 18.2 cm, a page of its own |
+
+Figures 3-5 carry their own NOTES and no caption: the template's caption
+is their caption. If the page's text width is under 16.5 cm, shrinking
+them to fit is fine. The die and floorplan images are larger than the
+page. More layout plots (per layer, the 25 µm zoom) may follow as Gambar 6
+onward, each with its own line under *Uraian Singkat Gambar*.
+
+### 3. `Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc`
+
+| In the template | Write |
+| --- | --- |
+| *Nama : Pendesain 1*, *Pekerjaan :*, *Alamat :* | one block per designer, `[NAMA]`, `[PEKERJAAN]`, `[ALAMAT]`; the same people in the same order in every document. Delete unused blocks and *"dst.."* |
+| *kami/saya*, *saya/kami* (three places) | *saya* or *kami* |
+| “JUDUL DESAIN TATA LETAK SIRKUIT TERPADU” | “[JUDUL]”, keeping the quotation marks |
+| *Nama Pendesain 1*, *Nama Pendesain 2* under *PENDESAIN* | each designer's name. Each signs above their name: designer 1 over a Rp10.000 materai, where *(tanda tangan di atas materai)* is; the others without |
+| *dst* and *\*catatan: materai hanya pada ttd pendesain 1 (hapus catatan ini pada surat pernyataan)* | delete |
+
+Who to list is the owner's call. The law's *Pendesain* is "seorang atau
+beberapa orang yang menghasilkan Desain Tata Letak Sirkuit Terpadu"
+(UU 32/2000, Pasal 1).
+
+### 4. `Surat Pernyataan Pengalihan Hak Atas Desain Tata Letak Sirkuit Terpadu.doc`
+
+Only if the applicant is an institution or company and not the designers
+(open decision 2).
+
+| In the template | Write |
+| --- | --- |
+| designer blocks, *saya/kami*, “JUDUL …”, designers' signatures | as in the Kepemilikan |
+| *(PARA) PENDESAIN* | *PENDESAIN* for one designer, *PARA PENDESAIN* for more |
+| *Nama : (nama perusahaan/lembaga)*, *Alamat :* | `[NAMA LEMBAGA]`, `[ALAMAT LEMBAGA]` |
+| *diwakili oleh ……… selaku …….* | *diwakili oleh [NAMA PEJABAT] selaku [JABATAN]* |
+| *disebut sebagai (nama perusahaan/lembaga)* | `[NAMA LEMBAGA]` |
+| *Tempat, tanggal bulan tahun* | `[KOTA], [TANGGAL]`, the month in words (*…, 16 November 2026*) |
+| *UNTUK DAN ATAS NAMA, NAMA PERUSAHAAN/LEMBAGA* | the institution's name. The representative signs with its stamp (*cap*); their name goes under *Nama Jelas* |
+| *\*catatan …* | delete |
+
+### 5. `Surat Keterangan Telah Dieksploitasi Secara Komersial ….doc`: not filed
+
+It declares the date the layout was first exploited commercially. This
+layout has not been fabricated, sold or licensed, so there is no such date
+and the form is left out. Confirm with DJKI or the consultant (open
+decision 3 in [djki_forms.md](djki_forms.md)).
+
+### 6. The online application
+
+Not a template, but it asks for the same facts (UU 32/2000, Pasal 10):
+
+- the designers' and the applicant's names, full addresses and citizenship
+- the attorney (*kuasa*), with a *surat kuasa*, if a consultant files it
+- the date of first commercial exploitation, left empty here
+
+Attach the Uraian and the Gambar, the Kepemilikan, and the Pengalihan if
+the applicant is not the designers. Type the title exactly as in the
+documents.
+
+**Before filing, check:** the title and the list of designers are
+identical everywhere, and all five figures and every number come from the
+same run.
+
+### If `full12` is filed
+
+| Item | `full14` (text above) | `full12` |
+| --- | --- | --- |
+| Setup / hold slack | +4,68 ns / +0,14 ns | +5,97 ns / +0,16 ns |
+| Power: total, internal, switching | 32,4 / 23,5 / 8,9 mW | 32,6 / 23,7 / 8,9 mW |
+| Standard-cell area | 0,769 mm² | 0,768 mm² |
+| Cells; timing-repair buffers; clock tree; antenna diodes | 91.373; 19.364; 3.456; 8.349 | 91.257; 19.263; 3.461; 8.329 |
+| Routed wire | 3,35 m | 3,30 m |
+| End of the third paragraph | *…dan pin masukan/keluaran dikelompokkan menurut fungsinya pada tepi die.* | *…dan setiap pin masukan/keluaran ditempatkan di tepi die di dekat blok yang terhubung dengannya.* |
+| Gambar 1-2 | `filing_full14_die_all.png`, `filing_full14_floorplan.png` | `filing_full12_die_all.png`, `filing_full12_floorplan.png` |
+| Gambar 3-5 | `datasheet/filing_full14_*.png` | `~/tools/wave-venv/bin/python tb/filing_diagrams_ds.py notes/figures/datasheet full12` writes `datasheet/filing_full12_*.png`. The cells in figures 4-5 have the same instance names and types in both routed netlists (checked 2026-11-09), so only the run named in the notes changes |
+
+Everything else is the same in both: the die size, technology, clocks,
+layers, 11.978 flip-flops, 37 ports, DRC/LVS/antenna 0, and the figure
+lines.
 
 ## Archive
 

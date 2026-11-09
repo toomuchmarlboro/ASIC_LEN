@@ -3,7 +3,9 @@
 The blank DJKI forms are in `filing_templates/` (added in `f037c4c`). This
 note says which ones this filing needs, what goes in each, where the content
 comes from, and what is still to be decided. Read 2026-10-29; nothing filled
-in yet. What the artifacts themselves are: [filing.md](filing.md).
+in yet. What the artifacts themselves are: [filing.md](filing.md). The text
+to type into each form, field by field: [filing.md](filing.md), *Filling in
+the DJKI documents*.
 
 ## Which forms apply
 

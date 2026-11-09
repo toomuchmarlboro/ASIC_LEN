@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Fill the DJKI templates with the text of notes/filing.md ("Filling in the DJKI
+documents"): the title, the Uraian, the Gambar pictures and the title in the
+ownership statement. Only text and pictures are put in; the templates'
+paragraphs, fonts, spacing and page set-up are left as they are.
+
+  python tb/fill_filing_forms.py <docx_dir> <out_dir> [tag]
+
+<docx_dir> holds the templates converted from .doc to .docx, which needs
+LibreOffice (a nix-portable one works, see notes/filing.md):
+
+  soffice --headless --convert-to docx --outdir <docx_dir> \
+      "filing_templates/Template Uraian DTLST.doc" \
+      "filing_templates/Template Gambar DTLST.doc" \
+      "filing_templates/Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc"
+
+tag names the run whose pictures go into the Gambar (default full14). The text
+holds full14's numbers; for another run change them first (table "If full12 is
+filed" in notes/filing.md). What this leaves empty is the owner's: the designers'
+name, occupation and address, and the Pengalihan, which only an institution as
+applicant needs.
+"""
+import copy
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+import docx
+from docx.text.paragraph import Paragraph
+
+ROOT = Path(__file__).resolve().parent.parent
+FIGDIR = ROOT / "notes" / "figures"
+FILING = ROOT / "notes" / "filing.md"
+
+URAIAN = "Template Uraian DTLST"
+GAMBAR = "Template Gambar DTLST"
+KEPEMILIKAN = "Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu"
+
+TEXT_WIDTH_EMU = 5_700_000          # a little under the 159.2 mm text width
+
+
+# ---- the text, from notes/filing.md ----------------------------------------
+
+def quote_after(text, marker):
+    """Lines of the first block quote after marker, '> ' removed."""
+    lines = text[text.index(marker):].split("\n")[1:]
+    out, started = [], False
+    for ln in lines:
+        if ln.startswith(">"):
+            started = True
+            out.append(ln[1:].strip())
+        elif started:
+            break
+    return out
+
+
+def groups(lines):
+    """Split on empty lines."""
+    out, cur = [], []
+    for ln in lines:
+        if ln:
+            cur.append(ln)
+        elif cur:
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def read_text():
+    md = FILING.read_text(encoding="utf-8")
+    title = " ".join(quote_after(md, "**Working title**")).strip()
+    sub = lambda s: s.replace("[JUDUL]", title)
+    gs = groups(quote_after(md, "**Under *Uraian Desain Tata Letak Sirkuit Terpadu*:**"))
+    paras = [sub(" ".join(g)) for g in gs if g[0] != "Spesifikasi:"]
+    spec_group = [g for g in gs if g[0] == "Spesifikasi:"][0]
+    specs = {}
+    for ln in spec_group[1:]:
+        label, value = ln[2:].split(": ", 1)          # "- Label: value"
+        specs[label] = value
+    figs = [sub(" ".join(g)) for g in
+            groups(quote_after(md, "**Under *Uraian Singkat Gambar*:**"))]
+    assert len(paras) == 4 and len(specs) == 8 and len(figs) == 5, (len(paras), len(specs), len(figs))
+    return title, paras, specs, figs
+
+
+# ---- helpers ----------------------------------------------------------------
+
+def replace_in_paragraph(par, old, new):
+    """Replace old by new across runs, keeping the first affected run's format."""
+    runs = par.runs
+    full = "".join(r.text for r in runs)
+    i = full.index(old)
+    j = i + len(old)
+    pos = 0
+    first = True
+    for r in runs:
+        a, b = pos, pos + len(r.text)
+        pos = b
+        if b <= i or a >= j:
+            continue
+        keep_l = r.text[: max(i - a, 0)]
+        keep_r = r.text[min(j - a, len(r.text)):]
+        r.text = keep_l + (new if first else "") + keep_r
+        first = False
+
+
+def clone_after(par, text):
+    """Copy of par (same formatting) right after it, with text in its first run."""
+    new = copy.deepcopy(par._p)
+    par._p.addnext(new)
+    p = Paragraph(new, par._parent)
+    for r in p.runs[1:]:
+        r._r.getparent().remove(r._r)
+    p.runs[0].text = text
+    return p
+
+
+# ---- Uraian -----------------------------------------------------------------
+
+def fill_uraian(src, dst, title, paras, specs, figs):
+    d = docx.Document(str(src))
+    P = d.paragraphs
+    p_title, p_desc = P[2], P[5]
+    assert p_title.text.startswith("JUDUL DESAIN") and p_desc.text.startswith("(Judul")
+    items = {p.text: p for p in P[8:16]}
+    gl = [P[33], P[34], P[35]]
+    assert gl[0].text.startswith("Gambar 1,") and gl[2].text.startswith("Gambar 3,")
+
+    p_title.runs[0].text = title
+
+    # The template leaves 16 empty paragraphs as room to type, between the
+    # specification list and "Uraian Singkat Gambar". With the text in, they only
+    # push that heading away from its lines onto the next page: keep one.
+    spacers = P[18:32]
+    assert all(not p.text and not p.runs[0].text for p in spacers) and P[32].text.startswith("Uraian Singkat")
+    for p in spacers:
+        p._p.getparent().remove(p._p)
+    # The template's figure lines are "keep with next", so they move to the next
+    # page as one block; the heading, which was not, stayed behind. It goes with them.
+    P[32].paragraph_format.keep_with_next = True
+
+    # the description: the template's paragraph, then copies of it; each ends with
+    # the line break the template's paragraph ends with, which is its spacing
+    p_desc.runs[0].text = paras[0] + "\n"
+    last = p_desc
+    for t in paras[1:]:
+        last = clone_after(last, t + "\n")
+
+    # the specification list: the value goes after each item's label
+    for label, p in items.items():
+        key = [k for k in specs if label.startswith(k)]
+        assert len(key) == 1, label
+        p.runs[0].text = label + ": " + specs[key[0]]
+
+    # the one-line figure descriptions
+    head, tail = figs[0].split(title, 1)               # "Gambar 1, ... dari " | ": ..."
+    r0, r1 = gl[0].runs[0], gl[0].runs[1]
+    r0.text = head
+    r1.text = title                                     # the template's italic placeholder
+    tail_run = copy.deepcopy(r0._r)
+    r1._r.addnext(tail_run)
+    from docx.text.run import Run
+    Run(tail_run, gl[0]).text = tail
+    gl[1].runs[0].text = figs[1]
+    gl[2].runs[0].text = figs[2]
+    nxt = gl[2]
+    for t in figs[3:]:
+        nxt = clone_after(nxt, t)
+
+    left = [p.text for p in d.paragraphs if "...." in p.text]
+    assert not left, left
+    d.save(str(dst))
+
+
+# ---- Gambar -----------------------------------------------------------------
+
+def png_size(path):
+    from PIL import Image
+    with Image.open(path) as im:
+        return im.size
+
+
+def fill_gambar(src, dst, pics):
+    zin = zipfile.ZipFile(str(src))
+    xml = zin.read("word/document.xml").decode("utf-8")
+    rels = zin.read("word/_rels/document.xml.rels").decode("utf-8")
+    target = {}
+    for m in re.finditer(r"<Relationship [^>]*>", rels):
+        tag = m.group(0)
+        target[re.search(r'Id="([^"]+)"', tag).group(1)] = re.search(r'Target="([^"]+)"', tag).group(1)
+
+    drawings = list(re.finditer(r"<w:drawing>.*?</w:drawing>", xml, re.S))
+    assert len(drawings) == len(pics) == 5
+    new_media = {}
+    out, last = [], 0
+    for m, pic in zip(drawings, pics):
+        d = m.group(0)
+        rid = re.search(r'r:embed="([^"]+)"', d).group(1)
+        new_media["word/" + target[rid]] = Path(pic).read_bytes()
+        w, h = png_size(pic)
+        cx, cy = TEXT_WIDTH_EMU, round(TEXT_WIDTH_EMU * h / w)
+        d, n1 = re.subn(r'<wp:extent cx="\d+" cy="\d+"', f'<wp:extent cx="{cx}" cy="{cy}"', d)
+        d, n2 = re.subn(r'<a:ext cx="\d+" cy="\d+"', f'<a:ext cx="{cx}" cy="{cy}"', d)
+        d = re.sub(r"<a:srcRect[^>]*/>", "", d)          # the sample picture's crop
+        assert n1 == 1 and n2 == 1
+        out += [xml[last:m.start()], d]
+        last = m.end()
+    out.append(xml[last:])
+    xml = "".join(out)
+
+    with zipfile.ZipFile(str(dst), "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            if item.filename == "word/document.xml":
+                zout.writestr(item, xml.encode("utf-8"))
+            elif item.filename in new_media:
+                zout.writestr(item, new_media[item.filename])
+            else:
+                zout.writestr(item, zin.read(item.filename))
+
+
+# ---- Kepemilikan ------------------------------------------------------------
+
+def fill_kepemilikan(src, dst, title):
+    d = docx.Document(str(src))
+    hit = [p for p in d.paragraphs if "JUDUL DESAIN TATA LETAK SIRKUIT TERPADU" in p.text
+           and not p.text.startswith("SURAT")]
+    assert len(hit) == 1
+    replace_in_paragraph(hit[0], "JUDUL DESAIN TATA LETAK SIRKUIT TERPADU", title)
+    d.save(str(dst))
+
+
+def main():
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    srcdir, outdir = Path(sys.argv[1]), Path(sys.argv[2])
+    tag = sys.argv[3] if len(sys.argv) > 3 else "full14"
+    if tag != "full14":
+        print(f"warning: the text carries full14's numbers; check them for {tag}", file=sys.stderr)
+    outdir.mkdir(parents=True, exist_ok=True)
+    title, paras, specs, figs = read_text()
+
+    pics = [FIGDIR / f"filing_{tag}_die_all.png",
+            FIGDIR / f"filing_{tag}_floorplan.png",
+            FIGDIR / "datasheet" / f"filing_{tag}_block.png",
+            FIGDIR / "datasheet" / f"filing_{tag}_logic.png",
+            FIGDIR / "datasheet" / f"filing_{tag}_schematic.png"]
+    for p in pics:
+        assert p.is_file(), p
+
+    fill_uraian(srcdir / f"{URAIAN}.docx", outdir / f"{URAIAN}.docx", title, paras, specs, figs)
+    fill_gambar(srcdir / f"{GAMBAR}.docx", outdir / f"{GAMBAR}.docx", pics)
+    fill_kepemilikan(srcdir / f"{KEPEMILIKAN}.docx", outdir / f"{KEPEMILIKAN}.docx", title)
+    print("title:", title)
+    print("written to", outdir)
+
+
+if __name__ == "__main__":
+    main()

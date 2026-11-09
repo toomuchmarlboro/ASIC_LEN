@@ -766,7 +766,7 @@ Same `config.json`, `pin_order.cfg`, `src/*.v`, SDC.
 | --- | --- | --- |
 | Outcome | **Flow complete, all pass** | **Flow complete, all pass** |
 | DRC Magic / KLayout / router, XOR | 0 / 0 / 0, 0 | 0 / 0 / 0, 0 |
-| LVS, antenna | 0, 0 | 0, 0 (3 881 diodes) |
+| LVS, antenna | 0, 0 | 0, 0 (8 349 diodes: 4 468 from OpenROAD's repair, 3 881 from the post-routing repair, the only ones `metrics.json`'s `antenna_diodes_count` counts) |
 | Setup / hold WNS | +4.66 / +0.19 ns | +4.68 / +0.14 ns |
 | `bclk_out` slew | no violation (buffer at (799, 1240) µm, its pin at (799, 1252)) | no violation |
 | Design-rule warnings | max slew 4 780, max cap 147, max fanout 867 (core-internal, as every run since `full12`) | max slew 4 764, max cap 146, max fanout 904 |
