@@ -55,7 +55,10 @@ def pin_t(ax, x, name, y=110):
 
 
 def fig3():
-    fig, ax = S.page(126)
+    ring = TAG.startswith(("core", "chip"))     # the core of the padded chip: one more note
+    fig, ax = S.page(135 if ring else 126)
+    if ring:
+        ax.set_ylim(-9, 126)                    # room below the drawing for the note
     X0, X1, Y0, Y1 = 22, 143, 21, 110
     ax.add_patch(Rectangle((X0, Y0), X1 - X0, Y1 - Y0, fc="none", ec=S.INK, lw=S.LW_CHIP, zorder=4))
     text(ax, 62, 102.5, "TOP_SYSTEM", size=8.5)
@@ -176,9 +179,13 @@ def fig3():
         yp = pin_b(ax, x, n)
         wire(ax, [(x, 30), (x, yp)], end=True)
 
-    notes(ax, 136, 19.5, ["BUS WIDTHS IN BITS.",
-                          "ETH_MDIO_I IS NOT CONNECTED; MDIO IS HELD IDLE.",
-                          "DASHED LINES: CLOCK DOMAINS."], width_chars=24, size=4.8)
+    items = ["BUS WIDTHS IN BITS.",
+             "ETH_MDIO_I IS NOT CONNECTED; MDIO IS HELD IDLE.",
+             "DASHED LINES: CLOCK DOMAINS."]
+    if ring:
+        items.append("IN THE CHIP THE PINS ARE PADS OF AN I/O RING; EACH _I/_O/_OE "
+                     "TRIPLE IS ONE BIDIRECTIONAL PAD.")
+    notes(ax, 136, 19.5, items, width_chars=24, size=4.8)
     drawing_no(ax, 163.6, 1.0, "UATR-F3")
     S.save(fig, f"{OUT}/filing_{TAG}_block.png")
 

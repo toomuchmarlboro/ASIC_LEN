@@ -15,9 +15,10 @@ LibreOffice (a nix-portable one works, see notes/filing.md):
       "filing_templates/Template Gambar DTLST.doc" \
       "filing_templates/Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc"
 
-tag names the run whose pictures go into the Gambar (default full14). The text
-holds full14's numbers; for another run change them first (table "If full12 is
-filed" in notes/filing.md). What this leaves empty is the owner's: the designers'
+tag names the filed run (default chip8; full14 also known) and picks figures 1-5.
+The text and the extra figures 6-22 come from notes/filing.md and are chip8's; for
+another run change them there first (table "If another run is filed"). What this
+leaves empty is the owner's: the designers'
 name, occupation and address, and the Pengalihan, which only an institution as
 applicant needs.
 """
@@ -92,7 +93,7 @@ def read_text():
             break
         _, n, cap, f, _ = [c.strip() for c in ln.split("|")]
         extras.append((cap, ROOT / f.strip("`")))
-    assert len(extras) == len(extra_lines) == 15, (len(extras), len(extra_lines))
+    assert len(extras) == len(extra_lines) == 17, (len(extras), len(extra_lines))
     for n, (cap, path) in enumerate(extras, 6):
         assert cap.startswith(f"GAMBAR {n}:") and extra_lines[n - 6].startswith(f"Gambar {n},"), n
         assert path.is_file(), path
@@ -280,17 +281,21 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     srcdir, outdir = Path(sys.argv[1]), Path(sys.argv[2])
-    tag = sys.argv[3] if len(sys.argv) > 3 else "full14"
-    if tag != "full14":
-        print(f"warning: the text carries full14's numbers; check them for {tag}", file=sys.stderr)
+    tag = sys.argv[3] if len(sys.argv) > 3 else "chip8"
+    if tag not in ("chip8", "full14"):
+        sys.exit(f"tag {tag}: figures 1-5 are known for chip8 and full14 only")
+    if tag != "chip8":
+        print("warning: the text and figures 6-22 in filing.md are chip8's", file=sys.stderr)
     outdir.mkdir(parents=True, exist_ok=True)
     title, paras, specs, figs, extra_lines, extras = read_text()
 
-    pics = [FIGDIR / f"filing_{tag}_die_all.png",
-            FIGDIR / f"filing_{tag}_floorplan.png",
-            FIGDIR / "datasheet" / f"filing_{tag}_block.png",
-            FIGDIR / "datasheet" / f"filing_{tag}_logic.png",
-            FIGDIR / "datasheet" / f"filing_{tag}_schematic.png"]
+    if tag == "chip8":      # the padded chip; figures 3-5 are drawn for its core, core17
+        pics = [FIGDIR / "padring_chip8_die_all.png", FIGDIR / "padring_chip8_floorplan_filing.png"]
+        d = "core17"
+    else:
+        pics = [FIGDIR / f"filing_{tag}_die_all.png", FIGDIR / f"filing_{tag}_floorplan.png"]
+        d = tag
+    pics += [FIGDIR / "datasheet" / f"filing_{d}_{n}.png" for n in ("block", "logic", "schematic")]
     for p in pics:
         assert p.is_file(), p
 

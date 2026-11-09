@@ -1,27 +1,35 @@
 # filing — DTLST artifacts for the filed layout
 
-**The filed layout is run `full12`**: the 24-channel design with each RTL
-block fenced into its own rectangle, `gds/top_system_full12.gds.gz` (GDSII
-sha256 `4e748585acc2f9aa…`, both hashes in [../gds/README.md](../gds/README.md)).
-It passes DRC, LVS and antenna with no exceptions ([drc.md](drc.md)). Why 24
-channels and not the 16-channel `full7`: [decisions.md](decisions.md),
-2026-10-28. Why fenced rather than `full8`'s free placement: 2026-10-29 and
-[fences.md](fences.md).
+**The filed layout is run `chip8`** (owner's decision, 2026-11-09): the
+24-channel core `core17` (`full14` with its power grid and routing on met4 and
+below) inside an I/O ring of SkyWater's pad cells, `gds/chip_top_chip8.gds.gz`
+(GDSII sha256 `8949b5ed53763930…`, both hashes in
+[../gds/README.md](../gds/README.md)); die 1 870 × 1 880 µm
+([padring.md](padring.md), [results.md](results.md)). KLayout DRC, XOR, LVS,
+antenna and the chip-level timing pass; Magic reports 8 `nwell.4` errors, all
+inside SkyWater's 3.3 V pad abstracts, waived as W1 ([drc.md](drc.md)).
 
-**Candidate replacement: run `full14`** (2026-11-08), the same with the pins
-in functional groups, evenly spread per edge (`pin_order.cfg`), port buffers
-next to their pins and post-routing hold repair. It passes everything
-`full12` does, including the gate-level simulation ([runs.md](runs.md)); its
-figures are `figures/filing_full14_*.png`, made the same way, and its GDSII
-is `gds/top_system_full14.gds.gz`. Which of the two is filed is the owner's
-decision; everything below still describes `full12`, except [Filling in the
-DJKI documents](#filling-in-the-djki-documents), which is written for
-`full14` and lists what changes for `full12`. A third variant, the
-chip with an I/O ring of SkyWater's pad cells (`chip8`,
-[padring.md](padring.md)), is not for filing as it stands: the ownership
-declaration covers our layout, not SkyWater's cells.
+**The ring is SkyWater's and Efabless's layout, copied unchanged.** The
+ownership claim therefore covers the core and its placement in the ring, not
+the I/O cells, and the uraian says so. This is the conflict with CLAUDE.md
+rule 2 that [decisions.md](decisions.md) (2026-11-07 and 2026-11-09) records;
+the owner was to check the wording with the IP consultant.
+
+Before it: `full12` (the 24-channel design, each RTL block fenced,
+`gds/top_system_full12.gds.gz`, sha256 `4e748585acc2f9aa…`) was filed, and
+`full14` (the same with the pins in functional groups, port buffers next to
+their pins and post-routing hold repair, `gds/top_system_full14.gds.gz`) was
+the candidate. Both are the bare core. Their numbers and figures stay in this
+folder, and [If another run is filed](#if-another-run-is-filed) lists what
+differs. Why 24 channels and not the 16-channel `full7`:
+[decisions.md](decisions.md), 2026-10-28. Why fenced rather than `full8`'s
+free placement: 2026-10-29 and [fences.md](fences.md).
 
 ## Plots
+
+(These describe the bare core, `full12`. The layout plots of `chip8` are
+`figures/padring_chip8_*.png`, listed in [waveforms.md](waveforms.md); the
+25 µm zoom of its core is `padring_chip8_corezoom_*.png`.)
 
 All in `notes/figures/`, made from `runs/full12/final/gds/top_system.gds`
 (identical to the archived file decompressed) and `runs/full12/final/def/top_system.def`.
@@ -112,8 +120,8 @@ What to type into each form in `filing_templates/`, field by field.
 [djki_forms.md](djki_forms.md) says which forms apply and why. The
 application is made in Indonesian (UU 32/2000, Pasal 10), so the text to
 type is Indonesian, with Indonesian number format: decimal comma, thousands
-point. The numbers are **`full14`**'s; if `full12` is filed, change the
-values listed under [If `full12` is filed](#if-full12-is-filed).
+point. The numbers are **`chip8`**'s; if `full14` or `full12` is filed, change
+the values listed under [If another run is filed](#if-another-run-is-filed).
 
 **Filled copies are in `filing_templates/filled/`** (Uraian, Gambar and the
 Kepemilikan with its title; `.docx`, converted from the `.doc` templates with
@@ -133,8 +141,11 @@ cd filing_templates && D=$(mktemp -d)       # LibreOffice from nix-portable; DBU
   soffice -env:UserInstallation=file://$D/profile --headless --convert-to docx --outdir $D/docx \
   'Template Uraian DTLST.doc' 'Template Gambar DTLST.doc' \
   'Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc'"
-cd .. && ~/tools/wave-venv/bin/python tb/fill_filing_forms.py $D/docx filing_templates/filled full14
+cd .. && ~/tools/wave-venv/bin/python tb/fill_filing_forms.py $D/docx filing_templates/filled chip8
 ```
+
+The earlier version, for the bare core `full14` (figures 1-20 of it), is kept
+as a snapshot in `filing_templates/filled/full14/`.
 
 Still empty in them, because only the owner has it: the designers' name,
 occupation and address (Kepemilikan), and the choice *saya/kami*.
@@ -177,27 +188,27 @@ format. If filling by hand, do the same.
 >
 > Rancangan memiliki tiga domain clock yang saling asinkron: clock audio 24,576 MHz dari sumber eksternal, clock referensi RMII 50 MHz, dan clock papan 50 MHz. Data audio berpindah dari domain clock audio ke domain clock Ethernet melalui FIFO dua-clock berkapasitas 1.024 × 8 bit dengan pointer berkode Gray.
 >
-> Tata letak disusun dari sel standar pustaka sumber terbuka SkyWater sky130_fd_sc_hd (lisensi Apache-2.0). Orisinalitas desain ini terletak pada arsitektur sirkuit serta penempatan dan perutean (routing) seluruh sel: setiap blok fungsional ditempatkan di dalam area tersendiri pada die, dan pin masukan/keluaran dikelompokkan menurut fungsinya pada tepi die.
+> Tata letak disusun dari sel standar pustaka sumber terbuka SkyWater sky130_fd_sc_hd dan, untuk ring I/O, sel pad sky130_fd_io dan sky130_ef_io dari PDK SkyWater (lisensi Apache-2.0), yang dipakai tanpa perubahan dan bukan merupakan ciptaan sendiri. Yang dimohonkan adalah tata letak inti, yaitu arsitektur sirkuit serta penempatan dan perutean (routing) seluruh sel logikanya, dan penempatan inti itu di dalam ring I/O: setiap blok fungsional ditempatkan di dalam area tersendiri pada inti, dan pad dikelompokkan menurut fungsinya pada tepi die.
 >
 > Versi 16 channel dari rancangan ini telah berjalan pada perangkat keras berbasis FPGA Intel Cyclone IV. Perluasan ke 24 channel yang dimohonkan ini telah diverifikasi melalui simulasi, termasuk simulasi tingkat gerbang jalur audio ke Ethernet pada netlist hasil routing, dan belum diuji pada perangkat keras. Desain tata letak ini belum difabrikasi.
 >
 > Spesifikasi:
-> - Ukuran Layout: 1.243,2 µm × 1.254,0 µm (luas die 1,559 mm²); luas sel standar 0,769 mm², utilisasi inti 50,6 %.
-> - Teknologi: SkyWater SKY130, CMOS 130 nm, tegangan inti 1,8 V; pustaka sel standar sky130_fd_sc_hd; sintesis dan place-and-route dengan OpenLane 2.3.10.
-> - Konsumsi Daya: 32,4 mW (daya internal 23,5 mW, daya switching 8,9 mW, daya bocor 1,1 µW); estimasi analisis daya pada sudut tipikal (1,8 V, 25 °C) dengan aktivitas switching default, bukan hasil pengukuran.
+> - Ukuran Layout: 1.870 µm × 1.880 µm (luas die 3,516 mm², termasuk ring I/O); inti 1.243,2 µm × 1.254,0 µm (1,559 mm²) di tengah die; luas sel standar inti 0,776 mm², utilisasi inti 51,1 %.
+> - Teknologi: SkyWater SKY130, CMOS 130 nm, tegangan inti 1,8 V; pustaka sel standar sky130_fd_sc_hd dan pustaka sel I/O sky130_fd_io/sky130_ef_io; sintesis dan place-and-route dengan OpenLane 2.3.10.
+> - Konsumsi Daya: 32,4 mW untuk inti (daya internal 23,5 mW, daya switching 8,9 mW, daya bocor 1,1 µW); estimasi analisis daya pada sudut tipikal (1,8 V, 25 °C) dengan aktivitas switching default, bukan hasil pengukuran; konsumsi daya pad I/O tidak dimodelkan.
 > - Kecepatan / Efisiensi: 24 channel × 24 bit × 96 kHz = 55,3 Mbit/s data audio dalam 12.000 paket UDP per detik, sekitar 64 % kapasitas jalur Ethernet 100 Mbit/s.
-> - Jumlah Layer: enam lapisan interkoneksi di atas polisilikon, yaitu local interconnect (li1) dan lima lapisan logam (met1–met5); met4 dan met5 terutama membawa jaringan catu daya. Setiap lapisan diperlihatkan pada Gambar 6–13.
-> - Kinerja: tidak ada pelanggaran timing setup maupun hold pada sembilan sudut proses, tegangan, dan suhu (ss 1,60 V 100 °C; tt 1,80 V 25 °C; ff 1,95 V −40 °C; masing-masing dengan parasitik minimum, nominal, dan maksimum); slack terburuk setup +4,68 ns dan hold +0,14 ns. DRC (Magic dan KLayout) 0 pelanggaran, LVS 0 kesalahan, antena 0 pelanggaran. Perilaku fungsional diperlihatkan oleh diagram pewaktuan hasil simulasi pada Gambar 16–20.
+> - Jumlah Layer: enam lapisan interkoneksi di atas polisilikon, yaitu local interconnect (li1) dan lima lapisan logam (met1–met5); inti dirutekan pada li1 dan met1–met4, sedangkan met5 dipakai jaringan catu daya tingkat chip dan pad bond ring I/O. Setiap lapisan diperlihatkan pada Gambar 6–13.
+> - Kinerja: tidak ada pelanggaran timing setup maupun hold pada tingkat chip termasuk pad I/O, pada sembilan sudut proses, tegangan, dan suhu (ss 1,60 V 100 °C; tt 1,80 V 25 °C; ff 1,95 V −40 °C; masing-masing dengan parasitik minimum, nominal, dan maksimum; model waktu pad hanya tersedia untuk sudut tipikal); slack terburuk setup +3,705 ns dan hold +1,249 ns (inti saja: +4,66 ns dan +0,19 ns). DRC KLayout dengan deck manufaktur SkyWater pada seluruh GDSII 0 pelanggaran; DRC Magic 0 pelanggaran pada bagian yang digambar sendiri, ditambah 8 pelanggaran nwell.4 di dalam sel pad 3,3 V milik SkyWater yang dikecualikan; LVS 0 kesalahan; antena 0 pelanggaran; XOR 0. Perilaku fungsional diperlihatkan oleh diagram pewaktuan hasil simulasi pada Gambar 18–22.
 > - Frekuensi: clock audio 24,576 MHz, clock referensi RMII 50 MHz, clock papan 50 MHz; laju frame audio 96 kHz; bus I²C 50 kHz.
-> - Routing: perutean otomatis pada li1 dan met1–met5 dengan panjang kawat total 3,35 m; 91.373 sel standar, di antaranya 11.978 flip-flop, 19.364 buffer perbaikan timing, 3.456 sel pohon clock, dan 8.349 dioda antena; 37 port (39 bit) ditambah pin catu daya.
+> - Routing: perutean otomatis inti pada li1 dan met1–met4 dengan panjang kawat total 3,35 m; inti memuat 91.721 sel standar, di antaranya 11.978 flip-flop, 20.193 buffer perbaikan timing, 3.456 sel pohon clock, dan 7.868 dioda antena; ring I/O terdiri dari 41 pad (29 pad sinyal: 10 masukan, 14 keluaran, 5 dua arah; 12 pad catu daya), 4 pad pojok, dan sel pengisi ring; inti memiliki 37 port (39 bit).
 
 **Under *Uraian Singkat Gambar*:**
 
-> Gambar 1, adalah desain tata letak dari [JUDUL]: seluruh die berukuran 1.243,2 µm × 1.254,0 µm dengan semua lapisan yang digambar.
+> Gambar 1, adalah desain tata letak dari [JUDUL]: seluruh die berukuran 1.870 µm × 1.880 µm dengan ring I/O dan semua lapisan yang digambar.
 >
-> Gambar 2, adalah floorplan dari [JUDUL]: setiap sel logika diwarnai menurut blok fungsional tempat sel itu ditempatkan, dengan batas area setiap blok serta posisi dan nama pin masukan/keluaran pada tepi die.
+> Gambar 2, adalah floorplan dari [JUDUL]: ring I/O dengan nama setiap pad (masukan, keluaran, dua arah, catu daya, ground), dan inti dengan batas area setiap blok fungsional.
 >
-> Gambar 3, adalah diagram blok dari [JUDUL]: blok-blok fungsional dan hubungannya, tiga domain clock, dan seluruh pin sirkuit.
+> Gambar 3, adalah diagram blok dari [JUDUL]: blok-blok fungsional inti dan hubungannya, tiga domain clock, dan seluruh pin inti, yang pada chip menjadi pad ring I/O.
 >
 > Gambar 4, adalah desain logika tingkat gerbang dari satu bit keluaran penerima TDM8 (tdm8_rx): penyampel data serial, register geser, multiplekser penangkap dengan flip-flop keluarannya, dan detektor tepi LRCLK yang membangkitkan sinyal penangkap; jenis sel dan nama instans diambil dari netlist hasil routing.
 >
@@ -205,8 +216,11 @@ format. If filling by hand, do the same.
 
 Notes on this text:
 
-- **Third paragraph: keep it.** It says the cells are SkyWater's public
-  library and what is claimed as ours, as figure 5's notes do.
+- **Third paragraph: keep it.** It says the standard cells and the I/O cells
+  are SkyWater's public libraries, used unchanged, and that what is claimed is
+  the core and its placement in the ring (as figure 5's notes say of its
+  cells). The IP consultant should confirm this wording ([decisions.md](decisions.md),
+  2026-11-09).
 - **Fourth paragraph: keep it.** It is the rule in *The uraian* above:
   hardware for 16 channels, simulation only for 24.
 - **Frekuensi Maksimum is left out.** The template's list is what the
@@ -226,39 +240,47 @@ printed size in the table):
 
 | Template caption | Picture | Size |
 | --- | --- | --- |
-| GAMBAR 1: DESAIN TATA LETAK (LAYOUT DESIGN) | `notes/figures/filing_full14_die_all.png` | full text width |
-| GAMBAR 2: FLOORPLAN | `notes/figures/filing_full14_floorplan.png` | full text width (20.5 cm tall at 16.5 cm wide) |
-| GAMBAR 3: DIAGRAM BLOK (BLOCK DIAGRAM/MODUL LEVEL) | `notes/figures/datasheet/filing_full14_block.png` | 100 %: 16.5 × 12.6 cm |
-| GAMBAR 4: DESAIN LOGIKA (LOGIC DESIGN/GATE LEVEL) | `notes/figures/datasheet/filing_full14_logic.png` | 100 %: 16.5 × 10.0 cm |
-| GAMBAR 5: DIAGRAM SKEMATIK (SCHEMATIC DIAGRAM/CIRCUIT LEVEL) | `notes/figures/datasheet/filing_full14_schematic.png` | 100 %: 16.5 × 18.2 cm, a page of its own |
+| GAMBAR 1: DESAIN TATA LETAK (LAYOUT DESIGN) | `notes/figures/padring_chip8_die_all.png` | full text width |
+| GAMBAR 2: FLOORPLAN | `notes/figures/padring_chip8_floorplan_filing.png` | full text width (17.5 cm tall at 15.8 cm wide); the same plot as `padring_chip8_floorplan.png` with a neutral title, as the project name is not used in the filing (`python3 tb/padring_plot.py notes/figures/padring_chip8_floorplan_filing.png runs/core17/24-uatr-createfences/fences.json "24-channel chip with SKY130 I/O ring (run chip8)"`) |
+| GAMBAR 3: DIAGRAM BLOK (BLOCK DIAGRAM/MODUL LEVEL) | `notes/figures/datasheet/filing_core17_block.png` | 96 %: 15.8 × 12.9 cm |
+| GAMBAR 4: DESAIN LOGIKA (LOGIC DESIGN/GATE LEVEL) | `notes/figures/datasheet/filing_core17_logic.png` | 96 %: 15.8 × 9.6 cm |
+| GAMBAR 5: DIAGRAM SKEMATIK (SCHEMATIC DIAGRAM/CIRCUIT LEVEL) | `notes/figures/datasheet/filing_core17_schematic.png` | 96 %: 15.8 × 17.4 cm, a page of its own |
+
+Figures 3-5 of `chip8` are drawn for its core, `core17` (`python
+tb/filing_diagrams_ds.py notes/figures/datasheet core17`): the cells of
+figures 4-5 have the same names and types in `core17`'s and `full14`'s routed
+netlists (checked 2026-11-09), and figure 3 has a fourth note saying that on
+the chip the pins are pads of an I/O ring, one bidirectional pad for each
+_I/_O/_OE triple.
 
 Figures 3-5 carry their own NOTES and no caption: the template's caption
-is their caption. The pictures are put in at the page's text width (15.8 cm),
-so figures 3-5 are 96 % of their printed size.
+is their caption. The pictures are put in at the page's text width (15.8 cm).
 
-**Extra figures, Gambar 6-20** (the template allows more: *"Gambar lainnya
+**Extra figures, Gambar 6-22** (the template allows more: *"Gambar lainnya
 dapat berupa"*). They back the Uraian's *Jumlah Layer* (6-13) and *Kinerja*
-(16-20). *Konsumsi Daya* has no figure: it is one number from the power
+(18-22). *Konsumsi Daya* has no figure: it is one number from the power
 analysis and nothing was plotted. Each picture goes above its caption, in this
 order, after Gambar 5:
 
 | Gambar | Printed caption | File |
 | --- | --- | --- |
-| 6 | GAMBAR 6: LAPISAN POLISILIKON (POLYSILICON LAYER) | `notes/figures/filing_full14_die_poly.png` |
-| 7 | GAMBAR 7: LAPISAN LOCAL INTERCONNECT (LI1) | `notes/figures/filing_full14_die_li1.png` |
-| 8 | GAMBAR 8: LAPISAN LOGAM 1 (MET1) | `notes/figures/filing_full14_die_met1.png` |
-| 9 | GAMBAR 9: LAPISAN LOGAM 2 (MET2) | `notes/figures/filing_full14_die_met2.png` |
-| 10 | GAMBAR 10: LAPISAN LOGAM 3 (MET3) | `notes/figures/filing_full14_die_met3.png` |
-| 11 | GAMBAR 11: LAPISAN LOGAM 4 (MET4) | `notes/figures/filing_full14_die_met4.png` |
-| 12 | GAMBAR 12: LAPISAN LOGAM 5 (MET5) | `notes/figures/filing_full14_die_met5.png` |
-| 13 | GAMBAR 13: LAPISAN PERANTI (DEVICE LAYERS) | `notes/figures/filing_full14_die_cells.png` |
-| 14 | GAMBAR 14: PERBESARAN 25 µm × 25 µm, SEMUA LAPISAN (ZOOM, ALL LAYERS) | `notes/figures/filing_full14_zoom_all.png` |
-| 15 | GAMBAR 15: PERBESARAN 25 µm × 25 µm, LAPISAN PERANTI (ZOOM, DEVICE LAYERS) | `notes/figures/filing_full14_zoom_cells.png` |
-| 16 | GAMBAR 16: DIAGRAM PEWAKTUAN PENERIMA TDM8 (TIMING DIAGRAM) | `notes/figures/datasheet/tdm8_rx_overview.png` |
-| 17 | GAMBAR 17: DIAGRAM PEWAKTUAN BATAS FRAME TDM8_RX (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/tdm8_rx_capture_zoom.png` |
-| 18 | GAMBAR 18: DIAGRAM PEWAKTUAN FIFO DUA-CLOCK (TIMING DIAGRAM) | `notes/figures/datasheet/fifo_fill_drain.png` |
-| 19 | GAMBAR 19: DIAGRAM PEWAKTUAN PENGISIAN FIFO (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/fifo_fill_zoom.png` |
-| 20 | GAMBAR 20: DIAGRAM PEWAKTUAN PENGOSONGAN FIFO (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/fifo_drain_zoom.png` |
+| 6 | GAMBAR 6: LAPISAN POLISILIKON (POLYSILICON LAYER) | `notes/figures/padring_chip8_die_poly.png` |
+| 7 | GAMBAR 7: LAPISAN LOCAL INTERCONNECT (LI1) | `notes/figures/padring_chip8_die_li1.png` |
+| 8 | GAMBAR 8: LAPISAN LOGAM 1 (MET1) | `notes/figures/padring_chip8_die_met1.png` |
+| 9 | GAMBAR 9: LAPISAN LOGAM 2 (MET2) | `notes/figures/padring_chip8_die_met2.png` |
+| 10 | GAMBAR 10: LAPISAN LOGAM 3 (MET3) | `notes/figures/padring_chip8_die_met3.png` |
+| 11 | GAMBAR 11: LAPISAN LOGAM 4 (MET4) | `notes/figures/padring_chip8_die_met4.png` |
+| 12 | GAMBAR 12: LAPISAN LOGAM 5 (MET5) | `notes/figures/padring_chip8_die_met5.png` |
+| 13 | GAMBAR 13: LAPISAN PERANTI (DEVICE LAYERS) | `notes/figures/padring_chip8_die_cells.png` |
+| 14 | GAMBAR 14: PERBESARAN 25 µm × 25 µm DI PUSAT DIE, SEMUA LAPISAN (ZOOM AT THE DIE CENTRE, ALL LAYERS) | `notes/figures/padring_chip8_corezoom_all.png` |
+| 15 | GAMBAR 15: PERBESARAN 25 µm × 25 µm DI PUSAT DIE, LAPISAN PERANTI (ZOOM, DEVICE LAYERS) | `notes/figures/padring_chip8_corezoom_cells.png` |
+| 16 | GAMBAR 16: PERBESARAN 420 µm × 420 µm DI SUDUT RING I/O, SEMUA LAPISAN (ZOOM AT THE I/O RING CORNER, ALL LAYERS) | `notes/figures/padring_chip8_zoom_all.png` |
+| 17 | GAMBAR 17: PERBESARAN 420 µm × 420 µm DI SUDUT RING I/O, LAPISAN PERANTI (ZOOM, DEVICE LAYERS) | `notes/figures/padring_chip8_zoom_cells.png` |
+| 18 | GAMBAR 18: DIAGRAM PEWAKTUAN PENERIMA TDM8 (TIMING DIAGRAM) | `notes/figures/datasheet/tdm8_rx_overview.png` |
+| 19 | GAMBAR 19: DIAGRAM PEWAKTUAN BATAS FRAME TDM8_RX (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/tdm8_rx_capture_zoom.png` |
+| 20 | GAMBAR 20: DIAGRAM PEWAKTUAN FIFO DUA-CLOCK (TIMING DIAGRAM) | `notes/figures/datasheet/fifo_fill_drain.png` |
+| 21 | GAMBAR 21: DIAGRAM PEWAKTUAN PENGISIAN FIFO (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/fifo_fill_zoom.png` |
+| 22 | GAMBAR 22: DIAGRAM PEWAKTUAN PENGOSONGAN FIFO (TIMING DIAGRAM, ZOOM) | `notes/figures/datasheet/fifo_drain_zoom.png` |
 
 Left out on purpose: the four timing diagrams recorded with the 16-channel
 configuration (`fifo_system_*`, `top_port_*`, [waveforms.md](waveforms.md)).
@@ -271,7 +293,7 @@ below say *hasil simulasi*.
 
 **Extra figure lines**, to type under *Uraian Singkat Gambar* after Gambar 5:
 
-> Gambar 6, adalah lapisan polisilikon dari [JUDUL]: gerbang transistor seluruh sel standar.
+> Gambar 6, adalah lapisan polisilikon dari [JUDUL]: gerbang transistor seluruh sel standar dan sel pad I/O.
 >
 > Gambar 7, adalah lapisan local interconnect (li1) dari [JUDUL]: penghubung lokal di dalam sel dan antarsel yang berdekatan.
 >
@@ -281,25 +303,29 @@ below say *hasil simulasi*.
 >
 > Gambar 10, adalah lapisan logam 3 (met3) dari [JUDUL]: jalur sinyal.
 >
-> Gambar 11, adalah lapisan logam 4 (met4) dari [JUDUL]: sebagian besar jaringan catu daya.
+> Gambar 11, adalah lapisan logam 4 (met4) dari [JUDUL]: jalur sinyal inti dan jaringan catu daya.
 >
-> Gambar 12, adalah lapisan logam 5 (met5) dari [JUDUL]: terutama jaringan catu daya.
+> Gambar 12, adalah lapisan logam 5 (met5) dari [JUDUL]: jaringan catu daya tingkat chip dan pad bond ring I/O.
 >
-> Gambar 13, adalah lapisan peranti dari [JUDUL]: sumur (well), difusi, polisilikon, dan implan; transistor seluruh sel yang ditempatkan.
+> Gambar 13, adalah lapisan peranti dari [JUDUL]: sumur (well), difusi, polisilikon, dan implan; transistor seluruh sel inti dan ring I/O.
 >
-> Gambar 14, adalah perbesaran 25 µm × 25 µm di pusat die dari [JUDUL], semua lapisan: sel individual dan perutean di antaranya.
+> Gambar 14, adalah perbesaran 25 µm × 25 µm di pusat die dari [JUDUL], semua lapisan: sel standar individual dan perutean di antaranya.
 >
 > Gambar 15, adalah perbesaran yang sama dengan Gambar 14, hanya lapisan peranti dan li1.
 >
-> Gambar 16, adalah diagram pewaktuan hasil simulasi penerima TDM8 (tdm8_rx) dengan pola uji tiga frame: keluaran 192 bit dari acuan VHDL, RTL, dan netlist hasil routing menangkap nilai yang sama.
+> Gambar 16, adalah perbesaran 420 µm × 420 µm di sudut kiri bawah die dari [JUDUL], semua lapisan: sel pojok, bus ring, pad, cincin catu inti, strap catu pad, dan tepi inti.
 >
-> Gambar 17, adalah perbesaran batas frame pada Gambar 16: LRCLK naik pada 21.036,7 ns dan latch keluaran 192 bit diperbarui pada 21.097,8 ns.
+> Gambar 17, adalah perbesaran yang sama dengan Gambar 16, hanya lapisan peranti dan li1.
 >
-> Gambar 18, adalah diagram pewaktuan hasil simulasi FIFO dua-clock (uji unit berkedalaman 8 agar terbaca; chip memakai kedalaman 1.024): FIFO diisi hingga penuh lalu dikosongkan hingga kosong.
+> Gambar 18, adalah diagram pewaktuan hasil simulasi penerima TDM8 (tdm8_rx) dengan pola uji tiga frame: keluaran 192 bit dari acuan VHDL, RTL, dan netlist hasil routing menangkap nilai yang sama.
 >
-> Gambar 19, adalah perbesaran pengisian FIFO: satu bit pointer berkode Gray berubah pada tiap penulisan, dan sinyal penuh (wrfull) naik ketika FIFO penuh.
+> Gambar 19, adalah perbesaran batas frame pada Gambar 18: LRCLK naik pada 21.036,7 ns dan latch keluaran 192 bit diperbarui pada 21.097,8 ns.
 >
-> Gambar 20, adalah perbesaran pengosongan FIFO: keluaran data terdaftar satu clock baca setelah permintaan baca, dan sinyal kosong (rdempty) naik ketika FIFO kosong.
+> Gambar 20, adalah diagram pewaktuan hasil simulasi FIFO dua-clock (uji unit berkedalaman 8 agar terbaca; chip memakai kedalaman 1.024): FIFO diisi hingga penuh lalu dikosongkan hingga kosong.
+>
+> Gambar 21, adalah perbesaran pengisian FIFO: satu bit pointer berkode Gray berubah pada tiap penulisan, dan sinyal penuh (wrfull) naik ketika FIFO penuh.
+>
+> Gambar 22, adalah perbesaran pengosongan FIFO: keluaran data terdaftar satu clock baca setelah permintaan baca, dan sinyal kosong (rdempty) naik ketika FIFO kosong.
 
 ### 3. `Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc`
 
@@ -314,6 +340,11 @@ below say *hasil simulasi*.
 Who to list is the owner's call. The law's *Pendesain* is "seorang atau
 beberapa orang yang menghasilkan Desain Tata Letak Sirkuit Terpadu"
 (UU 32/2000, Pasal 1).
+
+With `chip8` the template's *milik saya/kami dan merupakan hasil karya
+mandiri* has to be read with the uraian, whose third paragraph limits the claim
+to the core and its placement in the ring. The template's wording is not
+changed; if the consultant wants more said, it goes in the uraian.
 
 ### 4. `Surat Pernyataan Pengalihan Hak Atas Desain Tata Letak Sirkuit Terpadu.doc`
 
@@ -354,22 +385,28 @@ documents.
 identical everywhere, and all five figures and every number come from the
 same run.
 
-### If `full12` is filed
+### If another run is filed
 
-| Item | `full14` (text above) | `full12` |
-| --- | --- | --- |
-| Setup / hold slack | +4,68 ns / +0,14 ns | +5,97 ns / +0,16 ns |
-| Power: total, internal, switching | 32,4 / 23,5 / 8,9 mW | 32,6 / 23,7 / 8,9 mW |
-| Standard-cell area | 0,769 mm² | 0,768 mm² |
-| Cells; timing-repair buffers; clock tree; antenna diodes | 91.373; 19.364; 3.456; 8.349 | 91.257; 19.263; 3.461; 8.329 |
-| Routed wire | 3,35 m | 3,30 m |
-| End of the third paragraph | *…dan pin masukan/keluaran dikelompokkan menurut fungsinya pada tepi die.* | *…dan setiap pin masukan/keluaran ditempatkan di tepi die di dekat blok yang terhubung dengannya.* |
-| Gambar 1-2 | `filing_full14_die_all.png`, `filing_full14_floorplan.png` | `filing_full12_die_all.png`, `filing_full12_floorplan.png` |
-| Gambar 3-5 | `datasheet/filing_full14_*.png` | `~/tools/wave-venv/bin/python tb/filing_diagrams_ds.py notes/figures/datasheet full12` writes `datasheet/filing_full12_*.png`. The cells in figures 4-5 have the same instance names and types in both routed netlists (checked 2026-11-09), so only the run named in the notes changes |
+The text above is `chip8`'s. For the bare core, `full14` (the earlier version,
+a snapshot of which is in `filing_templates/filled/full14/`) or `full12`:
 
-Everything else is the same in both: the die size, technology, clocks,
-layers, 11.978 flip-flops, 37 ports, DRC/LVS/antenna 0, and the figure
-lines.
+| Item | `chip8` (text above) | `full14` | `full12` |
+| --- | --- | --- | --- |
+| Die | 1.870 × 1.880 µm, 3,516 mm²; core 1.243,2 × 1.254,0 µm, 1,559 mm² | 1.243,2 × 1.254,0 µm, 1,559 mm² | as `full14` |
+| Setup / hold slack | +3,705 / +1,249 ns (chip, nine corners); core +4,66 / +0,19 ns | +4,68 / +0,14 ns | +5,97 / +0,16 ns |
+| Power: total, internal, switching | 32,4 / 23,5 / 8,9 mW (core; pads not modelled) | 32,4 / 23,5 / 8,9 mW | 32,6 / 23,7 / 8,9 mW |
+| Standard-cell area | 0,776 mm² (core) | 0,769 mm² | 0,768 mm² |
+| Cells; timing-repair buffers; clock tree; antenna diodes | 91.721; 20.193; 3.456; 7.868 (core) | 91.373; 19.364; 3.456; 8.349 | 91.257; 19.263; 3.461; 8.329 |
+| Routed wire | 3,35 m (core) | 3,35 m | 3,30 m |
+| Routing layers | li1, met1-met4 (met5: chip grid, bond pads) | li1, met1-met5 | as `full14` |
+| Pads | 41 (29 signal, 12 supply), 4 corners | none | none |
+| Third paragraph | the SkyWater cells and ring, claim = core and its placement in the ring | *…dan pin masukan/keluaran dikelompokkan menurut fungsinya pada tepi die.* | *…dan setiap pin masukan/keluaran ditempatkan di tepi die di dekat blok yang terhubung dengannya.* |
+| Gambar 1-2 | `padring_chip8_die_all.png`, `padring_chip8_floorplan_filing.png` | `filing_full14_die_all.png`, `filing_full14_floorplan.png` | `filing_full12_die_all.png`, `filing_full12_floorplan.png` |
+| Gambar 3-5 | `datasheet/filing_core17_*.png` | `datasheet/filing_full14_*.png` | `~/tools/wave-venv/bin/python tb/filing_diagrams_ds.py notes/figures/datasheet full12` writes `datasheet/filing_full12_*.png` |
+| Gambar 6-17 | `padring_chip8_*.png` | `filing_full14_*.png`, and only the 25 µm zoom (no corner zoom): 6-15 | `filing_full12_*.png`, as `full14` |
+
+Everything else is the same in all three: technology, clocks, 11.978
+flip-flops, 37 core ports, the function paragraphs, the simulation figures.
 
 ## Archive
 

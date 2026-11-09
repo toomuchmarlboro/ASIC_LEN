@@ -58,7 +58,7 @@ for these slews, passes in every corner: setup +5.97 ns, hold +0.16 ns. Like
 the `full8` warnings, these limit how a fabricated part would behave at the
 edges; this layout is for registration and is not fabricated.
 
-## The pad-ring chip, run `chip8` (not filed)
+## The pad-ring chip, run `chip8` (the filed layout)
 
 The 24-channel core (`core17`) inside an I/O ring of SkyWater's pad cells
 ([padring.md](padring.md)). Steps in `chip/runs/chip6/` (to parasitic

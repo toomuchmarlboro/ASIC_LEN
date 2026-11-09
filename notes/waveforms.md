@@ -93,12 +93,14 @@ The same set from `full14` (`filing_full14_*.png`, 12 files, same recipe with
 per edge. The candidate to replace `full12` in the filing ([filing.md](filing.md)).
 
 The pad-ring chip, run `chip8` (`chip/runs/chip8/final/gds/chip_top.gds`,
-sha256 `8949b5ed53763930…`), [padring.md](padring.md). Not for filing.
+sha256 `8949b5ed53763930…`), [padring.md](padring.md). The filed layout from 2026-11-09 ([filing.md](filing.md)).
 
 | Figure | What it shows |
 | --- | --- |
 | `padring_chip8_floorplan.png` | the plan: every I/O cell where it is placed, coloured by kind and named by its chip pin, the core with its block fences (`tb/padring_plot.py <out.png> runs/core17/24-uatr-createfences/fences.json`) |
+| `padring_chip8_floorplan_filing.png` | the same plot with a neutral title (no project name), for the filing |
 | `padring_chip8_die_all.png`, `_die_{poly,li1,met1,…,met5}.png`, `_die_cells.png` | whole die, 1870 x 1880 µm, as the `filing_*` set |
+| `padring_chip8_corezoom_all.png`, `_corezoom_cells.png` | 25 µm at the die centre inside the core, as `filing_*_zoom_*` (`render_filing.py`, defaults): standard cells and their wiring |
 | `padring_chip8_zoom_all.png`, `_zoom_cells.png` | 420 µm at the bottom-left corner (`ZOOM_UM=420 ZX_UM=260 ZY_UM=260`): corner cell, ring buses, pads, core ring and pad straps, the core's edge |
 
 The render script names its files `filing_<TAG>_*`; these were renamed to

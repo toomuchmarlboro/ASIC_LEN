@@ -204,7 +204,7 @@ From `runs/full14/final/metrics.json`; record in [runs.md](runs.md).
 It supersedes `full13` (same pin order; hold +0.003 ns, and `bclk_out`'s
 output buffer pulled into a fence over 1 mm from its pin).
 
-## Chip with an I/O ring — run `chip8`, core `core17` (not filed)
+## Chip with an I/O ring — run `chip8`, core `core17` (the filed layout, 2026-11-09)
 
 The 24-channel core in an I/O ring of SkyWater's pad cells
 ([padring.md](padring.md)). The core, `core17`, is `full14` with the power

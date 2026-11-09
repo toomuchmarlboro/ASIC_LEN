@@ -1,10 +1,13 @@
 # padring — the chip with an I/O ring of the PDK's pad cells
 
-**Status (2026-11-08): built and signed off as run `chip8`** (results below).
-A separate variant: the filed layout is the bare core, and a padded layout
-is filed only if the owner decides so after checking with the IP
-consultant. Decision, approval and the conflict with CLAUDE.md rule 2:
-[decisions.md](decisions.md), 2026-11-07.
+**Status (2026-11-09): this is the filed layout.** Built and signed off as
+run `chip8` on 2026-11-08 (results below), and chosen for filing by the owner on
+2026-11-09; until then a separate variant, the bare core `full12`/`full14`
+being the filing. The ring is SkyWater's and Efabless's layout, copied
+unchanged, so the ownership claim covers the core and its placement in the
+ring, not the I/O cells ([filing.md](filing.md)). Decisions, approval and the
+conflict with CLAUDE.md rule 2: [decisions.md](decisions.md), 2026-11-07 and
+2026-11-09.
 
 ![chip8 floorplan](figures/padring_chip8_floorplan.png)
 

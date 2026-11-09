@@ -2,8 +2,9 @@
 
 The blank DJKI forms are in `filing_templates/` (added in `f037c4c`). This
 note says which ones this filing needs, what goes in each, where the content
-comes from, and what is still to be decided. Read 2026-10-29; nothing filled
-in yet. What the artifacts themselves are: [filing.md](filing.md). The text
+comes from, and what is still to be decided. Read 2026-10-29. Filled copies of
+the Uraian, the Gambar and the Kepemilikan's title are in
+`filing_templates/filled/` (2026-11-09). What the artifacts themselves are: [filing.md](filing.md). The text
 to type into each form, field by field: [filing.md](filing.md), *Filling in
 the DJKI documents*.
 
@@ -26,7 +27,8 @@ The template asks for, in order: the title (`JUDUL DESAIN TATA LETAK SIRKUIT
 TERPADU`); a paragraph "(title) adalah/merupakan …" on function, performance
 and specification; then one short line per figure ("Gambar 1, adalah desain
 tata letak dari …"). Its suggested specification list, with our source for
-each (numbers are `full12`; update if a later run is filed):
+each (numbers are `full12`'s, the first filing; `chip8`'s, the filed layout
+from 2026-11-09, are in [filing.md](filing.md), *Filling in the DJKI documents*):
 
 | Template item | Value | Source |
 | --- | --- | --- |
@@ -47,11 +49,11 @@ hardware vs. simulation, are in [filing.md](filing.md), "The uraian".
 
 | Template figure | Status | Candidate |
 | --- | --- | --- |
-| 1. Desain tata letak (layout), mandatory | have | `figures/filing_full12_die_all.png`; per-layer and zoom plots as extra pages if wanted |
-| 2. Floorplan | have | `figures/filing_full12_floorplan.png` (fences, pins) |
-| 3. Diagram blok (block/module level) | have | `figures/datasheet/filing_full14_block.png`: blocks, clock domains, every chip pin |
-| 4. Desain logika (gate level) | have | `figures/datasheet/filing_full14_logic.png`: one `tdm8_rx` output bit, cell types and instance names from the routed netlist |
-| 5. Diagram skematik (circuit level) | have; include (owner, 2026-11-08) | `figures/datasheet/filing_full14_schematic.png`: transistor circuits of `and2b_2` and `mux2_1` from figure 4. They are SkyWater's cell circuits (Apache-2.0), and the figure says so |
+| 1. Desain tata letak (layout), mandatory | have | `figures/padring_chip8_die_all.png` (`chip8`, filed 2026-11-09); per-layer and zoom plots are Gambar 6-17 |
+| 2. Floorplan | have | `figures/padring_chip8_floorplan_filing.png` (I/O ring with named pads, core with its block fences) |
+| 3. Diagram blok (block/module level) | have | `figures/datasheet/filing_core17_block.png`: blocks, clock domains, every core pin |
+| 4. Desain logika (gate level) | have | `figures/datasheet/filing_core17_logic.png`: one `tdm8_rx` output bit, cell types and instance names from the routed netlist |
+| 5. Diagram skematik (circuit level) | have; include (owner, 2026-11-08) | `figures/datasheet/filing_core17_schematic.png`: transistor circuits of `and2b_2` and `mux2_1` from figure 4. They are SkyWater's cell circuits (Apache-2.0), and the figure says so |
 
 Beyond the template's five, `filing.md` lists extra figures 6-20 (each
 layer, the 25 µm zoom, five timing diagrams) that back *Jumlah Layer* and
@@ -71,9 +73,9 @@ company or institution, its address, and who signs for it.
 3. Commercial exploitation: confirm the layout counts as not yet exploited.
 4. Frekuensi maksimum: operating clocks only, or STA-derived.
 5. Figure 5: decided, included (owner, 2026-11-08).
-6. Which run is filed: `full12` now; the pin-order run (planned, not started)
-   or a pad-ring variant (later, see [decisions.md](decisions.md) once
-   decided) would change figures 1-2 and the layout size.
+6. Which run is filed: decided, `chip8` (owner, 2026-11-09), the core in the
+   pad ring; see [decisions.md](decisions.md). Still open: the IP consultant's
+   view on the ownership wording, since the ring is SkyWater's layout.
 
 ## Reading the templates
 

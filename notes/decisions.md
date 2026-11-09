@@ -437,3 +437,34 @@ and the cells are copied unchanged) or dropping the 3.3 V supply pads.
   the ADAU1978 data sheet ("Figures must look like datasheet in style, do
   not scrap the old ones though"): `figures/datasheet/`. The earlier
   versions stay ([waveforms.md](waveforms.md)).
+
+## 2026-11-09 — File `chip8`, the chip with the I/O ring
+
+**Decision: owner** ("pindah chip8", after "i think we should use chip8" and
+"why not use chip8 with pad rings?"). The filing moves from the bare core
+(`full12`, then the candidate `full14`) to `chip8`: the core `core17` inside
+the ring of SkyWater's pad cells ([padring.md](padring.md)). The 2026-11-07
+entry kept it a separate variant until the owner, after checking with the IP
+consultant, decided otherwise. The owner has decided; whether the consultant
+has been asked is not recorded here.
+
+- **Conflict with CLAUDE.md rule 2 stays, as an exception.** The ring (29
+  signal pads, 12 supply pads, 4 corners, fillers) is SkyWater's and
+  Efabless's layout, copied unchanged. The uraian's third paragraph says the
+  standard cells and the I/O cells are SkyWater's and claims the core and its
+  placement in the ring ([filing.md](filing.md)). The ownership statement's
+  template wording is not changed. **Open: the IP consultant's view on that
+  wording.** The rule in CLAUDE.md is not edited; this entry is the
+  exception, as for the pad-ring variant itself.
+- **The 8 Magic `nwell.4` errors stay waived** (W1, 2026-11-08): they are in
+  SkyWater's 3.3 V pad abstracts, and the uraian's *Kinerja* says so.
+- **What changes in the filing:** the die (1 870 × 1 880 µm), figures 1-2
+  (`padring_chip8_die_all.png`, `padring_chip8_floorplan_filing.png`), figures 3-5
+  drawn for the core `core17` (figure 3 has a note on the ring), the numbers
+  in the uraian, and the pad ring named as SkyWater's. The layer plots,
+  zooms and five simulation timing diagrams are Gambar 6-22. The text is in
+  [filing.md](filing.md); the filled Word copies in `filing_templates/filled/`,
+  with the `full14` version kept in `filing_templates/filled/full14/`.
+- **Not changed:** the design, `core17`'s routed netlist and the pin order.
+  The 24-channel design is still simulation-only on hardware, and the uraian
+  says so.
