@@ -4,7 +4,8 @@ The blank DJKI forms are in `filing_templates/` (added in `f037c4c`). This
 note says which ones this filing needs, what goes in each, where the content
 comes from, and what is still to be decided. Read 2026-10-29. Filled copies of
 the Uraian, the Gambar and the Kepemilikan's title are in
-`filing_templates/filled/` (2026-11-09). What the artifacts themselves are: [filing.md](filing.md). The text
+`filing_templates/filled/` (2026-11-09); the Pengalihan, the commercial-exploitation
+statement and the two licence-recording forms have only the title in their copies. What the artifacts themselves are: [filing.md](filing.md). The text
 to type into each form, field by field: [filing.md](filing.md), *Filling in
 the DJKI documents*.
 

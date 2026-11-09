@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Fill the DJKI templates with the text of notes/filing.md ("Filling in the DJKI
-documents"): the title, the Uraian, the Gambar pictures (figures 1-5 in the
+documents"): the title, the Uraian (with each figure's picture under its line), the Gambar pictures (figures 1-5 in the
 template's own slots, then the extra figures after them) and the title in the
-ownership statement. Only text and pictures are put in; the templates'
+ownership statement; the forms that need nothing else (Pengalihan, the commercial-
+exploitation statement, the two licence-recording forms) get the title only. Only text and pictures are put in; the templates'
 paragraphs, fonts, spacing and page set-up are left as they are.
 
   python tb/fill_filing_forms.py <docx_dir> <out_dir> [tag]
@@ -13,7 +14,9 @@ LibreOffice (a nix-portable one works, see notes/filing.md):
   soffice --headless --convert-to docx --outdir <docx_dir> \
       "filing_templates/Template Uraian DTLST.doc" \
       "filing_templates/Template Gambar DTLST.doc" \
-      "filing_templates/Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc"
+      "filing_templates/Surat Pernyataan Kepemilikan Desain Tata Letak Sirkuit Terpadu.doc" \\
+      "filing_templates/Surat Pernyataan Pengalihan Hak Atas Desain Tata Letak Sirkuit Terpadu.doc" \\
+      "filing_templates/Surat Keterangan Telah Dieksploitasi Secara Komersial Desain Tata Letak Sirkuit Terpadu.doc"
 
 tag names the filed run (default chip8; full14 also known) and picks figures 1-5.
 The text and the extra figures 6-22 come from notes/filing.md and are chip8's; for
@@ -134,7 +137,31 @@ def clone_after(par, text):
 
 # ---- Uraian -----------------------------------------------------------------
 
-def fill_uraian(src, dst, title, paras, specs, figs, extra_lines):
+URAIAN_MAX_W = 5_040_000            # the pictures in the uraian: at most 14.0 cm wide
+URAIAN_MAX_H = 5_580_000            # and 15.5 cm tall
+
+
+def add_picture_after(par, pic):
+    """A picture paragraph right after par, centred, single-spaced (the template's
+    lines are 1.5-spaced, which would pad the picture)."""
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.shared import Emu, Pt
+    w, h = png_size(pic)
+    width = min(URAIAN_MAX_W, round(URAIAN_MAX_H * w / h))
+    new = copy.deepcopy(par._p)
+    par._p.addnext(new)
+    p = Paragraph(new, par._parent)
+    for r in list(p.runs):
+        r._r.getparent().remove(r._r)
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pf = p.paragraph_format
+    pf.keep_with_next = False
+    pf.line_spacing = 1.0
+    pf.space_before, pf.space_after = Pt(6), Pt(12)
+    p.add_run().add_picture(str(pic), width=Emu(width), height=Emu(round(width * h / w)))
+
+
+def fill_uraian(src, dst, title, paras, specs, figs, extra_lines, pics):
     d = docx.Document(str(src))
     P = d.paragraphs
     p_title, p_desc = P[2], P[5]
@@ -181,8 +208,14 @@ def fill_uraian(src, dst, title, paras, specs, figs, extra_lines):
     gl[1].runs[0].text = figs[1]
     gl[2].runs[0].text = figs[2]
     nxt = gl[2]
+    fig_pars = list(gl)
     for t in figs[3:] + extra_lines:
         nxt = clone_after(nxt, t)
+        fig_pars.append(nxt)
+    # each figure's picture under its line, so the description can be read with it
+    assert len(fig_pars) == len(pics), (len(fig_pars), len(pics))
+    for par, pic in zip(fig_pars, pics):
+        add_picture_after(par, pic)
 
     left = [p.text for p in d.paragraphs if "...." in p.text]
     assert not left, left
@@ -277,6 +310,38 @@ def fill_kepemilikan(src, dst, title):
     d.save(str(dst))
 
 
+# The forms that need nothing but the title. (file, placeholder, is it in filing_templates/ already as .docx)
+TITLE_ONLY = [
+    ("Surat Pernyataan Pengalihan Hak Atas Desain Tata Letak Sirkuit Terpadu",
+     "JUDUL DESAIN TATA LETAK SIRKUIT TERPADU", False),
+    ("Surat Keterangan Telah Dieksploitasi Secara Komersial Desain Tata Letak Sirkuit Terpadu",
+     "JUDUL DESAIN TATA LETAK SIRKUIT TERPADU", False),
+    ("Formulir Permohonan Pencatatan Perjanjian Lisensi DTLST", "(Judul DTLST)", True),
+    ("Formulir Permohonan Pencatatan Perjanjian Sub Lisensi DTLST", "(Judul DTLST)", True),
+]
+
+
+def fill_title_only(src, dst, title, placeholder):
+    """The title in place of its placeholder, wherever the form has it (body or table
+    cells; a merged cell is the same paragraph twice, so each is done once)."""
+    d = docx.Document(str(src))
+    pars = list(d.paragraphs)
+    for t in d.tables:
+        for row in t.rows:
+            for cell in row.cells:
+                pars += cell.paragraphs
+    seen, n = set(), 0
+    for p in pars:
+        if id(p._p) in seen:
+            continue
+        seen.add(id(p._p))
+        if placeholder in p.text:
+            replace_in_paragraph(p, placeholder, title)
+            n += 1
+    assert n, (src, placeholder)
+    d.save(str(dst))
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -299,10 +364,14 @@ def main():
     for p in pics:
         assert p.is_file(), p
 
-    fill_uraian(srcdir / f"{URAIAN}.docx", outdir / f"{URAIAN}.docx", title, paras, specs, figs, extra_lines)
+    fill_uraian(srcdir / f"{URAIAN}.docx", outdir / f"{URAIAN}.docx", title, paras, specs, figs,
+                extra_lines, pics + [p for _, p in extras])
     fill_gambar(srcdir / f"{GAMBAR}.docx", outdir / f"{GAMBAR}.docx", pics)
     add_extra_figures(outdir / f"{GAMBAR}.docx", extras)
     fill_kepemilikan(srcdir / f"{KEPEMILIKAN}.docx", outdir / f"{KEPEMILIKAN}.docx", title)
+    for name, ph, is_docx in TITLE_ONLY:
+        src = (ROOT / "filing_templates" if is_docx else srcdir) / f"{name}.docx"
+        fill_title_only(src, outdir / f"{name}.docx", title, ph)
     print("title:", title)
     print("written to", outdir)
 

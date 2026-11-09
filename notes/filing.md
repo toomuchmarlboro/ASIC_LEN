@@ -124,8 +124,9 @@ point. The numbers are **`chip8`**'s; if `full14` or `full12` is filed, change
 the values listed under [If another run is filed](#if-another-run-is-filed).
 
 **Filled copies are in `filing_templates/filled/`** (Uraian, Gambar and the
-Kepemilikan with its title; `.docx`, converted from the `.doc` templates with
-LibreOffice), made by `tb/fill_filing_forms.py`, which takes the text from
+Kepemilikan with its title, and the title only in the Pengalihan, the
+commercial-exploitation statement and the two licence-recording forms;
+`.docx`, converted from the `.doc` templates with LibreOffice), made by `tb/fill_filing_forms.py`, which takes the text from
 this section. The owner's instruction (2026-11-09) is to fill and not change
 the formatting, so the templates' own text, fonts and styles are kept: the red
 hint lines and the empty bullet stay, the values are typed into the template's
@@ -179,8 +180,11 @@ The filled copy keeps every heading, hint line and list item of the
 template. The title goes in capitals under *Uraian* (replacing the
 placeholder) and into the first sentence; the four paragraphs below replace
 the dotted line; each specification is typed after its template label; the
-figure lines replace the dotted ones, with lines 4 and 5 added in the same
-format. If filling by hand, do the same.
+figure lines replace the dotted ones, with lines 6 onward added in the same
+format; and under each figure line the picture of that figure, centred,
+single-spaced, at most 14 × 15.5 cm (the owner asked for pictures in the
+uraian, 2026-11-09; the Gambar has them full size). If filling by hand, do
+the same.
 
 **Under *Uraian Desain Tata Letak Sirkuit Terpadu*:**
 
@@ -362,12 +366,25 @@ Only if the applicant is an institution or company and not the designers
 | *UNTUK DAN ATAS NAMA, NAMA PERUSAHAAN/LEMBAGA* | the institution's name. The representative signs with its stamp (*cap*); their name goes under *Nama Jelas* |
 | *\*catatan …* | delete |
 
-### 5. `Surat Keterangan Telah Dieksploitasi Secara Komersial ….doc`: not filed
+### 5. `Surat Keterangan Telah Dieksploitasi Secara Komersial ….doc`: not to be submitted
 
 It declares the date the layout was first exploited commercially. This
 layout has not been fabricated, sold or licensed, so there is no such date
-and the form is left out. Confirm with DJKI or the consultant (open
-decision 3 in [djki_forms.md](djki_forms.md)).
+and the form is not submitted. Confirm with DJKI or the consultant (open
+decision 3 in [djki_forms.md](djki_forms.md)). The copy in `filled/` has the
+title and nothing else: the applicant, the date and the signature stay empty
+on purpose, and the form must not be completed unless the date exists.
+
+### 5a. The licence forms: not for this filing
+
+`Formulir Permohonan Pencatatan Perjanjian Lisensi DTLST.docx` and the
+*Sub Lisensi* one record a licence agreement that exists; so does `Surat
+Pernyataan Pencatatan Perjanjian Lisensi Kekayaan Intelektual.doc`. There is
+none, so none is submitted. The first two have the title in *Objek Lisensi*
+in their `filled/` copies; every other field (parties, protection period,
+ID number, dates, nature and area of the licence) is empty because it
+depends on an agreement. The *Surat Pernyataan* has no title field and was
+not copied.
 
 ### 6. The online application
 
