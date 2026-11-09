@@ -8,7 +8,7 @@ tb_tdm8_rx_gate.sdata        sdata
 tb_tdm8_rx_gate.u_rtl.lrclk_d   lrclk_d
 tb_tdm8_rx_gate.u_rtl.lrclk_d2  lrclk_d2
 tb_tdm8_rx_gate.u_rtl.sdata_f   sdata_f
--- 192-bit output, four implementations
+-- 192-bit output: VHDL reference, RTL, post-route netlist
 tb_tdm8_rx_gate.ch_ref       ch_data_out(VHDL)
 tb_tdm8_rx_gate.ch_rtl       ch_data_out(RTL)
 tb_tdm8_rx_gate.ch_gate      ch_data_out(gate)

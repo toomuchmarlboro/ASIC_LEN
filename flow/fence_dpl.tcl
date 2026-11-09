@@ -45,11 +45,24 @@ proc uatr_assign_ungrouped {} {
     }
     if { !$any } { return }
 
+    # Cells on a net with a top-level pin (the resizer's input and output
+    # port buffers) stay out of every fence, next to their pin where the
+    # resizer put them. Fenced, an output buffer was pulled into its
+    # driver's fence, over 1 mm from the pin it drives (bclk_out, run
+    # chip5: 3 ns slew at the pin).
     set todo {}
+    set ports 0
     foreach inst [$block getInsts] {
         if { [$inst getGroup] ne "NULL" } { continue }
         if { [[$inst getMaster] getType] ne "CORE" } { continue }
         if { [$inst getPlacementStatus] in {FIXED COVER LOCKED} } { continue }
+        set on_port 0
+        foreach it [$inst getITerms] {
+            set net [$it getNet]
+            if { $net eq "NULL" || [$net getSigType] in {POWER GROUND} } { continue }
+            if { [llength [$net getBTerms]] > 0 } { set on_port 1 }
+        }
+        if { $on_port } { incr ports; continue }
         lappend todo $inst
     }
     set total [llength $todo]
@@ -98,7 +111,7 @@ proc uatr_assign_ungrouped {} {
     foreach inst $todo {
         if { $glue ne "NULL" } { $glue addInst $inst }
     }
-    puts "\[INFO UATR\] fenced $total new cells, [llength $todo] of them by default into glue"
+    puts "\[INFO UATR\] fenced $total new cells, [llength $todo] of them by default into glue; $ports port cells left unfenced"
 }
 
 uatr_assign_ungrouped

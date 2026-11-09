@@ -57,3 +57,44 @@ the count, because it runs before the diodes go in. Timing, which accounts
 for these slews, passes in every corner: setup +5.97 ns, hold +0.16 ns. Like
 the `full8` warnings, these limit how a fabricated part would behave at the
 edges; this layout is for registration and is not fabricated.
+
+## The pad-ring chip, run `chip8` (not filed)
+
+The 24-channel core (`core17`) inside an I/O ring of SkyWater's pad cells
+([padring.md](padring.md)). Steps in `chip/runs/chip6/` (to parasitic
+extraction) and `chip/runs/chip8/` (timing onward).
+
+| Check | Tool | Result |
+| --- | --- | --- |
+| Design rules, full GDSII (pads included) | KLayout, `sky130A_mr.drc`, front end and back end | **0** |
+| Design rules | Magic, pads as the PDK's abstract views (`UATR.MagicDRC`) | **8, waived** (W1 below): all 8 are on the I/O ring alone too; 0 of ours |
+| Routing rules | OpenROAD detailed router | **0** |
+| Stream-out consistency | KLayout XOR, Magic GDS against KLayout GDS | **0 differences** |
+| Layout vs schematic | Netgen, pads as black boxes | **0** errors: 697 devices, 1 049 nets, match uniquely |
+| Antenna | OpenROAD `check_antennas` | **0** |
+| Power grid (`vccd1`, `vssd1`) | OpenROAD `check_power_grid` on the finished grid (`UATR.PowerGridCheck`) | **0** |
+| Electrical rules | OpenSTA, 9 corners | max slew **0**, max cap **0**, max fanout **0** |
+
+The 8 Magic errors on the ring: `nwell.4` (an nwell must contain a
+metal-connected N+ tap) in the abstracts of the 3.3 V supply pads, which keep
+the nwell but not the taps; 1 or 2 per placed pad. The core itself is checked
+in its own run (`core17`: Magic 0, KLayout 0, LVS 0, XOR 0).
+
+**Waiver W1 (accepted by the owner, 2026-11-08): the 8 `nwell.4` errors.**
+
+| | |
+| --- | --- |
+| Rule | `nwell.4`: every nwell holds a metal-connected N+ tap |
+| Count | 8 in Magic's report of `chip8` (`magic__drc_error__count` 0 counts only the chip's errors the ring alone lacks; the raw count is `uatr__magic_drc__chip_count` 8) |
+| Where | inside the abstract views of the four 3.3 V supply pad types, `sky130_ef_io__{vddio,vssio,vdda,vssa}_hvc_clamped_pad`; 1 or 2 per placed pad |
+| Why it is not a defect | the abstracts keep the pads' nwell as a blockage but drop the taps that are in the full cell. SkyWater's LEF has the same nwell blockage (reading the pads from the LEF gives the same 8). KLayout's manufacturing deck finds no `nwell.4` error on the full GDSII, where the taps are present |
+| Why not fixed | the errors are inside SkyWater's cells, copied unchanged; clearing them means editing third-party cells or dropping the 3.3 V supply pads |
+| Ours | 0: the I/O ring alone, checked the same way, has the same 8 |
+
+Inside SkyWater's cells, Magic reports, with the cells as the PDK's full
+Magic views, 117 109 errors on the chip (`dev11`; 3 910 in one
+`gpiov2_pad_wrapped`, 34 in one `vddio_hvc_clamped_pad`), and with the cells
+re-read from SkyWater's GDS 1 293 459, most of them artefacts of reading
+transistors split across sub-cells. KLayout's manufacturing deck reports
+none. These are the PDK's cells as shipped, copied unchanged; they are not
+changed here.

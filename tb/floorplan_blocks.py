@@ -204,8 +204,10 @@ ax.set_yticks([])
 bar = 100.0 if W < 1500 else 200.0
 ax.plot([0.02 * W, 0.02 * W + bar], [0.015 * H] * 2, color="white", lw=2.5)
 ax.text(0.02 * W + bar / 2, 0.022 * H, "%d µm" % bar, color="white", fontsize=8, ha="center", va="bottom")
-ax.text(W, -0.012 * H - (0.06 * H if "B" in by_edge else 0), "die %.0f × %.0f µm" % (W, H),
-        fontsize=8, ha="right", va="top", color="#444444")
+# Die size beside the scale bar, inside the die: outside, it collided with
+# the names of pins at the bottom right corner.
+ax.text(0.02 * W + bar + 0.015 * W, 0.015 * H, "die %.0f × %.0f µm" % (W, H),
+        fontsize=8, ha="left", va="center", color="white")
 if TITLE:
     ax.set_title(TITLE, loc="left", fontsize=12, weight="bold", pad=34 + (60 if "T" in by_edge else 0))
 NOTE = ("Each dot is one placed logic cell (tap, fill, decap and diode cells omitted). Block from the "

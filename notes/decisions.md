@@ -329,7 +329,10 @@ the owner chose to fence every block. The filed layout becomes `full12`.
 - **Cost.** 67 % more routed wire, 12 % more cells (buffers and diodes), 5 %
   more power. Three flow settings changed to close signoff: hold-repair
   margins 0.25 / 0.2 ns, post-GRT design repair on, post-DRT antenna margin
-  50 %. More electrical-rule warnings ([drc.md](drc.md)). Timing margins came
+  50 %. (Correction 2026-11-08: the 0.2 ns routing-stage hold margin had no
+  effect, because OpenLane's post-routing hold repair is off unless
+  `RUN_POST_GRT_RESIZER_TIMING` is set; only the 0.25 ns placement-stage
+  margin acted. Found in `core15`, [runs.md](runs.md).) More electrical-rule warnings ([drc.md](drc.md)). Timing margins came
   out slightly better.
 - **Alternatives not taken.** Hardening the FIFO as a separate macro (would
   give one clean rectangle, leave the small blocks mixed); only redrawing the
@@ -337,3 +340,100 @@ the owner chose to fence every block. The filed layout becomes `full12`.
 
 Also from this request: the floorplan figure now names every pin at its place
 on the die edge.
+
+## 2026-11-07 — Pins in functional groups (`full13`); pad ring with the PDK's I/O cells
+
+**Pins (decision: owner).** The `full12` pins sat wherever the pin placer put
+them, nearest their blocks: 25 on the left, none on the right. `full13`
+fixes them by function, evenly spread per edge (`pin_order.cfg`): audio on
+top, Ethernet on the left, I2C and enables at the bottom, LEDs, reset and
+status on the right. Presentational, like the fences; pins far from their
+block cost some wire.
+
+**Pad ring (decision: owner).** Offered the PDK's `sky130_fd_io` /
+`sky130_ef_io` pad cells or self-drawn bond pads (metal only, no ESD), the
+owner chose the PDK cells. **This conflicts with CLAUDE.md rule 2** (no
+third-party layout in the output; the reason Caravel is excluded): the pads
+are SkyWater's and Efabless's layout. So the padded layout is built as a
+separate variant and is not filed unless the owner, after checking with the
+IP consultant, decides otherwise; the ownership declaration
+([djki_forms.md](djki_forms.md)) is written for the bare core. Plan:
+[padring.md](padring.md).
+
+**Approved (owner, same day):** "go pad ring now, i have approved, skywater
+is open-source go ahead". The pads are Apache-2.0, so using them is allowed.
+Still open for the IP consultant: the ownership declaration should claim the
+core and its placement in the ring, not the I/O cells. Built under `chip/`.
+
+Two consequences:
+- **The die size is set** for this variant (`DIE_AREA` in `chip/config.json`),
+  against the brief's "leave the floorplan automatic". A pad ring is fixed
+  geometry: the cells must tile each side exactly. The core inside it is
+  still sized automatically.
+- **The core is hardened again as `core14`**: the same design and pin order
+  as `full13`, with the power grid on met4 only and signal routing up to
+  met4 (`FP_PDN_MULTILAYER=false`, `RT_MAX_LAYER=met4`). The chip-level grid
+  needs met5 over the core to reach the core's power pins; `full13` uses met5
+  for its own grid.
+
+**How it came out (2026-11-08).** Built under `chip/` and signed off as run
+`chip5` ([padring.md](padring.md), [runs.md](runs.md)). Three choices made
+on the way, each a check method or a flow setting, none a design change:
+
+- **Hold in the met4-only core.** `core14` and `core15` failed hold by 0.025
+  and 0.044 ns after routing. OpenLane's post-routing hold repair
+  (`RUN_POST_GRT_RESIZER_TIMING`) is off by default, so the routing-stage
+  margin set since `full12` never acted. `core16` turns it on: hold +0.18 ns.
+  The brief's "relax the constraint" was not needed: the clock uncertainty
+  and SDC are unchanged.
+- **LVS sees the pads as black boxes**, so the chip netlist describes them
+  at their pins: each power pad's bond pad is its own chip pin and the ring
+  buses are their own nets. Joined, as they are inside SkyWater's cells,
+  LVS cannot see it and fails (75 errors, `dev7`).
+- **Magic DRC takes the pads as the PDK's abstract views.** From SkyWater's
+  GDS Magic reports 1.29 million errors that are reading artefacts; from the
+  PDK's full Magic views, 117 109 that are SkyWater's cells as shipped (none
+  of them in KLayout's manufacturing deck, which checks the whole GDSII).
+  Neither is about our layout. With abstracts, Magic checks everything we
+  drew, and the ring-only comparison shows ours is 0. Alternative not taken:
+  waiving the pad errors by count, which cannot tell ours from theirs.
+- **Every check runs in the flow** (`chip8`): XOR (two cells that are empty
+  in SkyWater's GDS let through), chip-level static timing (core timing
+  model, SkyWater's pad models, `chip/chip.sdc` with the libraries'
+  electrical limits), and Magic DRC counting only errors the I/O ring alone
+  does not have.
+- **Port buffers stay next to their pins** (`core17`, `full14`): the fence
+  hook had pulled `bclk_out`'s output buffer into its driver's fence, over
+  1 mm from its pin (slew 3 ns at the pad, `chip5`).
+- **The chip's output budget is 10 % of the period, not 20 %** (`chip8`).
+  The brief's "relax the constraint": the core's 20 % covers everything
+  outside the core, its output pad included; at chip level the pad is inside
+  the analysed path, so 20 % for the board counted it twice (`lrclk_out`,
+  −0.36 ns in `chip6`). Inputs keep 20 % (10 % made input hold fail,
+  `chip7_inputs10`).
+
+## 2026-11-08 — Accept the 8 Magic `nwell.4` errors of the pad-ring chip
+
+**Decision: owner** ("Accept the 8 nwell.4"). Magic reports 8 `nwell.4`
+errors on `chip8`, all inside the abstract views of SkyWater's four 3.3 V
+supply pad types, and the I/O ring alone has the same 8; KLayout's
+manufacturing deck finds none on the full GDSII. They are waived as W1 in
+[drc.md](drc.md). Alternatives not taken: editing SkyWater's cells (rule 2,
+and the cells are copied unchanged) or dropping the 3.3 V supply pads.
+
+## 2026-11-08 — Filing figures 3-5 drawn, data-sheet style; figure 5 included
+
+**Decision: owner**, on the figure style and on figure 5.
+
+- Figure 4 (gate level) is drawn from the design's own sky130 netlist.
+  Quartus's RTL and technology-map views were considered and not used: they
+  show the 16-channel FPGA build, with the vendor PLL and FIFO, not this
+  layout.
+- Figure 5 (transistor level) is included ("Id rather leave it in"). Its
+  circuits are those of SkyWater's `and2b_2` and `mux2_1` cells
+  (Apache-2.0); the figure's notes say so, as the ownership declaration
+  covers the layout, not the library's cells.
+- All filing figures and the timing diagrams follow data-sheet style, after
+  the ADAU1978 data sheet ("Figures must look like datasheet in style, do
+  not scrap the old ones though"): `figures/datasheet/`. The earlier
+  versions stay ([waveforms.md](waveforms.md)).

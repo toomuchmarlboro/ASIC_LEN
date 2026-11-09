@@ -503,3 +503,326 @@ buffers and diodes), 67 % more wire, setup margin +0.5 ns, hold +0.07 ns,
 power +5 %. 120 of 61 316 placed logic cells (0.2 %) lie outside their
 block's fence (`tb/floorplan_blocks.py`); most likely cells moved by the
 legalisations after the fences come off, not checked one by one.
+
+## pintest1 — 2026-11-07 — pins in functional groups, placement only
+
+`full12`'s configuration plus `FP_PIN_ORDER_CFG` (`pin_order.cfg`
+`cb4e7342702cd2a4…`) and `ERRORS_ON_UNMATCHED_IO` `both`; `config.json`
+`6cb4e5b4a6837a8f…`. Stopped after detailed placement (`--to
+OpenROAD.DetailedPlacement`) to check where the pins land.
+
+| | |
+| --- | --- |
+| Command | `olrun "cd <repo> && python3 flow/uatr_flow.py config.json pintest1 --to OpenROAD.DetailedPlacement"` |
+| Outcome | **as planned**: `Odb.CustomIOPlacement` put 7 pins on top, 13 left, 14 bottom, 5 right, evenly spread; fences as in `full12` |
+
+Its timing numbers are pre-clock-tree estimates and mean nothing.
+
+## full13 — 2026-11-07 — fenced, pins by function: passes signoff
+
+As `pintest1`, the whole flow. Same `src/*.v`, SDC and flow files as
+`full12` (hashes there). Why: [decisions.md](decisions.md), 2026-11-07.
+
+| | |
+| --- | --- |
+| Command | `setsid nohup ... olrun "cd <repo> && python3 flow/uatr_flow.py config.json full13"` |
+| Wall time | 68 min (with two other runs on the machine) |
+| Outcome | **Flow complete. DRC, LVS and antenna all pass** |
+| Antenna | 0 nets, 0 pins; 3 749 diode cells |
+| DRC | Magic 0, KLayout 0, router 0; XOR 0 |
+| LVS | 0 errors |
+| Timing | setup WNS +5.66 ns; hold WNS +0.003 ns (passes by 3 ps); no violations |
+| Area | die 1.559 mm², as `full12`; utilisation 50.7 % |
+| Cells | 91 478 (fill excluded) |
+| Power | 32.3 mW (typical corner, default activity) |
+| Wire | 3.34 m routed |
+| Design-rule warnings | max slew 5 193, max cap 151, max fanout 912: reported, not failing |
+| Gate level | `tb/run_top24.sh` tests 1-4 on `final/nl/top_system.nl.v`: all pass (`.sim/top24_full13.log`) |
+| GDSII | `runs/full13/final/gds/top_system.gds` sha256 `acf7460ad2656aee…` |
+
+Figures: `notes/figures/filing_full13_*.png` ([filing.md](filing.md)).
+137 of 61 445 logic cells (0.2 %) lie outside their fence, as in `full12`.
+Hold margin is thin: like `full12` it had only the placement-stage hold
+repair (see `core15`).
+
+## core14 — 2026-11-07 — core for the pad ring, met4 only: hold fails
+
+`full13` with `-c FP_PDN_MULTILAYER=false -c RT_MAX_LAYER=met4`: the power
+grid on met4 only and signal routing up to met4, so the chip level can run
+met5 over the core to reach its power pins ([padring.md](padring.md)).
+
+| | |
+| --- | --- |
+| Command | `... python3 flow/uatr_flow.py config.json core14 -c FP_PDN_MULTILAYER=false -c RT_MAX_LAYER=met4` |
+| Outcome | DRC 0 (Magic, KLayout, router), XOR 0, LVS 0, antenna 0; **hold fails**: 3 violations, WNS −0.025 ns (fast corner); setup +5.71 ns |
+| LEF | power pins on met4 only, as intended |
+
+Not used further.
+
+## core15 — 2026-11-08 — larger hold margins: hold still fails
+
+`core14` plus `-c PL_RESIZER_HOLD_SLACK_MARGIN=0.35 -c GRT_RESIZER_HOLD_SLACK_MARGIN=0.3`.
+
+| | |
+| --- | --- |
+| Outcome | DRC 0, XOR 0, LVS 0, antenna 0; **hold fails**: 1 violation, WNS −0.044 ns (`max_ff_n40C_1v95`, audio clock); setup +5.37 ns |
+
+The violating path: register `ch_data_b_int[151]` through a mux into another
+audio-clock register, capture
+clock on a leaf (`clknet_leaf_184`) with a long wire after detailed routing
+(0.219 pF, 0.18 ns wire delay, 0.44 ns slew): 0.3 ns of skew against the
+launch clock. Hold was +0.65 ns after the clock tree and +0.26 ns after
+global routing (estimates), −0.044 ns at signoff. **The routing-stage hold
+margin never acted**: OpenLane's post-routing hold repair
+(`OpenROAD.ResizerTimingPostGRT`) runs only with `RUN_POST_GRT_RESIZER_TIMING`,
+which is off by default. That was also true of `full12` and `full13`
+(correction in [fences.md](fences.md), [decisions.md](decisions.md)). The
+met4-only routing makes longer wires than `full12`/`full13`, so the drop
+after routing is larger. `chip1` used this core to test the chip level.
+
+## dev1-dev11 — 2026-11-07/08 — test runs of the pad-ring flow
+
+Chip-level runs of `chip/chip_flow.py` while it was being written, with
+`full12` as a stand-in core (its met5 power pins cannot reach the chip
+grid, so these say nothing about the core's power). Config: a copy of
+`chip/config.json` with absolute paths. Kept in `chip/runs/dev/` (copied from
+the session scratch directory, checked file by file), with their logs.
+
+| Run | Found | Fixed in |
+| --- | --- | --- |
+| `dev1` | `UATR.PlacePads` ran before the pad power pins were connected, so it could not find the supply nets | step moved after `Odb.SetPowerConnections` |
+| `dev2` | pdngen's `-connect_to_pads` joined only some power-pad tabs to the core ring | `chip/pad_power.py` (`UATR.PadPowerStraps`) |
+| `dev3` | odb silently refuses (returns None for) a wire box with an odd width in nm: 4 of 8 straps missing | trim 5 nm; error if refused |
+| `dev4` | placed, routed: router DRC 0, antenna 0; Magic stream-out stopped: SkyWater's `sky130_ef_io.gds` uses cells from `sky130_fd_io.gds`, listed after it | GDS files reordered |
+| `dev5` | Magic counts two quirks of SkyWater's own GDS as fatal: NODE records (8) and one unclosed boundary | those two messages, for `sky130_fd_io` cells only, are warnings |
+| `dev6` | KLayout stream-out stops on two cells that are empty in SkyWater's GDS, taking them for missing GDS | no KLayout stream-out or XOR at chip level |
+| `dev7` | KLayout DRC 0; **LVS 75 errors**: the netlist tied each bond pad to the ring bus it feeds inside the cell, which LVS (pads as black boxes) cannot see; **Magic DRC 1 293 459**, all in the pad band | netlist at the pins' level (per-pad power pins, `ring_*` nets); Magic DRC below |
+| `dev8` | **LVS 0** (circuits match uniquely) with the new netlist | |
+| `dev9` | Magic DRC on DEF/LEF (`MAGIC_DRC_USE_GDS` false): pads load as full Magic views; via artifacts from DEF | not used |
+| `dev10`, `dev11` | Magic DRC with the pads from the PDK's Magic views: 117 109 (against 1 293 459 from SkyWater's GDS); `dev10` stopped: sub-cells left unloaded | `expand` before reading the GDS |
+
+Magic DRC of single pad cells, from SkyWater's GDS against the PDK's Magic
+view: `gpiov2_pad_wrapped` 50 571 against 3 910, `vddio_hvc_clamped_pad`
+30 904 against 34, `vccd_lvc_clamped3_pad` 325 against 36. Read from the
+vendor GDS, Magic checks transistors split across sub-cells piece by piece.
+
+## chip1 — 2026-11-08 — the pad-ring chip on core15: passes, but core15 fails hold
+
+`chip/config.json` (core `runs/core15/final/`), `chip/chip_flow.py`.
+
+| | |
+| --- | --- |
+| Command | `setsid nohup ... olrun "cd <repo> && python3 chip/chip_flow.py chip/config.json chip1"` |
+| Wall time | 37 min |
+| Outcome | **Flow complete.** KLayout DRC 0 (full GDSII, `sky130A_mr.drc`, FEOL and BEOL); Magic DRC 8 with the pads as abstracts, all 8 also in the ring alone (`chip/check_pad_drc.sh`: ours 0); router DRC 0; **LVS 0** (697 devices, 1 049 nets, match uniquely); antenna 0; 0 critical disconnected pins |
+| Cells | 41 pads (29 signal, 12 supply), 4 corners, 254 filler slices, 1 tie slice, the core; 4 653 standard cells at chip level (382 ties, 5 inverters, 1 diode, taps, fill) |
+| Die | 1 870 × 1 880 µm = 3.516 mm² |
+| GDSII | `chip/runs/chip1/final/gds/chip_top.gds`, 178 MB, sha256 `30da5f57afd5b526…` |
+
+Power-grid violations reported 553: counted inside `OpenROAD.GeneratePDN`,
+before `UATR.PadPowerStraps` joins the pad tabs. Rerun on the finished grid
+(`pgtest`, the new `UATR.PowerGridCheck`): 0 for `vccd1` and `vssd1`. Not
+the final chip: `core15` fails hold.
+
+## core16 — 2026-11-08 — core for the pad ring: passes signoff
+
+`core15` plus `-c RUN_POST_GRT_RESIZER_TIMING=true`: OpenLane's hold repair
+after global routing (`OpenROAD.ResizerTimingPostGRT`, step 45) runs, with the
+0.3 ns routing-stage margin. Same `config.json` (`6cb4e5b4a6837a8f…`),
+`pin_order.cfg`, `src/*.v`, SDC and flow files as `full13`.
+
+| | |
+| --- | --- |
+| Command | `... python3 flow/uatr_flow.py config.json core16 -c FP_PDN_MULTILAYER=false -c RT_MAX_LAYER=met4 -c PL_RESIZER_HOLD_SLACK_MARGIN=0.35 -c GRT_RESIZER_HOLD_SLACK_MARGIN=0.3 -c RUN_POST_GRT_RESIZER_TIMING=true` |
+| Wall time | 67 min |
+| Outcome | **Flow complete. DRC, LVS, antenna and timing all pass** |
+| DRC | Magic 0, KLayout 0, router 0; XOR 0 |
+| LVS | 0 errors |
+| Antenna | 0 nets, 0 pins; 3 551 diode cells |
+| Timing | setup WNS +5.60 ns; hold WNS +0.184 ns (`max_ff_n40C_1v95`; +0.22 to +1.34 ns at the other corners); no violations |
+| Area | die 1.559 mm², as `full13`; utilisation 51.1 % |
+| Cells | 91 578 (fill excluded) |
+| Power | 32.4 mW (typical corner, default activity) |
+| Wire | 3.35 m routed |
+| Design-rule warnings | max slew 4 902, max cap 154, max fanout 896: reported, not failing |
+| LEF | power pins on met4 only |
+| Gate level | `tb/run_top24.sh` tests 1-4 on `final/nl/top_system.nl.v` (identical to the step-56 netlist simulated): all pass, same counts as on `src/*.v` (`.sim/top24_core16.log`) |
+| GDSII | `runs/core16/final/gds/top_system.gds` sha256 `254285820df0d9b3…` |
+
+## chip2 — 2026-11-08 — the pad-ring chip on core16: passes, superseded by chip5
+
+`chip/chip_flow.py` with `UATR.PowerGridCheck` added; core from `core16`.
+Launched with a copy of `chip/config.json` that took the core's views from
+`runs/core16`'s step folders before its `final/` existed (kept as
+`chip/runs/chip2/launch_config.json`); the four files are byte-identical to
+`runs/core16/final/` (`cmp`), which `chip/config.json` now names.
+Files (sha256): `chip_flow.py` `4b06ddbe5c42c062…`, `pads.py`
+`798ca174bda9f430…`, `place_pads.py` `c95c914fa78f15de…`, `pad_power.py`
+`c4e13e8a4d10caa2…`, `pdn_cfg.tcl` `34f07837e0d6b649…`, `check_power_grid.tcl`
+`ca3ce80b8406c8ec…`, `magic_drc.tcl` `e45f0a0502795c49…`, `chip_top.v`
+`e7df1574c792314c…`, `placement.json` `b8caf98286d93cf8…`.
+
+| | |
+| --- | --- |
+| Command | `setsid nohup ... olrun "cd <repo> && python3 chip/chip_flow.py chip/config.json chip2"` |
+| Wall time | 31 min |
+| Outcome | **Flow complete. Every check passes** |
+| DRC, full GDSII | KLayout `sky130A_mr.drc` (front end and back end): **0** |
+| DRC, our geometry | Magic with the pads as abstracts: 8, all also in the ring alone (`chip/check_pad_drc.sh`): **0 ours** |
+| Routing rules | **0** |
+| LVS | **0**: 697 devices, 1 049 nets, circuits match uniquely |
+| Antenna | **0** nets, 0 pins; 1 diode |
+| Power grid | **0** (`vccd1`, `vssd1`, finished grid) |
+| Disconnected pins | 130, none critical: on each of the 29 GPIO pads `IN_H` and the three analogue `PAD_A_*` pins, and `IN` on the 14 output-only pads, all unused by design |
+| Cells | 41 pads (29 signal, 12 supply), 4 corners, 254 filler slices, 1 tie slice, the core; 4 653 standard cells at chip level (ties, 5 inverters, taps, fill) |
+| Die | 1 870 × 1 880 µm = 3.516 mm² |
+| Chip-level wire | 38 mm |
+| GDSII | `chip/runs/chip2/final/gds/chip_top.gds`, 178 MB, sha256 `a99c1cdcbf362638…`; in git as `gds/chip_top_chip2.gds.gz` (36 MB) |
+
+Superseded by `chip5`: `chip2`'s Magic DRC metric still counted the 8
+errors of the pad abstracts (the comparison ran outside the flow), and it
+had no chip-level XOR or static timing.
+
+## statest1-3, xortest, xortest2 — 2026-11-08 — chip-level timing and XOR, tests
+
+On `chip2`'s routed layout (`--from` a `chip2` step state), to bring static
+timing and the XOR into the chip flow.
+
+| Run | Found | Fixed in |
+| --- | --- | --- |
+| `statest1` | OpenSTA rejects a library without measurement thresholds (`chip/pad_stubs.lib`) | thresholds added (50 %, 20/80 %) |
+| `statest2` | timing passes (setup +0.50 ns, hold +2.54 ns); 673 max-cap and 54 max-slew warnings from `top_system.sdc`'s design-wide 0.2 pF / 0.75 ns: the two analogue buses round the ring (4.5 pF, undriven), the pads' `PAD` pins, core-to-pad wires | `chip/chip.sdc`: the libraries' limits, not the core's |
+| `statest3` | max cap 0; max slew 1: `bclk_out`, 2.4-5.6 ns at the pad's `OUT` pin (SkyWater's limit 1.5 ns) | see `chip5` |
+| `xortest` | stream-out step returned the wrong path type | `openlane.common.Path` |
+| `xortest2` | XOR runs: 280 differences, all `via3`/`via4` where `UATR.PadPowerStraps` put a via array on top of pdngen's for tabs pdngen had already joined: Magic merges overlapping vias and redraws the cuts | tabs pdngen joined are left alone |
+
+## chip3 — 2026-11-08 — stopped
+
+The flow with chip-level timing, XOR, `chip/chip.sdc` and design repair, but
+the old strap step (double vias, `xortest2`). Stopped at Magic DRC once the
+cause was known.
+
+## chip4 — 2026-11-08 — crashed at the end of UATR.MagicDRC
+
+As `chip5`. Strap step: 3 tabs already joined by pdngen, 5 straps added;
+power grid 0. Timing, XOR as `chip5`. `UATR.MagicDRC` finished both Magic
+runs and the comparison, then called a logging method steps do not have
+(`self.info`); fixed to `openlane.logging.info`.
+
+## chip5 — 2026-11-08 — the pad-ring chip: passes signoff, the final variant
+
+`chip4` resumed at `UATR.MagicDRC` from its `51-checker-xor` state, with the
+logging call fixed:
+`olrun "cd <repo> && python3 chip/chip_flow.py chip/config.json chip5 --from UATR.MagicDRC --with-initial-state chip/runs/chip4/51-checker-xor/state_out.json"`.
+The layout, timing, XOR and everything before Magic DRC are `chip4`'s;
+`chip5/final/gds` is byte-identical to `chip4`'s Magic stream-out.
+
+Files (sha256): `chip_flow.py` `58a1c9db58856cb8…`, `pads.py`
+`0edd185896efba54…`, `place_pads.py` `c95c914fa78f15de…`, `pad_power.py`
+`f7fe8afb99ed30ef…`, `pdn_cfg.tcl` `34f07837e0d6b649…`,
+`check_power_grid.tcl` `ca3ce80b8406c8ec…`, `magic_drc.tcl`
+`e45f0a0502795c49…`, `pad_drc_check.py` `ee068471f0dcc6f3…`, `ring_only.py`
+`b2f0047242be4f19…`, `klayout_stream_out.py` `fab3023cf30339cf…`, `chip.sdc`
+`16e310287773bade…`, `pad_stubs.lib` `4ec018fae0a492c2…`, `config.json`
+`29e661641dcc32e1…`, `chip_top.v` `e7df1574c792314c…`, `placement.json`
+`b8caf98286d93cf8…`. Core: `runs/core16/final/`.
+
+| | |
+| --- | --- |
+| Outcome | **Flow complete. Every check passes** |
+| DRC, full GDSII | KLayout `sky130A_mr.drc`, front end and back end: **0** |
+| DRC, Magic | **0** (`magic__drc_error__count`): 8 on the chip with the pads as the PDK's abstract views, the same 8 on the I/O ring alone (the abstracts' nwell without taps) |
+| Routing rules | **0** |
+| XOR (Magic against KLayout GDSII) | **0** |
+| LVS | **0**: 697 devices, 1 049 nets, circuits match uniquely |
+| Antenna | **0** nets, 0 pins |
+| Power grid | **0** (`vccd1`, `vssd1`, finished grid) |
+| Timing, 9 corners (core model + SkyWater pad models, `chip/chip.sdc`) | setup **+0.498 ns** (`max_ss_100C_1v60`), hold **+2.541 ns**; no violations |
+| Electrical rules | max cap 0, max fanout 0; **max slew 1**: `bclk_out` at its pad's `OUT` pin (2.4-5.6 ns against SkyWater's 1.5 ns), see below |
+| Disconnected pins | 130, none critical (unused pad pins, as `chip2`) |
+| Pad straps | 3 tabs joined by pdngen, 5 by `UATR.PadPowerStraps` |
+| Die | 1 870 × 1 880 µm = 3.516 mm² |
+| GDSII | `chip/runs/chip5/final/gds/chip_top.gds`, 178 MB, sha256 `3e32f6b0dfab6500…`; in git as `gds/chip_top_chip5.gds.gz` (36 MB) |
+
+The one slew warning is the core's: `bclk_out`'s output buffer (`buf_1`)
+sits by its driver in the left-hand fences at (184, 460) µm, the pin on the
+top edge at (799, 1252) µm, over 1 mm of wire; the net is marked as a clock
+net, which OpenLane's design repair leaves alone. `core16` reports it too
+(3.29 ns typical), as `full13` does (3.04 ns): it came with the functional
+pin order (`full12`, pins by their blocks: 0.77 ns). A chip-level buffer
+would only move it to that buffer's input. Fix: in the core, the `bclk_out`
+pin next to its driver, or buffering of that net; not done.
+
+## core17, full14 — 2026-11-08 — port buffers next to their pins: pass signoff
+
+Both with `flow/fence_dpl.tcl` `06e30b5747d64253…`, which leaves cells on a
+net with a top-level pin (the resizer's port buffers, 35) out of the fences,
+next to their pin ([fences.md](fences.md)); and with post-routing hold repair
+(`RUN_POST_GRT_RESIZER_TIMING` true). `core17` is `core16`'s command
+line, `full14` is `full13`'s plus `-c RUN_POST_GRT_RESIZER_TIMING=true`.
+Same `config.json`, `pin_order.cfg`, `src/*.v`, SDC.
+
+| | `core17` (core of the pad-ring chip) | `full14` (filing candidate) |
+| --- | --- | --- |
+| Outcome | **Flow complete, all pass** | **Flow complete, all pass** |
+| DRC Magic / KLayout / router, XOR | 0 / 0 / 0, 0 | 0 / 0 / 0, 0 |
+| LVS, antenna | 0, 0 | 0, 0 (3 881 diodes) |
+| Setup / hold WNS | +4.66 / +0.19 ns | +4.68 / +0.14 ns |
+| `bclk_out` slew | no violation (buffer at (799, 1240) µm, its pin at (799, 1252)) | no violation |
+| Design-rule warnings | max slew 4 780, max cap 147, max fanout 867 (core-internal, as every run since `full12`) | max slew 4 764, max cap 146, max fanout 904 |
+| Power | 32.4 mW | 32.4 mW |
+| Cells | 91 721 | 91 373 |
+| GDSII sha256 | `b6e5ac2d4c5bc8fd…`, `gds/top_system_core17.gds.gz` | `1f16b61541c699ad…`, `gds/top_system_full14.gds.gz` |
+
+`full14` supersedes `full13` as the filing candidate (its hold margin is
++0.14 ns against `full13`'s +0.003 ns, and `bclk_out` is fixed);
+`core17` supersedes `core16`. The archives and figures of `full13`,
+`core16` and `chip5` were never committed and are replaced by these.
+
+## chip6 — 2026-11-08 — the pad-ring chip on core17: one output path fails setup
+
+`chip/chip_flow.py chip/config.json chip6`, core `runs/core17/final/`.
+Magic DRC 0 (ring alone 8 = chip 8), KLayout DRC 0, XOR 0, LVS 0, antenna 0,
+power grid 0; max slew **0** (`bclk_out` fixed by `core17`), max cap 0,
+max fanout 0. **Setup −0.364 ns** at the slow corners: `lrclk_out`, launched
+on the falling clock edge in the core (half a cycle), 7.38 ns in the core and
+3.44 ns in its output pad, against `chip/chip.sdc`'s 20 % output budget. The
+core's 20 % covers everything outside the core, the output pad included, so
+at chip level, with the pad inside the path, it counts the pad twice.
+
+## chip7_inputs10 — 2026-11-08 — chip I/O budget 10 %: input hold fails
+
+`chip6` from `OpenROAD.STAPostPNR` with `IO_DELAY_CONSTRAINT` 10 for inputs
+and outputs: setup +3.71 ns, **hold −0.75 ns** (8 input paths: the input
+pads and the clock pad shift both sides). Stopped; renamed from `chip7`.
+
+## chip8 — 2026-11-08 — the pad-ring chip: passes every check, the final variant
+
+`chip6` resumed at `OpenROAD.STAPostPNR` from its `44-openroad-rcx` state,
+with `chip/chip.sdc` giving the outputs 10 % of the period and the inputs the
+core's 20 %:
+`olrun "cd <repo> && python3 chip/chip_flow.py chip/config.json chip8 --from OpenROAD.STAPostPNR --with-initial-state chip/runs/chip6/44-openroad-rcx/state_out.json"`.
+Layout as `chip6` (stream-out redone; the GDSII differs from `chip6`'s only
+in the dates GDSII stores per cell, same size). Core `core17`.
+
+| | |
+| --- | --- |
+| Outcome | **Flow complete. Every check passes, no warnings** |
+| DRC, full GDSII | KLayout `sky130A_mr.drc`, front end and back end: **0** |
+| DRC, Magic | **0** (8 on the chip with the pads as abstracts, the same 8 on the ring alone) |
+| Routing rules | **0** |
+| XOR | **0** |
+| LVS | **0**: 697 devices, 1 049 nets, circuits match uniquely |
+| Antenna | **0** |
+| Power grid | **0** |
+| Timing, 9 corners | setup **+3.705 ns**, hold **+1.249 ns**; no violations |
+| Electrical rules | max slew **0**, max cap **0**, max fanout **0** |
+| Disconnected pins | 130, none critical (unused pad pins) |
+| Pad straps | 3 tabs joined by pdngen, 5 by `UATR.PadPowerStraps` |
+| Die | 1 870 × 1 880 µm = 3.516 mm² |
+| GDSII | `chip/runs/chip8/final/gds/chip_top.gds`, 178 MB, sha256 `8949b5ed53763930…`; in git as `gds/chip_top_chip8.gds.gz` (36 MB) |
+| Core gate level | `core17`: `tb/run_top24.sh` tests 1-4 pass (`.sim/top24_core17.log`); `full14` too (`.sim/top24_full14.log`) |
+
+Files as `chip5`'s list (`chip_flow.py` unchanged, `58a1c9db58856cb8…`),
+except `chip.sdc` `f9c2f965a0ee9f37…` and `config.json` `a6e96f7f3d708c4b…`
+(core `core17`).

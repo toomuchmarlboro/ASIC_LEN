@@ -8,6 +8,17 @@ channels and not the 16-channel `full7`: [decisions.md](decisions.md),
 2026-10-28. Why fenced rather than `full8`'s free placement: 2026-10-29 and
 [fences.md](fences.md).
 
+**Candidate replacement: run `full14`** (2026-11-08), the same with the pins
+in functional groups, evenly spread per edge (`pin_order.cfg`), port buffers
+next to their pins and post-routing hold repair. It passes everything
+`full12` does, including the gate-level simulation ([runs.md](runs.md)); its
+figures are `figures/filing_full14_*.png`, made the same way, and its GDSII
+is `gds/top_system_full14.gds.gz`. Which of the two is filed is the owner's
+decision; everything below still describes `full12`. A third variant, the
+chip with an I/O ring of SkyWater's pad cells (`chip8`,
+[padring.md](padring.md)), is not for filing as it stands: the ownership
+declaration covers our layout, not SkyWater's cells.
+
 ## Plots
 
 All in `notes/figures/`, made from `runs/full12/final/gds/top_system.gds`
@@ -27,6 +38,19 @@ are excluded.
 | 3. Zoom | `filing_full12_zoom_all.png` | 25 µm square at the die centre, every drawn layer: individual cells and their wiring |
 | 3. Zoom, cells | `filing_full12_zoom_cells.png` | the same window, device layers and li1 only |
 | 4. Annotated floorplan | `filing_full12_floorplan.png` | every placed logic cell coloured by the block fence it was placed in, the 18 fences outlined and labelled, every signal pin named at its place on the die edge (input blue, output orange), legend with cell counts |
+
+**Figures 3-5 of the Gambar template** (block diagram, gate level,
+transistor level), drawn for `full14`. In data-sheet style, for the filing:
+`figures/datasheet/filing_full14_{block,logic,schematic}.png`
+(`tb/filing_diagrams_ds.py`); a first colour version of the same content is
+`figures/filing_full14_{block,logic,schematic}.png`
+(`tb/filing_diagrams.py`). Figure 3 shows every chip pin, the blocks and the
+three clock domains. Figure 4 is one `tdm8_rx` output bit traced through the
+synthesis and routed netlists: cell types and instance names as routed, the
+buffers the flow inserted left out. Figure 5 is the transistor circuit of
+two of its cells, `and2b_2` and `mux2_1`, from the PDK's SPICE netlists:
+SkyWater's cell design, included by the owner's decision and said so in the
+figure's notes ([decisions.md](decisions.md), 2026-11-08).
 
 Recipes, run from the repository root:
 

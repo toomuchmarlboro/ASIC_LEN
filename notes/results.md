@@ -182,6 +182,50 @@ this flow's result. Why they differ: [runs.md](runs.md), `tdm8rx1`.
   the netlist matches the RTL. That gate-level check was done afterwards, on
   the `tdm8rx4` netlists: [phase0.md](phase0.md).
 
+## Full chip, 24 channels, pins by function — run `full14`, filing candidate
+
+`full12` with the pins in functional groups, evenly spread per edge
+(`pin_order.cfg`): audio on top, Ethernet on the left, I2C and enables at the
+bottom, LEDs, reset and status on the right; port buffers kept next to their
+pins, and OpenLane's post-routing hold repair on. Same RTL, netlist and die.
+From `runs/full14/final/metrics.json`; record in [runs.md](runs.md).
+
+| | |
+| --- | --- |
+| Die | 1243.2 × 1254.0 µm, 1.559 mm² |
+| Cells | 91 373 (fill excluded) |
+| Clocks | as `full12`: 24.576 MHz, 50 MHz, 50 MHz |
+| Setup | worst slack **+4.68 ns**; no violations |
+| Hold | worst slack **+0.14 ns**; no violations |
+| Power | **32.4 mW**, typical corner, default activity |
+| DRC / LVS / antenna / XOR | **0 / 0 / 0 / 0** |
+| Gate level | `tb/run_top24.sh` tests 1-4 on the routed netlist ([runs.md](runs.md)) |
+
+It supersedes `full13` (same pin order; hold +0.003 ns, and `bclk_out`'s
+output buffer pulled into a fence over 1 mm from its pin).
+
+## Chip with an I/O ring — run `chip8`, core `core17` (not filed)
+
+The 24-channel core in an I/O ring of SkyWater's pad cells
+([padring.md](padring.md)). The core, `core17`, is `full14` with the power
+grid and routing on met4 and below.
+
+| | |
+| --- | --- |
+| Die | 1 870 × 1 880 µm, **3.516 mm²** (core 1.559 mm²) |
+| Pads | 41: 29 signal (10 in, 14 out, 5 bidirectional), 12 supply; 4 corners |
+| Chip timing (9 corners, pads included) | setup **+3.705 ns**, hold **+1.249 ns**; no violations |
+| Core timing (`core17`) | setup **+4.66 ns**, hold **+0.19 ns**; no violations |
+| Core gate level (`core17`) | `tb/run_top24.sh` tests 1-4 pass on the routed netlist |
+| Core power (`core17`) | 32.4 mW, typical corner, default activity; the pads' consumption is not modelled |
+| DRC | KLayout (full GDSII) **0**; Magic **8, waived** (`nwell.4` in SkyWater's 3.3 V pad abstracts, [drc.md](drc.md) W1), ours 0 |
+| XOR / LVS / antenna / power grid | **0 / 0 / 0 / 0** |
+| Electrical rules at chip level | max slew 0, max cap 0, max fanout 0 |
+
+The pads' timing models exist only for the typical corner, so the slow and
+fast corners use typical pad delays. The chip's output budget for the board
+is 10 % of the period (the core's is 20 %, which includes the output pad).
+
 ## Full chip, 24 channels, blocks fenced — run `full12`, the filed design
 
 The `full8` design (same synthesised netlist, same die), placed with each RTL
@@ -213,7 +257,9 @@ ARP, RMII TX/RX) 2 343, I2C (two masters, two sequencers) 3 257, glue 1 302.
 **What fencing cost**, against `full8`: 67 % more routed wire (blocks can no
 longer interleave at their borders), so 12 % more cells (buffers and antenna
 diodes) and 5 % more power; three flow settings (hold-repair margins, post-GRT
-design repair, antenna margin) to close it. Timing margins are slightly
+design repair, antenna margin) to close it. Of the two hold margins only the
+placement-stage one acted: the routing-stage one needs
+`RUN_POST_GRT_RESIZER_TIMING`, off by default (found 2026-11-08 in `core15`). Timing margins are slightly
 better.
 
 ### Caveats

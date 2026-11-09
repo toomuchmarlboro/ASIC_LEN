@@ -45,7 +45,8 @@ tbrun "cd <repo> && PY=$HOME/tools/wave-venv/bin/python bash tb/make_waveforms.s
 | `top_port_boot.jpg` | `tb_top_port --fast`, reference vs both patches | boot: release at 20 µs, ADC reset release, I2C boot traffic, two UDP frames, every pair identical |
 | `top_port_i2c.jpg` | same | one I2C byte: the reference's `inout` pad and the patched top's pad built from `_oe`, identical; `i2c_sda` carries the clock because of `C_I2C_SWAP` |
 
-Depth 8 in the FIFO unit figures is for legibility only; the design uses 512.
+Depth 8 in the FIFO unit figures is for legibility only; the 16-channel design
+used 512, the 24-channel chip uses 1024.
 
 ## Charts
 
@@ -87,7 +88,52 @@ the name is of the unfenced `full8` layout, kept for comparison.
 | `filing_full12_zoom_all.png`, `filing_full12_zoom_cells.png` | 25 µm at the die centre, all layers / device layers and li1 |
 | `filing_full12_floorplan.png` | placed logic cells coloured by their block fence, 18 fences outlined and labelled, every pin named on the die edge |
 
+The same set from `full14` (`filing_full14_*.png`, 12 files, same recipe with
+`TAG=full14`): as `full12`, with the pins in functional groups evenly spread
+per edge. The candidate to replace `full12` in the filing ([filing.md](filing.md)).
+
+The pad-ring chip, run `chip8` (`chip/runs/chip8/final/gds/chip_top.gds`,
+sha256 `8949b5ed53763930…`), [padring.md](padring.md). Not for filing.
+
+| Figure | What it shows |
+| --- | --- |
+| `padring_chip8_floorplan.png` | the plan: every I/O cell where it is placed, coloured by kind and named by its chip pin, the core with its block fences (`tb/padring_plot.py <out.png> runs/core17/24-uatr-createfences/fences.json`) |
+| `padring_chip8_die_all.png`, `_die_{poly,li1,met1,…,met5}.png`, `_die_cells.png` | whole die, 1870 x 1880 µm, as the `filing_*` set |
+| `padring_chip8_zoom_all.png`, `_zoom_cells.png` | 420 µm at the bottom-left corner (`ZOOM_UM=420 ZX_UM=260 ZY_UM=260`): corner cell, ring buses, pads, core ring and pad straps, the core's edge |
+
+The render script names its files `filing_<TAG>_*`; these were renamed to
+`padring_chip8_*` so they are not taken for filing figures.
+
 These are of `full1`, which fails the antenna check (18 nets). The filed
 layout and its plots will come from the run that passes; regenerate with the
 `TAG` and `GDS` of that run.
 
+## Data-sheet style set (`figures/datasheet/`)
+
+The nine waveforms above and filing figures 3-5 ([filing.md](filing.md)),
+redrawn in the style of a semiconductor data sheet, after the ADAU1978's:
+black line art on white, bold upper-case labels, slanted edges, buses as
+hexagons with their value, grey for undefined, a NOTES block inside the
+drawing and a drawing number (`UATR-W1` to `W9`, `UATR-F3` to `F5`). PNG,
+drawn at printed size (165 mm wide, 600 dpi), so they read at 100 % on an A4
+page. The figures above stay as they are.
+
+```bash
+# seconds; reads the VCDs tb/make_waveforms.sh leaves in .sim/waves/
+PY=$HOME/tools/wave-venv/bin/python bash tb/make_datasheet_figures.sh
+```
+
+- `tb/wave_datasheet.py` reads the VCDs with `wave2jpeg.py`'s reader (not
+  changed) and the same signal lists. Edges closer together than the drawing
+  can show become a dense band; a regular clock gets its measured frequency
+  written on the band (24.576 MHz, 50.000 MHz).
+- `tb/filing_diagrams_ds.py` draws filing figures 3-5.
+- `tb/ds_style.py` holds the shared style: Liberation Sans Bold (Arial
+  metrics), line weights, pins, arrowheads, NOTES block.
+
+The NOTES of the FIFO-system and top-level figures say they were recorded
+with the 16-channel configuration (410-byte payloads, FIFO depth 512); the
+chip sends 602-byte payloads through a 1024-deep FIFO. The group heading in
+`tb/waves/tdm8_rx_frame.txt` said "four implementations" over three traces;
+it now names them (the existing `tdm8_rx_*.jpg` keep the old heading until
+they are regenerated).

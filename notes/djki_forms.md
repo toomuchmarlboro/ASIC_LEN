@@ -47,9 +47,9 @@ hardware vs. simulation, are in [filing.md](filing.md), "The uraian".
 | --- | --- | --- |
 | 1. Desain tata letak (layout), mandatory | have | `figures/filing_full12_die_all.png`; per-layer and zoom plots as extra pages if wanted |
 | 2. Floorplan | have | `figures/filing_full12_floorplan.png` (fences, pins) |
-| 3. Diagram blok (block/module level) | **to make** | from the RTL hierarchy: receivers → merges → formatter → FIFO → UDP/RMII; I2C/sequencers; clock domains marked. Should match the fences in figure 2 |
-| 4. Desain logika (gate level) | **to make** | a readable gate-level excerpt of the post-route netlist, e.g. one `tdm8_rx` capture bit (flop + feedback mux) |
-| 5. Diagram skematik (circuit level) | **decide** | a transistor schematic would show SkyWater's standard-cell circuits, not ours. Leave out unless the consultant asks |
+| 3. Diagram blok (block/module level) | have | `figures/datasheet/filing_full14_block.png`: blocks, clock domains, every chip pin |
+| 4. Desain logika (gate level) | have | `figures/datasheet/filing_full14_logic.png`: one `tdm8_rx` output bit, cell types and instance names from the routed netlist |
+| 5. Diagram skematik (circuit level) | have; include (owner, 2026-11-08) | `figures/datasheet/filing_full14_schematic.png`: transistor circuits of `and2b_2` and `mux2_1` from figure 4. They are SkyWater's cell circuits (Apache-2.0), and the figure says so |
 
 ## Surat pernyataan
 
@@ -64,7 +64,7 @@ company or institution, its address, and who signs for it.
 2. Who the applicant is: the designers, or an institution (→ Pengalihan Hak).
 3. Commercial exploitation: confirm the layout counts as not yet exploited.
 4. Frekuensi maksimum: operating clocks only, or STA-derived.
-5. Figure 5: include or not.
+5. Figure 5: decided, included (owner, 2026-11-08).
 6. Which run is filed: `full12` now; the pin-order run (planned, not started)
    or a pad-ring variant (later, see [decisions.md](decisions.md) once
    decided) would change figures 1-2 and the layout size.

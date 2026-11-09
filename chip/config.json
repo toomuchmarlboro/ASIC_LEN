@@ -1,0 +1,121 @@
+{
+  "DESIGN_NAME": "chip_top",
+  "VERILOG_FILES": "dir::chip_top.v",
+  "EXTRA_VERILOG_MODELS": [
+    "dir::pad_cells.v"
+  ],
+  "EXTRA_LEFS": [
+    "pdk_dir::libs.ref/sky130_fd_io/lef/sky130_ef_io.lef"
+  ],
+  "EXTRA_GDS_FILES": [
+    "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_fd_io.gds",
+    "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io.gds",
+    "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io__gpiov2_pad_wrapped.gds",
+    "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.gds"
+  ],
+  "MACROS": {
+    "top_system": {
+      "gds": [
+        "dir::../runs/core17/final/gds/top_system.gds"
+      ],
+      "lef": [
+        "dir::../runs/core17/final/lef/top_system.lef"
+      ],
+      "nl": [
+        "dir::../runs/core17/final/nl/top_system.nl.v"
+      ],
+      "pnl": [
+        "dir::../runs/core17/final/pnl/top_system.pnl.v"
+      ],
+      "instances": {},
+      "lib": {
+        "max_ff_n40C_1v95": [
+          "dir::../runs/core17/final/lib/max_ff_n40C_1v95/top_system__max_ff_n40C_1v95.lib"
+        ],
+        "max_ss_100C_1v60": [
+          "dir::../runs/core17/final/lib/max_ss_100C_1v60/top_system__max_ss_100C_1v60.lib"
+        ],
+        "max_tt_025C_1v80": [
+          "dir::../runs/core17/final/lib/max_tt_025C_1v80/top_system__max_tt_025C_1v80.lib"
+        ],
+        "min_ff_n40C_1v95": [
+          "dir::../runs/core17/final/lib/min_ff_n40C_1v95/top_system__min_ff_n40C_1v95.lib"
+        ],
+        "min_ss_100C_1v60": [
+          "dir::../runs/core17/final/lib/min_ss_100C_1v60/top_system__min_ss_100C_1v60.lib"
+        ],
+        "min_tt_025C_1v80": [
+          "dir::../runs/core17/final/lib/min_tt_025C_1v80/top_system__min_tt_025C_1v80.lib"
+        ],
+        "nom_ff_n40C_1v95": [
+          "dir::../runs/core17/final/lib/nom_ff_n40C_1v95/top_system__nom_ff_n40C_1v95.lib"
+        ],
+        "nom_ss_100C_1v60": [
+          "dir::../runs/core17/final/lib/nom_ss_100C_1v60/top_system__nom_ss_100C_1v60.lib"
+        ],
+        "nom_tt_025C_1v80": [
+          "dir::../runs/core17/final/lib/nom_tt_025C_1v80/top_system__nom_tt_025C_1v80.lib"
+        ]
+      }
+    }
+  },
+  "PDN_MACRO_CONNECTIONS": [
+    "u_core vccd1 vssd1 VPWR VGND"
+  ],
+  "VDD_NETS": [
+    "vccd1"
+  ],
+  "GND_NETS": [
+    "vssd1"
+  ],
+  "FP_PDN_CFG": "dir::pdn_cfg.tcl",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    1870,
+    1880
+  ],
+  "CORE_AREA": [
+    245,
+    245,
+    1625,
+    1635
+  ],
+  "CLOCK_PERIOD": 40,
+  "SYNTH_STRATEGY": "AREA 0",
+  "RUN_LINTER": false,
+  "PL_TARGET_DENSITY_PCT": 30,
+  "UATR_DRT_ANTENNA_MARGIN": 50,
+  "UATR_DRT_ANTENNA_PASSES": 8,
+  "ERROR_ON_MAGIC_DRC": false,
+  "ERROR_ON_KLAYOUT_DRC": false,
+  "ERROR_ON_LVS_ERROR": false,
+  "ERROR_ON_DISCONNECTED_PINS": false,
+  "ERROR_ON_ILLEGAL_OVERLAPS": false,
+  "ERROR_ON_PDN_VIOLATIONS": false,
+  "ERROR_ON_NL_ASSIGN_STATEMENTS": false,
+  "ERROR_ON_LONG_WIRE": false,
+  "EXTRA_LIBS": [
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__gpiov2_pad_wrapped_tt_tt_025C_1v80_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped3_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped3_pad_tt_025C_1v80_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped_pad_tt_025C_1v80_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vddio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vdda_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssa_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "dir::pad_stubs.lib"
+  ],
+  "PNR_SDC_FILE": "dir::chip.sdc",
+  "SIGNOFF_SDC_FILE": "dir::chip.sdc",
+  "CLOCK_PORT": [
+    "clk_24m576",
+    "rmii_ref_clk",
+    "clk_50m_board"
+  ],
+  "DESIGN_REPAIR_BUFFER_INPUT_PORTS": false,
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": false,
+  "DESIGN_REPAIR_REMOVE_BUFFERS": false
+}

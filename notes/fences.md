@@ -20,7 +20,7 @@ OpenLane 2.3.10 has no setting for this, so `flow/` adds it:
 | fence | each standard cell is attributed to its block; the core is sliced into one rectangle per block, area in proportion to the block's synthesised cell area; one region + group per block; each block's cells are moved into its rectangle by recursive bisection of the placer's positions, so neighbours stay neighbours and the fence fills evenly | `UATR.CreateFences`, `flow/fences.py`, `flow/blocks.py` |
 | pins | placed against the fenced cells, so each pin sits near its block | `OpenROAD.IOPlacement` |
 | second global placement | skipped | `UATR.GlobalPlacement` |
-| buffering, detailed placement, CTS, post-CTS timing repair, global routing | every new buffer is put into the fence of the cells it connects to (majority), then the detailed placer legalises each fence | `flow/fence_dpl.tcl` |
+| buffering, detailed placement, CTS, post-CTS timing repair, global routing | every new buffer is put into the fence of the cells it connects to (majority), then the detailed placer legalises each fence; from `full14`/`core17` on, buffers on a net with a top-level pin (the port buffers) stay unfenced, next to their pin | `flow/fence_dpl.tcl` |
 | antenna repair onward | fences removed; cells stay where they are | `UATR.RemoveFences` |
 
 The block attribution is the one the floorplan figure always used, moved
@@ -62,6 +62,13 @@ All four run directories are kept.
 | `full10` | `fence_dpl.tcl` moves such a buffer to the centre of the cells it connects to in its fence before legalising (average legalisation move 3.0 → 1.6 µm) | routed: DRC 0, LVS 0, but 1 antenna net left after five post-DRT passes (ratio 1.25, `net3297`), hold −0.12 ns at the fast corner (`ff_n40C_1v95`, audio clock, reg-to-reg in `u_rx_c`), 4 804 max-slew and 212 max-cap warnings |
 | `anttest10` | post-DRT antenna repair resumed from `full10`'s routing with margin 50 % and 8 passes | 0 antenna nets after pass 8; stopped there |
 | `full11` | `UATR_DRT_ANTENNA_MARGIN` 50, `UATR_DRT_ANTENNA_PASSES` 8 | stopped during synthesis: it would have repeated `full10`'s hold failure |
-| `full12` | also `PL_RESIZER_HOLD_SLACK_MARGIN` 0.25, `GRT_RESIZER_HOLD_SLACK_MARGIN` 0.2 (OpenLane defaults 0.1, 0.05: the hold repair over-fixes more, for the longer clock tree across fences) and `RUN_POST_GRT_DESIGN_REPAIR` (fixes slew and capacitance on the longer wires) | see [runs.md](runs.md) |
+| `full12` | also `PL_RESIZER_HOLD_SLACK_MARGIN` 0.25, `GRT_RESIZER_HOLD_SLACK_MARGIN` 0.2 (OpenLane defaults 0.1, 0.05: the hold repair over-fixes more, for the longer clock tree across fences; correction 2026-11-08: only the first acted, the routing-stage margin needs `RUN_POST_GRT_RESIZER_TIMING`, which is off by default, found in `core15`, [runs.md](runs.md)) and `RUN_POST_GRT_DESIGN_REPAIR` (fixes slew and capacitance on the longer wires) | see [runs.md](runs.md) |
 
 All are flow settings; the design is unchanged.
+
+**Port buffers (2026-11-08).** With the pins in functional groups (`full13`),
+the fence hook pulled `bclk_out`'s output buffer into its driver's fence,
+over 1 mm from its pin on the top edge: 3 ns slew at the pin, flagged at
+the pad in the pad-ring chip (`chip5`). From `full14`/`core17` on, cells on
+a net with a top-level pin stay out of the fences, where the resizer put
+them next to the pin (35 cells). [runs.md](runs.md).

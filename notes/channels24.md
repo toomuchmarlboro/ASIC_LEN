@@ -123,13 +123,15 @@ halved to 512 for 16 channels.
    The same run checked all 4 799 Ethernet frames sent in those 400 ms, with
    no error. **Pass.**
 
-5. **Post-route netlist**, runs `full8` and `full12` (filed):
+5. **Post-route netlist**, runs `full8`, `full12` (filed), `full13`,
+   `full14`, `core16` and `core17` (`core17` is the core of the pad-ring
+   chip, [padring.md](padring.md)):
    `NETLIST=runs/full12/final/nl/top_system.nl.v bash tb/run_top24.sh`
    simulates the routed netlist (timing-repair buffers, clock tree and
    antenna diodes included) with the PDK's `sky130_fd_sc_hd` models, zero
-   delay. On both netlists tests 1-4 give the same counts as on `src/*.v`
+   delay. On each of these netlists tests 1-4 give the same counts as on `src/*.v`
    (35 frames, 280/280 equal in tests 1 and 4) and every frame passes its
-   checks: **pass** (`full12` log: `.sim/top24_full12.log`, not in git). So
+   checks: **pass** (logs `.sim/top24_*.log`, not in git). So
    on the audio-to-Ethernet path the filed layout, which LVS ties to this
    netlist, computes what the RTL computes. Test 5 (I2C, 400 ms of chip time, 130 times a 3 ms test) was
    not repeated at gate level; the I2C blocks are covered by LVS and STA on
