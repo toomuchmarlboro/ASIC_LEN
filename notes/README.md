@@ -23,6 +23,9 @@
 | [filing.md](filing.md) | DTLST artifacts: the plots, how each was made, the uraian claims and their evidence |
 | [padring.md](padring.md) | The chip with an I/O ring of the PDK's pad cells (run `chip8`): what it is, how it is built and checked. The filed layout (2026-11-09); the ring is SkyWater's, the conflict with rule 2 is in decisions.md |
 | [djki_forms.md](djki_forms.md) | The DJKI templates in `filing_templates/`: which apply, what goes in each, open decisions |
+| [decim24.md](decim24.md) | Second filing: the three 8-channel decimators, the gain fix, verification |
+| [clkmon.md](clkmon.md) | Second filing: ring oscillator and loss-of-clock monitor |
+| [power.md](power.md) | Second filing: power plan, supply pads, ring and grid |
 
 ## Where Phase 0 stands
 

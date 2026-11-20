@@ -98,3 +98,85 @@ re-read from SkyWater's GDS 1 293 459, most of them artefacts of reading
 transistors split across sub-cells. KLayout's manufacturing deck reports
 none. These are the PDK's cells as shipped, copied unchanged; they are not
 changed here.
+
+## The second-filing chip, run `chip24t` (2026-11-18)
+
+Three decimator macros (`decimpoly1`), the flat logic and the clock monitor
+inside the I/O ring ([floorplan24.md](floorplan24.md)). Steps in
+`chip24/runs/chip24t/`. The flow ran to the end of signoff; OpenLane exited
+with status 2 only because its hold checker fails on `max_tt` (2 paths,
+below). The GDSII is `56-uatr-klayoutstreamout/chip_top.klayout.gds`
+(488 869 706 bytes, sha256 `0361e19662fd653d…`); there is no `final/`
+folder, because OpenLane writes it only when the flow ends without error.
+
+| Check | Tool | Result |
+| --- | --- | --- |
+| Design rules, full GDSII (pads and macros included) | KLayout, sky130A deck (`63-checker-klayoutdrc`) | **0** |
+| Design rules | Magic, pads as abstracts (`UATR.MagicDRC`) | **8 ours** (met2.3b, R1 below) + 7 on the I/O ring alone (`nwell.4`, as W1) |
+| Routing rules | OpenROAD detailed router | **0** |
+| Stream-out consistency | KLayout XOR, Magic GDS against KLayout GDS | **0 differences** |
+| Layout vs schematic | Netgen, pads as black boxes | **0 errors** |
+| Power grid (`vccd1`, `vssd1`) | `UATR.PowerGridCheck` | all shapes on both nets connected; 6 pad tabs strapped by pdngen, 10 by `UATR.PadPowerStraps`, 388 via stacks |
+| Antenna | OpenROAD `check_antennas` | **1 net, 1 pin** (R2 below) |
+| Gate level | `tb/run_chip24_gate.sh` on the routed netlist | tests 1-4 pass (`.sim/chip24t_gate.log`) |
+
+### R1: 8 Magic `met2.3b`, east pads (open; owner to accept or reject)
+
+| | |
+| --- | --- |
+| Rule | `met2.3b`: met2 wider than 3 um keeps 0.28 um from unrelated met2 |
+| Count | 8: 4 at `pad_debug_led_tx` (x 5515.2, y 694.7-700.9), 4 at `pad_clkmon_rosc_div` (x 5515.2, y 2764.4-2770.9) |
+| Where | at the tips of the gpiov2 pads' core-side met2 pins (`sky130_ef_io__gpiov2_pad_wrapped`, pins end at x 5515.435). The router joined ENABLE_H (y 697.655-697.935) to HLD_H_N (y 700.875-701.155), both on the pad's tie-high net `<pad>_hi`, with a 0.14 um met2 jog at x 5515.10-5515.24, and dropped a met2-met3 via on ENABLE_INP_H (`<pad>_lo`), 0.045 um past the pin's edge |
+| Why it may not be a defect | no shape involved is 3 um wide; KLayout's sky130 deck, on the same GDSII, reports 0. The jog joins two pins of one net, so LVS is unaffected (0 errors) |
+| Why not fixed | a fix means changing how the router reaches these two pads' tie pins (one tie cell per pin, or a routing blockage at the pin tips) and a new 5 h chip run. CLAUDE.md: relax rather than fix |
+| Ours | yes: routing of this chip, not inside SkyWater's cells. In chip24r, chip24s and chip24t alike |
+
+The 7 `nwell.4` are in the abstracts of the 3.3 V supply pads, as W1 for
+`chip8`: the ring alone, checked the same way, has the same 7
+(`uatr__magic_drc__io_ring_count`), so `magic__drc_error__count` counts only
+the 8 above.
+
+### R2: 1 antenna violation (open, deferred by the owner)
+
+`net11019`, pin `fanout11011/A`, met2: partial area ratio 558.64 against 400
+(1.40 times the limit), after the post-routing repair passes
+(`45-openroad-checkantennas-1`). Antenna is outside the acceptance criterion
+for this filing (owner, "except antenna").
+
+### R3: timing outside the typical corner (open)
+
+Post-route STA, `54-openroad-stapostpnr`, 9 corners. Worst slack in ns, with
+the number of violating endpoints; "I/O" means paths to or from a pad.
+
+| Corner | Setup | Hold | Max slew / cap |
+| --- | --- | --- | --- |
+| nom_tt | +5.808 | +0.020 | 3 / 1 |
+| min_tt | +6.257 | +0.204 | 0 / 0 |
+| max_tt | +5.363 | **-0.172** (2, reg to reg) | 3 / 1 |
+| nom_ss | **-4.925** (10: 8 reg to reg, 2 I/O) | **-1.983** (14, all I/O) | 71 / 9 |
+| min_ss | **-3.724** (8, reg to reg) | **-1.415** (11, all I/O) | 5 / 2 |
+| max_ss | **-6.177** (13: 8 reg to reg, 5 I/O) | **-2.356** (17, all I/O) | 105 / 19 |
+| nom_ff | +8.061 | **-0.140** (6, reg to reg) | 0 / 0 |
+| min_ff | +8.439 | +0.003 | 0 / 0 |
+| max_ff | +7.717 | **-0.295** (19, reg to reg) | 0 / 0 |
+
+- Setup at ss: the 8 register paths all start at one flop (`_63293_`,
+  `clk_rmii`) and end at one byte (`_54479_`-`_54486_`). The data path is
+  about 28 ns at ss through repeater chains across the die, against the
+  RMII period of 20 ns, which the RMII standard fixes. The I/O misses are the
+  outputs `rmii_txd0/1`, `rmii_tx_en`, `i2c_sda`, `i2c2_scl` (-0.20 to
+  -0.67 ns at `max_ss`).
+- Hold at ss: inputs `rmii_crs_dv`, `rmii_rxd0/1` only.
+- Hold at ff and `max_tt`: flop-to-flop pairs in `clk_board` and
+  `clk_rmii`, worst -0.295 ns, from clock skew of 1.3-2.1 ns between
+  distant leaves of the same tree.
+- Max slew at tt: one net (`_28395_/Y` to `wire2258`), 1.517 against
+  1.500 ns.
+- Max fanout: 7 457 drivers over the limit of 10, clock-tree leaves and
+  `fanout*` buffers; a design-rule limit, not timing.
+
+The first filing (`chip8`) met all 9 corners. This chip has about 5 times
+its die area (17.77 against 3.52 mm2), and that is the difference: paths and
+clock trees that cross the macro lanes. At the typical corner, which the
+gate-level check and the filing figures use, setup and hold are met with no
+violation.

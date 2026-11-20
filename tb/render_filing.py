@@ -5,7 +5,8 @@
 #          QT_QPA_PLATFORM=offscreen klayout -z -nc -rx -r tb/render_filing.py"
 #
 # Optional: ZOOM_UM (zoom window edge, default 25), ZX_UM / ZY_UM (zoom centre,
-# default the die centre).
+# default the die centre), DIE_ASPECT=1 (whole-die images in the die's own
+# proportions instead of square, for a die that is far from square).
 #
 # Writes into OUT, all prefixed filing_<TAG>_:
 #   die_all.png        every drawn layer, no labels
@@ -57,20 +58,25 @@ cy = float(os.environ.get("ZY_UM", bb.center().y))
 print("die bbox, um:", bb, " zoom centre:", cx, cy)
 
 
-def save(name, w=2400):
+def save(name, w=2400, h=None):
     path = os.path.join(out, "filing_%s_%s.png" % (tag, name))
-    lv.save_image(path, w, w)
+    lv.save_image(path, w, h or w)
     print("wrote", path)
 
 
-lv.zoom_fit()
+DIE_W, DIE_H = 2400, 2400
+if os.environ.get("DIE_ASPECT") == "1":
+    DIE_W, DIE_H = 3600, int(round(3600 * bb.height() / bb.width()))
+    lv.zoom_box(bb)
+else:
+    lv.zoom_fit()
 show(DRAWN)
-save("die_all")
+save("die_all", DIE_W, DIE_H)
 for name, ld in CONDUCTORS.items():
     show({ld})
-    save("die_" + name)
+    save("die_" + name, DIE_W, DIE_H)
 show(set(DEVICES))
-save("die_cells")
+save("die_cells", DIE_W, DIE_H)
 
 h = zoom / 2.0
 lv.zoom_box(pya.DBox(cx - h, cy - h, cx + h, cy + h))

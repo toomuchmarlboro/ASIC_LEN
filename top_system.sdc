@@ -18,10 +18,28 @@ create_clock -name clk_board -period 20.000 [get_ports clk_50m_board]  ;# 50 MHz
 # Every crossing between them is synchronised in the RTL (the Gray-pointer FIFO,
 # the packet_ready toggle, two-flop status and reset synchronisers), so no path
 # between domains is a timing path. notes/integration.md, CDC inventory.
-set_clock_groups -asynchronous \
-    -group [get_clocks clk_audio] \
-    -group [get_clocks clk_rmii] \
-    -group [get_clocks clk_board]
+# Second filing (2026-11-10): the ring oscillator in u_clkmon (src/clk_monitor.v,
+# notes/clkmon.md) is a fourth, on-chip clock. It is declared at the last delay
+# cell's output with its nominal tt period (about 40 MHz). The ring is a
+# combinational loop; its NAND's B -> Y arc is disabled so STA breaks the loop
+# in one known place. Its only crossings are the monitor's two-flop
+# synchronisers, so it is asynchronous to the other three.
+set rosc_pin [get_pins -quiet {*ring_dly?23?.u_dly/X}]
+if { [llength $rosc_pin] == 0 } {
+    puts "\[WARNING UATR\] ring oscillator output pin not found; clk_rosc not created"
+    set_clock_groups -asynchronous \
+        -group [get_clocks clk_audio] \
+        -group [get_clocks clk_rmii] \
+        -group [get_clocks clk_board]
+} else {
+    create_clock -name clk_rosc -period 25.000 $rosc_pin
+    set_disable_timing -from B -to Y [get_cells -quiet {*ring_nand}]
+    set_clock_groups -asynchronous \
+        -group [get_clocks clk_audio] \
+        -group [get_clocks clk_rmii] \
+        -group [get_clocks clk_board] \
+        -group [get_clocks clk_rosc]
+}
 
 set clocks [all_clocks]
 
@@ -65,6 +83,10 @@ set_false_path -from $async_in
 # buffer_state is rst_n through combinational logic, pin to pin, with no clock.
 # bclk_out is clk_24m576 passed to the ADCs: a clock leaving the chip, not data.
 set_false_path -to [get_ports {buffer_state bclk_out}]
+
+# The clock monitor's outputs are static status levels, and clkmon_rosc_div is
+# the ring divided by 256 for measurement: none is timed against a board clock.
+set_false_path -to [get_ports {clkmon_audio_ok clkmon_rmii_ok clkmon_board_ok clkmon_rosc_div}]
 
 # ---- electrical, as OpenLane's base SDC ---------------------------------------
 set clk_ports [get_ports {clk_24m576 rmii_ref_clk clk_50m_board}]

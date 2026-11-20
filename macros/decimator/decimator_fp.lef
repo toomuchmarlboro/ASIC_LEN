@@ -1,0 +1,1661 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+    DATABASE MICRONS 1000 ;
+END UNITS
+
+VIA decimator_via2_3_1600_480_1_5_320_320
+  VIARULE M1M2_PR ;
+  CUTSIZE 0.15 0.15 ;
+  LAYERS met1 via met2 ;
+  CUTSPACING 0.17 0.17 ;
+  ENCLOSURE 0.085 0.165 0.055 0.085 ;
+  ROWCOL 1 5 ;
+END decimator_via2_3_1600_480_1_5_320_320
+
+VIA decimator_via3_4_1600_480_1_4_400_400
+  VIARULE M2M3_PR ;
+  CUTSIZE 0.2 0.2 ;
+  LAYERS met2 via2 met3 ;
+  CUTSPACING 0.2 0.2 ;
+  ENCLOSURE 0.04 0.085 0.065 0.065 ;
+  ROWCOL 1 4 ;
+END decimator_via3_4_1600_480_1_4_400_400
+
+VIA decimator_via4_5_1600_480_1_4_400_400
+  VIARULE M3M4_PR ;
+  CUTSIZE 0.2 0.2 ;
+  LAYERS met3 via3 met4 ;
+  CUTSPACING 0.2 0.2 ;
+  ENCLOSURE 0.09 0.06 0.1 0.065 ;
+  ROWCOL 1 4 ;
+END decimator_via4_5_1600_480_1_4_400_400
+
+MACRO decimator
+  FOREIGN decimator 0 0 ;
+  CLASS BLOCK ;
+  SIZE 2633.84 BY 2638.64 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END clk
+  PIN data_in[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[0]
+  PIN data_in[100]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[100]
+  PIN data_in[101]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[101]
+  PIN data_in[102]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[102]
+  PIN data_in[103]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[103]
+  PIN data_in[104]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[104]
+  PIN data_in[105]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[105]
+  PIN data_in[106]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[106]
+  PIN data_in[107]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[107]
+  PIN data_in[108]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[108]
+  PIN data_in[109]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[109]
+  PIN data_in[10]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[10]
+  PIN data_in[110]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[110]
+  PIN data_in[111]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[111]
+  PIN data_in[112]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[112]
+  PIN data_in[113]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[113]
+  PIN data_in[114]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[114]
+  PIN data_in[115]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[115]
+  PIN data_in[116]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[116]
+  PIN data_in[117]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[117]
+  PIN data_in[118]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[118]
+  PIN data_in[119]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[119]
+  PIN data_in[11]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[11]
+  PIN data_in[120]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[120]
+  PIN data_in[121]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[121]
+  PIN data_in[122]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[122]
+  PIN data_in[123]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[123]
+  PIN data_in[124]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[124]
+  PIN data_in[125]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[125]
+  PIN data_in[126]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[126]
+  PIN data_in[127]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[127]
+  PIN data_in[128]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[128]
+  PIN data_in[129]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[129]
+  PIN data_in[12]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[12]
+  PIN data_in[130]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[130]
+  PIN data_in[131]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[131]
+  PIN data_in[132]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[132]
+  PIN data_in[133]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[133]
+  PIN data_in[134]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[134]
+  PIN data_in[135]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[135]
+  PIN data_in[136]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[136]
+  PIN data_in[137]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[137]
+  PIN data_in[138]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[138]
+  PIN data_in[139]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[139]
+  PIN data_in[13]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[13]
+  PIN data_in[140]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[140]
+  PIN data_in[141]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[141]
+  PIN data_in[142]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[142]
+  PIN data_in[143]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[143]
+  PIN data_in[144]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[144]
+  PIN data_in[145]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[145]
+  PIN data_in[146]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[146]
+  PIN data_in[147]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[147]
+  PIN data_in[148]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[148]
+  PIN data_in[149]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[149]
+  PIN data_in[14]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[14]
+  PIN data_in[150]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[150]
+  PIN data_in[151]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[151]
+  PIN data_in[152]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[152]
+  PIN data_in[153]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[153]
+  PIN data_in[154]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[154]
+  PIN data_in[155]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[155]
+  PIN data_in[156]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[156]
+  PIN data_in[157]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[157]
+  PIN data_in[158]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[158]
+  PIN data_in[159]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[159]
+  PIN data_in[15]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[15]
+  PIN data_in[160]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[160]
+  PIN data_in[161]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[161]
+  PIN data_in[162]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[162]
+  PIN data_in[163]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[163]
+  PIN data_in[164]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[164]
+  PIN data_in[165]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[165]
+  PIN data_in[166]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[166]
+  PIN data_in[167]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[167]
+  PIN data_in[168]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[168]
+  PIN data_in[169]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[169]
+  PIN data_in[16]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[16]
+  PIN data_in[170]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[170]
+  PIN data_in[171]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[171]
+  PIN data_in[172]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[172]
+  PIN data_in[173]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[173]
+  PIN data_in[174]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[174]
+  PIN data_in[175]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[175]
+  PIN data_in[176]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[176]
+  PIN data_in[177]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[177]
+  PIN data_in[178]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[178]
+  PIN data_in[179]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[179]
+  PIN data_in[17]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[17]
+  PIN data_in[180]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[180]
+  PIN data_in[181]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[181]
+  PIN data_in[182]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[182]
+  PIN data_in[183]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[183]
+  PIN data_in[184]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[184]
+  PIN data_in[185]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[185]
+  PIN data_in[186]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[186]
+  PIN data_in[187]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[187]
+  PIN data_in[188]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[188]
+  PIN data_in[189]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[189]
+  PIN data_in[18]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[18]
+  PIN data_in[190]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[190]
+  PIN data_in[191]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[191]
+  PIN data_in[19]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[19]
+  PIN data_in[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[1]
+  PIN data_in[20]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[20]
+  PIN data_in[21]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[21]
+  PIN data_in[22]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[22]
+  PIN data_in[23]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[23]
+  PIN data_in[24]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[24]
+  PIN data_in[25]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[25]
+  PIN data_in[26]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[26]
+  PIN data_in[27]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[27]
+  PIN data_in[28]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[28]
+  PIN data_in[29]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[29]
+  PIN data_in[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[2]
+  PIN data_in[30]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[30]
+  PIN data_in[31]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[31]
+  PIN data_in[32]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[32]
+  PIN data_in[33]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[33]
+  PIN data_in[34]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[34]
+  PIN data_in[35]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[35]
+  PIN data_in[36]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[36]
+  PIN data_in[37]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[37]
+  PIN data_in[38]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[38]
+  PIN data_in[39]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[39]
+  PIN data_in[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[3]
+  PIN data_in[40]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[40]
+  PIN data_in[41]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[41]
+  PIN data_in[42]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[42]
+  PIN data_in[43]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[43]
+  PIN data_in[44]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[44]
+  PIN data_in[45]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[45]
+  PIN data_in[46]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[46]
+  PIN data_in[47]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[47]
+  PIN data_in[48]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[48]
+  PIN data_in[49]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[49]
+  PIN data_in[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[4]
+  PIN data_in[50]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[50]
+  PIN data_in[51]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[51]
+  PIN data_in[52]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[52]
+  PIN data_in[53]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[53]
+  PIN data_in[54]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[54]
+  PIN data_in[55]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[55]
+  PIN data_in[56]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[56]
+  PIN data_in[57]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[57]
+  PIN data_in[58]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[58]
+  PIN data_in[59]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[59]
+  PIN data_in[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[5]
+  PIN data_in[60]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[60]
+  PIN data_in[61]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[61]
+  PIN data_in[62]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[62]
+  PIN data_in[63]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[63]
+  PIN data_in[64]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[64]
+  PIN data_in[65]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[65]
+  PIN data_in[66]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[66]
+  PIN data_in[67]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[67]
+  PIN data_in[68]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[68]
+  PIN data_in[69]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[69]
+  PIN data_in[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[6]
+  PIN data_in[70]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[70]
+  PIN data_in[71]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[71]
+  PIN data_in[72]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[72]
+  PIN data_in[73]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[73]
+  PIN data_in[74]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[74]
+  PIN data_in[75]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[75]
+  PIN data_in[76]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[76]
+  PIN data_in[77]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[77]
+  PIN data_in[78]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[78]
+  PIN data_in[79]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[79]
+  PIN data_in[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[7]
+  PIN data_in[80]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[80]
+  PIN data_in[81]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[81]
+  PIN data_in[82]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[82]
+  PIN data_in[83]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[83]
+  PIN data_in[84]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[84]
+  PIN data_in[85]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[85]
+  PIN data_in[86]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[86]
+  PIN data_in[87]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[87]
+  PIN data_in[88]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[88]
+  PIN data_in[89]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[89]
+  PIN data_in[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[8]
+  PIN data_in[90]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[90]
+  PIN data_in[91]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[91]
+  PIN data_in[92]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[92]
+  PIN data_in[93]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[93]
+  PIN data_in[94]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[94]
+  PIN data_in[95]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[95]
+  PIN data_in[96]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[96]
+  PIN data_in[97]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[97]
+  PIN data_in[98]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[98]
+  PIN data_in[99]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[99]
+  PIN data_in[9]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END data_in[9]
+  PIN data_out[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[0]
+  PIN data_out[100]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[100]
+  PIN data_out[101]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[101]
+  PIN data_out[102]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[102]
+  PIN data_out[103]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[103]
+  PIN data_out[104]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[104]
+  PIN data_out[105]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[105]
+  PIN data_out[106]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[106]
+  PIN data_out[107]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[107]
+  PIN data_out[108]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[108]
+  PIN data_out[109]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[109]
+  PIN data_out[10]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[10]
+  PIN data_out[110]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[110]
+  PIN data_out[111]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[111]
+  PIN data_out[112]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[112]
+  PIN data_out[113]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[113]
+  PIN data_out[114]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[114]
+  PIN data_out[115]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[115]
+  PIN data_out[116]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[116]
+  PIN data_out[117]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[117]
+  PIN data_out[118]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[118]
+  PIN data_out[119]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[119]
+  PIN data_out[11]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[11]
+  PIN data_out[120]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[120]
+  PIN data_out[121]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[121]
+  PIN data_out[122]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[122]
+  PIN data_out[123]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[123]
+  PIN data_out[124]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[124]
+  PIN data_out[125]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[125]
+  PIN data_out[126]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[126]
+  PIN data_out[127]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[127]
+  PIN data_out[128]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[128]
+  PIN data_out[129]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[129]
+  PIN data_out[12]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[12]
+  PIN data_out[130]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[130]
+  PIN data_out[131]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[131]
+  PIN data_out[132]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[132]
+  PIN data_out[133]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[133]
+  PIN data_out[134]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[134]
+  PIN data_out[135]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[135]
+  PIN data_out[136]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[136]
+  PIN data_out[137]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[137]
+  PIN data_out[138]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[138]
+  PIN data_out[139]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[139]
+  PIN data_out[13]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[13]
+  PIN data_out[140]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[140]
+  PIN data_out[141]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[141]
+  PIN data_out[142]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[142]
+  PIN data_out[143]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[143]
+  PIN data_out[144]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[144]
+  PIN data_out[145]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[145]
+  PIN data_out[146]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[146]
+  PIN data_out[147]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[147]
+  PIN data_out[148]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[148]
+  PIN data_out[149]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[149]
+  PIN data_out[14]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[14]
+  PIN data_out[150]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[150]
+  PIN data_out[151]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[151]
+  PIN data_out[152]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[152]
+  PIN data_out[153]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[153]
+  PIN data_out[154]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[154]
+  PIN data_out[155]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[155]
+  PIN data_out[156]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[156]
+  PIN data_out[157]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[157]
+  PIN data_out[158]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[158]
+  PIN data_out[159]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[159]
+  PIN data_out[15]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[15]
+  PIN data_out[160]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[160]
+  PIN data_out[161]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[161]
+  PIN data_out[162]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[162]
+  PIN data_out[163]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[163]
+  PIN data_out[164]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[164]
+  PIN data_out[165]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[165]
+  PIN data_out[166]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[166]
+  PIN data_out[167]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[167]
+  PIN data_out[168]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[168]
+  PIN data_out[169]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[169]
+  PIN data_out[16]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[16]
+  PIN data_out[170]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[170]
+  PIN data_out[171]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[171]
+  PIN data_out[172]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[172]
+  PIN data_out[173]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[173]
+  PIN data_out[174]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[174]
+  PIN data_out[175]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[175]
+  PIN data_out[176]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[176]
+  PIN data_out[177]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[177]
+  PIN data_out[178]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[178]
+  PIN data_out[179]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[179]
+  PIN data_out[17]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[17]
+  PIN data_out[180]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[180]
+  PIN data_out[181]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[181]
+  PIN data_out[182]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[182]
+  PIN data_out[183]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[183]
+  PIN data_out[184]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[184]
+  PIN data_out[185]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[185]
+  PIN data_out[186]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[186]
+  PIN data_out[187]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[187]
+  PIN data_out[188]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[188]
+  PIN data_out[189]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[189]
+  PIN data_out[18]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[18]
+  PIN data_out[190]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[190]
+  PIN data_out[191]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[191]
+  PIN data_out[19]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[19]
+  PIN data_out[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[1]
+  PIN data_out[20]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[20]
+  PIN data_out[21]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[21]
+  PIN data_out[22]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[22]
+  PIN data_out[23]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[23]
+  PIN data_out[24]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[24]
+  PIN data_out[25]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[25]
+  PIN data_out[26]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[26]
+  PIN data_out[27]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[27]
+  PIN data_out[28]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[28]
+  PIN data_out[29]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[29]
+  PIN data_out[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[2]
+  PIN data_out[30]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[30]
+  PIN data_out[31]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[31]
+  PIN data_out[32]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[32]
+  PIN data_out[33]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[33]
+  PIN data_out[34]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[34]
+  PIN data_out[35]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[35]
+  PIN data_out[36]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[36]
+  PIN data_out[37]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[37]
+  PIN data_out[38]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[38]
+  PIN data_out[39]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[39]
+  PIN data_out[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[3]
+  PIN data_out[40]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[40]
+  PIN data_out[41]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[41]
+  PIN data_out[42]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[42]
+  PIN data_out[43]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[43]
+  PIN data_out[44]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[44]
+  PIN data_out[45]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[45]
+  PIN data_out[46]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[46]
+  PIN data_out[47]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[47]
+  PIN data_out[48]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[48]
+  PIN data_out[49]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[49]
+  PIN data_out[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[4]
+  PIN data_out[50]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[50]
+  PIN data_out[51]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[51]
+  PIN data_out[52]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[52]
+  PIN data_out[53]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[53]
+  PIN data_out[54]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[54]
+  PIN data_out[55]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[55]
+  PIN data_out[56]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[56]
+  PIN data_out[57]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[57]
+  PIN data_out[58]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[58]
+  PIN data_out[59]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[59]
+  PIN data_out[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[5]
+  PIN data_out[60]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[60]
+  PIN data_out[61]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[61]
+  PIN data_out[62]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[62]
+  PIN data_out[63]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[63]
+  PIN data_out[64]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[64]
+  PIN data_out[65]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[65]
+  PIN data_out[66]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[66]
+  PIN data_out[67]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[67]
+  PIN data_out[68]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[68]
+  PIN data_out[69]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[69]
+  PIN data_out[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[6]
+  PIN data_out[70]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[70]
+  PIN data_out[71]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[71]
+  PIN data_out[72]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[72]
+  PIN data_out[73]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[73]
+  PIN data_out[74]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[74]
+  PIN data_out[75]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[75]
+  PIN data_out[76]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[76]
+  PIN data_out[77]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[77]
+  PIN data_out[78]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[78]
+  PIN data_out[79]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[79]
+  PIN data_out[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[7]
+  PIN data_out[80]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[80]
+  PIN data_out[81]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[81]
+  PIN data_out[82]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[82]
+  PIN data_out[83]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[83]
+  PIN data_out[84]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[84]
+  PIN data_out[85]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[85]
+  PIN data_out[86]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[86]
+  PIN data_out[87]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[87]
+  PIN data_out[88]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[88]
+  PIN data_out[89]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[89]
+  PIN data_out[8]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[8]
+  PIN data_out[90]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[90]
+  PIN data_out[91]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[91]
+  PIN data_out[92]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[92]
+  PIN data_out[93]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[93]
+  PIN data_out[94]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[94]
+  PIN data_out[95]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[95]
+  PIN data_out[96]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[96]
+  PIN data_out[97]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[97]
+  PIN data_out[98]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[98]
+  PIN data_out[99]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[99]
+  PIN data_out[9]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END data_out[9]
+  PIN rst
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END rst
+  PIN saturated
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END saturated
+  PIN valid_in
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+  END valid_in
+  PIN valid_out
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+  END valid_out
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met4 ;
+        RECT  2632.24 10.64 2633.84 2638.64 ;
+        RECT  2478.64 10.64 2480.24 2638.64 ;
+        RECT  2325.04 10.64 2326.64 2638.64 ;
+        RECT  2171.44 10.64 2173.04 2638.64 ;
+        RECT  2017.84 10.64 2019.44 2638.64 ;
+        RECT  1864.24 10.64 1865.84 2638.64 ;
+        RECT  1710.64 10.64 1712.24 2638.64 ;
+        RECT  1557.04 10.64 1558.64 2638.64 ;
+        RECT  1403.44 10.64 1405.04 2638.64 ;
+        RECT  1249.84 10.64 1251.44 2638.64 ;
+        RECT  1096.24 10.64 1097.84 2638.64 ;
+        RECT  942.64 10.64 944.24 2638.64 ;
+        RECT  789.04 10.64 790.64 2638.64 ;
+        RECT  635.44 10.64 637.04 2638.64 ;
+        RECT  481.84 10.64 483.44 2638.64 ;
+        RECT  328.24 10.64 329.84 2638.64 ;
+        RECT  174.64 10.64 176.24 2638.64 ;
+        RECT  21.04 10.64 22.64 2638.64 ;
+    END
+  END VPWR
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met4 ;
+        RECT  2481.94 10.64 2483.54 2638.64 ;
+        RECT  2328.34 10.64 2329.94 2638.64 ;
+        RECT  2174.74 10.64 2176.34 2638.64 ;
+        RECT  2021.14 10.64 2022.74 2638.64 ;
+        RECT  1867.54 10.64 1869.14 2638.64 ;
+        RECT  1713.94 10.64 1715.54 2638.64 ;
+        RECT  1560.34 10.64 1561.94 2638.64 ;
+        RECT  1406.74 10.64 1408.34 2638.64 ;
+        RECT  1253.14 10.64 1254.74 2638.64 ;
+        RECT  1099.54 10.64 1101.14 2638.64 ;
+        RECT  945.94 10.64 947.54 2638.64 ;
+        RECT  792.34 10.64 793.94 2638.64 ;
+        RECT  638.74 10.64 640.34 2638.64 ;
+        RECT  485.14 10.64 486.74 2638.64 ;
+        RECT  331.54 10.64 333.14 2638.64 ;
+        RECT  177.94 10.64 179.54 2638.64 ;
+        RECT  24.34 10.64 25.94 2638.64 ;
+    END
+  END VGND
+  OBS
+    LAYER nwell ;
+     RECT  5.52 10.64 2633.84 2638.64 ;
+    LAYER pwell ;
+     RECT  5.52 10.64 2633.84 2638.64 ;
+    LAYER li1 ;
+     RECT  5.52 10.64 2633.84 2638.64 ;
+    LAYER met1 ;
+     RECT  5.52 10.64 2633.84 2638.64 ;
+    LAYER met2 ;
+     RECT  5.52 10.64 2633.84 2638.64 ;
+    LAYER met3 ;
+     RECT  5.52 10.64 2633.84 2638.64 ;
+    LAYER met4 ;
+     RECT  5.52 10.64 2633.84 2638.64 ;
+  END
+END decimator
+END LIBRARY

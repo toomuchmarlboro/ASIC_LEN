@@ -1,0 +1,296 @@
+{
+ "vccd1_n": [
+  [
+   "pad_vccd1_n",
+   "VCCD_PAD"
+  ]
+ ],
+ "vssd1_n": [
+  [
+   "pad_vssd1_n",
+   "VSSD_PAD"
+  ]
+ ],
+ "sdata_in_A": [
+  [
+   "pad_sdata_in_A",
+   "PAD"
+  ]
+ ],
+ "i2c_scl": [
+  [
+   "pad_i2c_scl",
+   "PAD"
+  ]
+ ],
+ "i2c_sda": [
+  [
+   "pad_i2c_sda",
+   "PAD"
+  ]
+ ],
+ "adc_rst_n": [
+  [
+   "pad_adc_rst_n",
+   "PAD"
+  ]
+ ],
+ "sdata_in_B": [
+  [
+   "pad_sdata_in_B",
+   "PAD"
+  ]
+ ],
+ "clk_24m576": [
+  [
+   "pad_clk_24m576",
+   "PAD"
+  ]
+ ],
+ "bclk_out": [
+  [
+   "pad_bclk_out",
+   "PAD"
+  ]
+ ],
+ "lrclk_out": [
+  [
+   "pad_lrclk_out",
+   "PAD"
+  ]
+ ],
+ "vddio_n": [
+  [
+   "pad_vddio_n",
+   "VDDIO_PAD"
+  ]
+ ],
+ "sdata_in_C": [
+  [
+   "pad_sdata_in_C",
+   "PAD"
+  ]
+ ],
+ "vssio_n": [
+  [
+   "pad_vssio_n",
+   "VSSIO_PAD"
+  ]
+ ],
+ "vssd_w": [
+  [
+   "pad_vssd_w",
+   "VSSD_PAD"
+  ]
+ ],
+ "rmii_tx_en": [
+  [
+   "pad_rmii_tx_en",
+   "PAD"
+  ]
+ ],
+ "rmii_txd0": [
+  [
+   "pad_rmii_txd0",
+   "PAD"
+  ]
+ ],
+ "rmii_txd1": [
+  [
+   "pad_rmii_txd1",
+   "PAD"
+  ]
+ ],
+ "eth_mdc": [
+  [
+   "pad_eth_mdc",
+   "PAD"
+  ]
+ ],
+ "eth_mdio": [
+  [
+   "pad_eth_mdio",
+   "PAD"
+  ]
+ ],
+ "phy_rst_n": [
+  [
+   "pad_phy_rst_n",
+   "PAD"
+  ]
+ ],
+ "rmii_crs_dv": [
+  [
+   "pad_rmii_crs_dv",
+   "PAD"
+  ]
+ ],
+ "rmii_rxd0": [
+  [
+   "pad_rmii_rxd0",
+   "PAD"
+  ]
+ ],
+ "rmii_rxd1": [
+  [
+   "pad_rmii_rxd1",
+   "PAD"
+  ]
+ ],
+ "vccd_w": [
+  [
+   "pad_vccd_w",
+   "VCCD_PAD"
+  ]
+ ],
+ "rmii_ref_clk": [
+  [
+   "pad_rmii_ref_clk",
+   "PAD"
+  ]
+ ],
+ "clk_50m_board": [
+  [
+   "pad_clk_50m_board",
+   "PAD"
+  ]
+ ],
+ "vddio_e": [
+  [
+   "pad_vddio_e",
+   "VDDIO_PAD"
+  ]
+ ],
+ "test_led": [
+  [
+   "pad_test_led",
+   "PAD"
+  ]
+ ],
+ "debug_led_tx": [
+  [
+   "pad_debug_led_tx",
+   "PAD"
+  ]
+ ],
+ "debug_led_rx": [
+  [
+   "pad_debug_led_rx",
+   "PAD"
+  ]
+ ],
+ "buffer_state": [
+  [
+   "pad_buffer_state",
+   "PAD"
+  ]
+ ],
+ "rst_n": [
+  [
+   "pad_rst_n",
+   "PAD"
+  ]
+ ],
+ "en_15v": [
+  [
+   "pad_en_15v",
+   "PAD"
+  ]
+ ],
+ "en_48v": [
+  [
+   "pad_en_48v",
+   "PAD"
+  ]
+ ],
+ "i2c2_scl": [
+  [
+   "pad_i2c2_scl",
+   "PAD"
+  ]
+ ],
+ "i2c2_sda": [
+  [
+   "pad_i2c2_sda",
+   "PAD"
+  ]
+ ],
+ "clkmon_audio_ok": [
+  [
+   "pad_clkmon_audio_ok",
+   "PAD"
+  ]
+ ],
+ "clkmon_rmii_ok": [
+  [
+   "pad_clkmon_rmii_ok",
+   "PAD"
+  ]
+ ],
+ "clkmon_board_ok": [
+  [
+   "pad_clkmon_board_ok",
+   "PAD"
+  ]
+ ],
+ "clkmon_rosc_div": [
+  [
+   "pad_clkmon_rosc_div",
+   "PAD"
+  ]
+ ],
+ "vssa_s": [
+  [
+   "pad_vssa_s",
+   "VSSA_PAD"
+  ]
+ ],
+ "vccd1_s": [
+  [
+   "pad_vccd1_s",
+   "VCCD_PAD"
+  ]
+ ],
+ "vssd1_s": [
+  [
+   "pad_vssd1_s",
+   "VSSD_PAD"
+  ]
+ ],
+ "vdda_s": [
+  [
+   "pad_vdda_s",
+   "VDDA_PAD"
+  ]
+ ],
+ "vccd1_s2": [
+  [
+   "pad_vccd1_s2",
+   "VCCD_PAD"
+  ]
+ ],
+ "vssd1_s2": [
+  [
+   "pad_vssd1_s2",
+   "VSSD_PAD"
+  ]
+ ],
+ "vssio_s": [
+  [
+   "pad_vssio_s",
+   "VSSIO_PAD"
+  ]
+ ],
+ "vccd1_s3": [
+  [
+   "pad_vccd1_s3",
+   "VCCD_PAD"
+  ]
+ ],
+ "vssd1_s3": [
+  [
+   "pad_vssd1_s3",
+   "VSSD_PAD"
+  ]
+ ]
+}

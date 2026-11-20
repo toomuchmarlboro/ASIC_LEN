@@ -826,3 +826,41 @@ in the dates GDSII stores per cell, same size). Core `core17`.
 Files as `chip5`'s list (`chip_flow.py` unchanged, `58a1c9db58856cb8…`),
 except `chip.sdc` `f9c2f965a0ee9f37…` and `config.json` `a6e96f7f3d708c4b…`
 (core `core17`).
+
+## chip24p-chip24s — 2026-11-13/17 — second-filing chip, polyphase macro
+
+Five full-chip runs with the `decimpoly1` macro. Outcomes, causes and the
+change after each are in [floorplan24.md](floorplan24.md) ("The polyphase
+macro"); in short: chip24p (floating n-wells east of lane C, via spacing),
+chip24q (stopped: 1.0 ns hold margins flooded routing), chip24r (buffer
+chains dragged by fencing, power short into the pad buses), chip24s (clean
+LVS/DRC/XOR, hold -1.16 ns at tt from small buffers over the macros).
+
+## chip24t — 2026-11-17/18 — second-filing chip: LVS clean, timing met at tt
+
+`olrun "cd <repo> && python3 chip24/chip_flow.py chip24/config.json chip24t"`,
+23:21 to 04:21 (5 h). chip24s plus `uatr_upsize_long` in
+`flow/fence_dpl.tcl`.
+
+| | |
+| --- | --- |
+| Outcome | flow complete to `72-misc-reportmanufacturability`; exit status 2 from the deferred hold check (`max_tt`, 2 paths). No `final/` folder |
+| DRC, full GDSII | KLayout **0** |
+| DRC, Magic | **8** `met2.3b` at two east pads (ours, [drc.md](drc.md) R1); 7 `nwell.4` on the ring alone |
+| Routing rules | **0** |
+| XOR | **0** |
+| LVS | **0** errors |
+| Antenna | **1** net (`net11019`, 1.40 times the limit), deferred |
+| Power grid | **0**: 6 tabs by pdngen, 10 by `UATR.PadPowerStraps`, 388 via stacks |
+| Timing, `nom_tt` | setup **+5.808 ns**, hold **+0.020 ns**, no violations |
+| Timing, other corners | [drc.md](drc.md) R3: setup -6.18 ns (`max_ss`), hold -2.36 ns (`max_ss`, I/O), -0.30 ns (`max_ff`), -0.17 ns (`max_tt`) |
+| Gate level | `NETLIST=chip24/runs/chip24t/51-openroad-fillinsertion/chip_top.nl.v bash tb/run_chip24_gate.sh .sim/chip24t_gate`: tests 1-4 pass, 17 packets each, clock monitor flags all three clocks ok (`.sim/chip24t_gate.log`) |
+| Die | 5 724 × 3 104 µm = 17.767 mm² |
+| GDSII | `chip24/runs/chip24t/56-uatr-klayoutstreamout/chip_top.klayout.gds`, 488 869 706 bytes, sha256 `0361e19662fd653d…` |
+
+Input files (sha256, first 16): `chip24/config.json` `f455a487a5ee4208`,
+`chip24/pdn_cfg.tcl` `4a2b4a9d8606b6e7`, `chip24/chip.sdc`
+`74d84a1575ce6e34`, `chip24/pad_power.py` `ff1c333d34d4131a`,
+`chip24/chip_flow.py` `240c1293555c91ed`, `chip24/floorplan.py`
+`5cc71c33beac71bd`, `flow/fence_dpl.tcl` `efdd47b2cab9aaf0`,
+`flow/fences.py` `8567ba80bb8e35dd`. Macro views from `runs/decimpoly1/final`.

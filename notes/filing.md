@@ -9,6 +9,10 @@ below) inside an I/O ring of SkyWater's pad cells, `gds/chip_top_chip8.gds.gz`
 antenna and the chip-level timing pass; Magic reports 8 `nwell.4` errors, all
 inside SkyWater's 3.3 V pad abstracts, waived as W1 ([drc.md](drc.md)).
 
+**Second filing, run `chip24t`:** its text, figures and filled forms are in
+[filing24.md](filing24.md) and `filing_templates/filled/chip24t/`. This file
+stays the first filing's (`chip8`).
+
 **The ring is SkyWater's and Efabless's layout, copied unchanged.** The
 ownership claim therefore covers the core and its placement in the ring, not
 the I/O cells, and the uraian says so. This is the conflict with CLAUDE.md

@@ -42,6 +42,7 @@ BLOCKS = [
     ("u_adau_sequencer", "adau1978_sequencer, I2C bus 1"),
     ("u_i2c_master_2", "i2c_master, bus 2"),
     ("u_adau_sequencer_2", "adau1978_sequencer, bus 2"),
+    ("u_clkmon", "clk_monitor: ring oscillator, loss-of-clock monitor"),  # 2nd filing
 ]
 GLUE = "glue"
 GLUE_DESC = "top-level glue: synchronisers, arbiter, status, LEDs"
@@ -53,6 +54,7 @@ NET_OWNER = {
     "fmt_data": "u_merge", "fmt_valid": "u_merge",
     "ch_data_a_int": "u_rx_a", "ch_data_b_int": "u_rx_b", "ch_data_c_int": "u_rx_c",
     "merge_c_out": "u_merge_c",
+    "tdm16_out_int": "u_merge",       # second filing: merge A+B output, into u_decim_a/b
     "b2_ena": "u_adau_sequencer_2", "b2_addr": "u_adau_sequencer_2",
     "b2_reg_addr": "u_adau_sequencer_2", "b2_data_wr": "u_adau_sequencer_2",
     "b2_rd_mode": "u_adau_sequencer_2", "b2_probe": "u_adau_sequencer_2",
@@ -88,6 +90,7 @@ _PREFIXES = sorted((b for b, _ in BLOCKS), key=len, reverse=True)  # u_udp_rx be
 def net_owner(net):
     """Block named by a net's own name, GLUE, or "" if the name says nothing."""
     n = net.replace("\\", "")
+    n = re.sub(r"^u_core\.", "", n)   # chip24: the core is flattened into chip_top
     for p in _PREFIXES:
         if n.startswith(p + "."):
             return p
@@ -95,6 +98,10 @@ def net_owner(net):
     idx = re.search(r"\[(\d+)\]", n)
     if base == "fmt_data" and idx and int(idx.group(1)) < 192:
         return "u_merge_c"            # fmt_data = A&B (575:192) & C (191:0), patch 0010
+    if base == "n543":                # GHDL's name for that same concatenation, which
+        # synthesis keeps as the net name when fmt_data no longer uses it (second
+        # filing: the merge outputs go to the decimator macros instead)
+        return "u_merge_c" if idx and int(idx.group(1)) < 192 else "u_merge"
     if base in NET_OWNER:
         return NET_OWNER[base] or GLUE
     if re.fullmatch(r"n\d+", base):   # GHDL's name for a top_system signal

@@ -24,12 +24,14 @@ if [ -n "$NETLIST" ]; then
     iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY= -o t.vvp -s tb_top24 "$HERE/tb_top24.v" \
         "$NETLIST" "$LIB/primitives.v" "$LIB/sky130_fd_sc_hd.v"
 else
-    iverilog -g2005 -o t.vvp -s tb_top24 "$HERE/tb_top24.v" "$ROOT"/src/*.v
+    # CLKMON_BEHAVIOURAL: delay-based ring in src/clk_monitor.v (no cell models)
+    iverilog -g2005 -DCLKMON_BEHAVIOURAL -o t.vvp -s tb_top24 "$HERE/tb_top24.v" "$ROOT"/src/*.v
 fi
 
 fail=0
 run() { out="$(vvp -n t.vvp "$@")"; echo "$out" | grep -v '\$finish'; echo "$out" | grep -q "TOP24 PASS" || fail=1; }
-for t in 1 2 3 4; do run +test=$t +us=3000; done
+# 6 ms: decimated packets come at 3000/s (8 audio frames each at 24 kHz)
+for t in 1 2 3 4; do run +test=$t +us=${US:-6000}; done
 [ $I2C -eq 1 ] && run +test=5 +us=400000
 
 [ $fail -eq 0 ] && echo "ALL TOP24 CASES PASS" || { echo "SOME TOP24 CASE FAILED"; exit 1; }

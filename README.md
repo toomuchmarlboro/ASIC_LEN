@@ -1,117 +1,149 @@
-# ASIC port of UATR_TDM
+# UATR_TDM ASIC layout
 
-SKY130 layout of the UATR_TDM receiver, for registering the layout design
-(DTLST) with DJKI. It is not going to be fabricated — the GDSII *is* the thing
-being registered, so "does it tape out" is not a question anyone needs to
-answer here.
+Integrated-circuit layout design of the UATR_TDM 24-channel acoustic
+acquisition and Ethernet framing system, in SkyWater SKY130 (130 nm), prepared
+for PT Len Industri (Persero) for registration as a Desain Tata Letak Sirkuit
+Terpadu (DTLST) with DJKI Indonesia.
 
-The FPGA version is the real product and it is running on hardware right now.
-Nothing in this repo touches it. The RTL lives in the `TDM_UATR` repo and is
-read-only as far as we're concerned.
+The layout is a registration deliverable. It is not intended for fabrication:
+the GDSII file is the subject of the registration. The FPGA version of the
+system is the operating product and is not modified by anything in this
+repository.
 
-## What's here
+## What the chip does
 
-```
-src/        converted Verilog
-tb/         testbenches
-notes/      everything about why. start at notes/README.md
-config*.json  OpenLane configs
-```
-
-`config_tdm8_rx.json` is the single-module one for Phase 0.
-`config.json` is the full chip and won't work until there's a `top_system` to
-point it at.
-
-## Where it's at
-
-Phase 0 is done. `tdm8_rx` is converted, verified against the original VHDL
-(0 mismatches), and has been through the full OpenLane flow on the lab server:
-GDSII produced, LVS and DRC clean, setup met at 40 ns and hold met in every
-corner. Post-route it is 1 822 instances and 19 446 µm² of cells on a
-211 x 222 µm die. The synthesised and post-route netlists were both simulated
-against the RTL and the VHDL, six cases each, and match.
-
-The first run was bigger, 2 552 instances and 23 259 µm², and had 33 fanout
-violations. The reset port was made active-low, the hold margin set to 0 and
-CTS clustering tightened; what each change bought and what it cost is in
-[notes/phase0.md](notes/phase0.md) and [notes/runs.md](notes/runs.md). One
-consequence carries forward: converted modules take an active-low `rst_n`
-([notes/decisions.md](notes/decisions.md)).
-
-Phase 1 is done: the PLL is gone, the Altera FIFO is replaced by a 512 x 8
-Gray-pointer FIFO of our own, and the three `inout` ports are split. The three
-changes live as patches against the vendored FPGA VHDL, each verified against
-the original by simulation.
-
-Phase 2 is done: `src/` now holds the whole chip as generated Verilog-2005,
-converted from the VHDL in one `ghdl --synth` pass so the top's generic values
-are applied. It synthesises on its own to 637 096 cells and 4.21 mm² on
-sky130, with no vendor references, and 10 of the 12 checkable modules are
-**formally proven** equivalent to the VHDL they came from. The decimator is
-about 95 % of the area. Details in [notes/conversion.md](notes/conversion.md).
-
-Phase 3 is done too, though most of it fell out of the earlier phases: the top
-level has 30 ports and no `inout`, three clock domains rather than the two the
-brief assumed, and a CDC inventory that found six crossings besides the FIFO.
-Two of them were weaknesses worth fixing rather than noting, and patches 0004
-and 0005 fix them: every domain now gets its reset release through two of its
-own flops, and the I2C pads are synchronised before `i2c_master` sees them.
-Cost for the pair: 31 cells and 185 µm² on a 4.21 mm² chip. The design is
-deliberately no longer bit-identical to the FPGA original — each domain leaves
-reset two clocks later — and that shift was measured rather than assumed. See
-[notes/integration.md](notes/integration.md).
-
-Phases 1 through 5, and the deadlines, are in [WORKFLOW.md](WORKFLOW.md).
-
-## Running things
-
-Synthesis, on Windows, with the liberty dropped in `pdk/`:
+Twenty-four audio channels arrive on three TDM lines from ADC parts. The chip
+captures them, decimates them from 96 kHz to 24 kHz, packs them into
+UDP packets and sends them over Ethernet (RMII). An I2C sequencer configures
+the ADCs at boot. A clock monitor watches the three clocks.
 
 ```
-yosys -s synth_tdm8_rx.ys
+ sdata_in A/B/C -> tdm8_rx x3 -> merge -> decimator x3 (96 -> 24 kHz)
+                -> packet formatter -> CDC FIFO -> UDP / ARP -> RMII -> Ethernet pads
+                              clk_monitor (ring oscillator) -> clkmon_* pins
 ```
 
-The equivalence check, which compiles the original VHDL and the converted
-Verilog into one simulation and compares them every BCLK:
+| Block | Function |
+| --- | --- |
+| `tdm8_rx` (x3) | TDM receivers, 8 channels per line |
+| `tdm16_merge` | merges lines |
+| `decimator` (x3) | 8-channel two-stage halfband FIR, 96 to 24 kHz, one hard macro per line |
+| `packet_formatter`, `udp_tx_core`, `arp_responder`, `udp_rx_core` | Ethernet framing |
+| `async_fifo` | dual-clock FIFO between the audio and Ethernet clock domains |
+| `rmii_tx`, `rmii_rx` | RMII MAC |
+| `i2c_master`, `adau_sequencer` | ADC configuration at boot, two I2C buses |
+| `clk_monitor` | ring oscillator of explicit SKY130 cells; flags loss of the audio, RMII and board clocks |
+
+## Two filings
+
+| | First filing, `chip8` | Second filing, `chip24` |
+| --- | --- | --- |
+| Filed | 2026-11-09 | in preparation |
+| Channels, sample rate | 24, 96 kHz | 24, 96 kHz in, 24 kHz decimated out |
+| Decimator | none | 3 x 8-channel hard macros |
+| Clock monitor | none | ring oscillator, 4 `clkmon_*` pins |
+| Floorplan | one flat block in a pad ring | pad ring, 3 macro lanes, front-end band, back-end column |
+| Pads | SkyWater `sky130_ef_io` ring | same ring, 49 pads, 4 core supply pairs |
+| Layout run | `chip8` | `chip24t` |
+| Die | 1 870 × 1 880 µm | 5 724 × 3 104 µm |
+| Checks | DRC, LVS, XOR, antenna 0 (Magic 8 in the pad abstracts, waived); timing met in 9 corners | LVS, XOR, KLayout DRC 0; Magic 8, antenna 1; timing met at the typical corner, gate-level tests pass ([notes/drc.md](notes/drc.md)) |
+
+## Floorplan (second filing)
+
+![chip24 floorplan](notes/figures/chip24_preview_floorplan.png)
+
+The three decimator macros sit side by side under their own TDM input pads.
+The front-end blocks form a band above them, and the Ethernet blocks form a
+column on the west side, facing the Ethernet pads. Geometry is generated by
+`chip24/floorplan.py`; the reasoning is in
+[notes/floorplan24.md](notes/floorplan24.md).
+
+## Power plan
+
+![chip24 power plan](notes/figures/chip24_preview_power.png)
+
+A vccd1/vssd1 pad pair under each decimator lane and one more pair at the top
+feed a core ring and a met4/met5 grid; the macros tie into that grid. See
+[notes/power.md](notes/power.md).
+
+The two figures above are the preview at the die size of the 2300 µm macro
+(8084 x 5014 µm). They are regenerated when the macro and the chip are final.
+
+## Status
+
+| Item | State |
+| --- | --- |
+| RTL, Verilog-2005, no third-party IP | done; full-chip tests 1-4 pass |
+| Decimator, 8 channels (gain fixed) | done; verified against an integer model and reference vectors |
+| Clock monitor RTL | done; behavioural test passes. The ring frequency (about 40 MHz at the typical corner) is a static timing estimate only |
+| Decimator macro layout | in progress, `decim8l30b` |
+| Full chip layout, DRC, LVS | not started |
+
+Limits to state in the filing: the 24-channel decimated build has not run on
+the FPGA, so no hardware proof is claimed for it, and IR drop is not checked.
+
+## Repository layout
 
 ```
-bash tb/run_tdm8_rx_equiv.sh
+src/         Verilog-2005 RTL (top_system.v and decimator.v are hand-maintained)
+tb/          testbenches and figure scripts
+synth/       VHDL to Verilog conversion, decimator generator, equivalence checks
+flow/        custom OpenLane flow: block fences, post-routing antenna repair
+chip24/      second-filing chip: floorplan, pad ring, power plan, chip flow
+macros/      decimator macro views
+config*.json OpenLane configurations
+notes/       the reasoning behind every decision; start at notes/README.md
 ```
 
-That one needs ModelSim ASE and a clone of `TDM_UATR` next to this repo. Questa
-is also installed on the laptop but its `vsim` wants a licence, so ASE it is.
+## How to run
 
-OpenLane, on the server (rootless Nix, see `notes/environment.md`):
+Tools: OpenLane 2.3.10 (through nix-portable), SKY130A, Icarus Verilog, GHDL,
+Python 3. The helpers `tbrun` (simulation shell) and `olrun` (OpenLane shell)
+are defined in [notes/environment.md](notes/environment.md). Run long jobs in
+tmux.
 
-```
-cd ~/openlane2 && nix-shell
-openlane --run-tag tdm8rx4 <this repo>/config_tdm8_rx.json
-```
+1. Simulate the RTL:
 
-Gate-level and equivalence check on the server, inside a shell with GHDL and
-Icarus (`notes/environment.md`, `tbrun`):
+   ```
+   tbrun "cd <repo> && bash tb/run_top24.sh"
+   tbrun "cd <repo> && bash tb/run_decim8.sh vec"
+   tbrun "cd <repo> && bash tb/run_clk_monitor.sh rtl"
+   ```
 
-```
-bash tb/run_tdm8_rx_gate.sh runs/tdm8rx4/final/nl/tdm8_rx.nl.v
-```
+2. Harden the decimator macro (5 to 12 hours; routing is the slow step):
 
-## Rules worth knowing before you change anything
+   ```
+   olrun "cd <repo> && python3 flow/uatr_flow.py config_decim_lane30b.json decim8l30b --overwrite"
+   ```
 
-No Altera IP anywhere in `src/`. The megafunctions get reimplemented, not
-wrapped or stubbed — the ownership declaration says the design is ours and it
-has to actually be true.
+3. Generate the floorplan and the pad ring. `MACRO_W` in
+   `chip24/floorplan.py` must match the macro width, and the `MACROS` entry in
+   `chip24/config.json` must point at the macro's `final/` folder.
 
-`C_BIT_ADJ = -1` in `tdm8_rx` was found by measurement on real hardware, not
-derived. Leave it alone. Same for the 264-bit and 192-bit widths.
+   ```
+   python3 chip24/floorplan.py
+   python3 chip24/pads.py <path to sky130_ef_io.lef>
+   ```
 
-Conversions are meant to be boring. If a module comes out cleaner than the VHDL
-did, something got changed that shouldn't have.
+4. Run the full chip (2 to 3 hours):
 
-The rest is in [CLAUDE.md](CLAUDE.md).
+   ```
+   olrun "cd <repo> && python3 chip24/chip_flow.py chip24/config.json chip24run --overwrite"
+   ```
 
-## Notes
+5. Redraw the figures:
 
-Write them as you go. A number with no command next to it is not reproducible,
-and if originality ever gets challenged, `notes/provenance.md` — the chain from
-our VHDL to the GDSII — is the evidence. That's the whole reason the paperwork
-matters more than usual here.
+   ```
+   python3 tb/floorplan_chip24.py <chip.def> chip24/floorplan.json <sky130_ef_io.lef> <decimator.lef> notes/figures/chip24
+   ```
+
+## Rules
+
+No third-party IP in the layout or the RTL. Verilog-2005 only. The FPGA
+sources and `legacy/` are read-only. Commits and pushes are made by the
+repository owner. More in [CLAUDE.md](CLAUDE.md).
+
+## Provenance
+
+`notes/provenance.md` records the chain from the original VHDL to the GDSII,
+and `notes/decisions.md` records each design decision and its reason.

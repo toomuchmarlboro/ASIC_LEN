@@ -18,6 +18,14 @@ if { [info exists ::env(DRT_MIN_LAYER)] } { set min_layer $::env(DRT_MIN_LAYER) 
 set max_layer $::env(RT_MAX_LAYER)
 if { [info exists ::env(DRT_MAX_LAYER)] } { set max_layer $::env(DRT_MAX_LAYER) }
 
+# The incremental global reroute inside repair_antennas tries to clear any
+# remaining global-routing overflow before it returns. On a design routed with
+# GRT_ALLOW_CONGESTION (decim8l30b) that loop ran single-threaded for 5 h
+# without progress (gdb: GlobalRouter::updateDirtyRoutes -> getCongestionNets).
+# Detailed routing, not the global route, decides the real wires here, so let
+# the incremental reroute keep its overflow. No effect on a design without it.
+grt::set_allow_congestion 1
+
 set diode [lindex [split $::env(DIODE_CELL) "/"] 0]
 set max_passes $::env(UATR_DRT_ANTENNA_PASSES)
 

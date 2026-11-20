@@ -18,9 +18,11 @@ LibreOffice (a nix-portable one works, see notes/filing.md):
       "filing_templates/Surat Pernyataan Pengalihan Hak Atas Desain Tata Letak Sirkuit Terpadu.doc" \\
       "filing_templates/Surat Keterangan Telah Dieksploitasi Secara Komersial Desain Tata Letak Sirkuit Terpadu.doc"
 
-tag names the filed run (default chip8; full14 also known) and picks figures 1-5.
-The text and the extra figures 6-22 come from notes/filing.md and are chip8's; for
-another run change them there first (table "If another run is filed"). What this
+tag names the filed run (default chip8; full14 and chip24t also known) and picks
+figures 1-5. The text and the extra figures come from notes/filing.md (chip8's,
+figures 6-22) or, for chip24t, the second filing, from notes/filing24.md (figures
+6-23); for another run change them there first (table "If another run is
+filed"). What this
 leaves empty is the owner's: the designers'
 name, occupation and address, and the Pengalihan, which only an institution as
 applicant needs.
@@ -74,8 +76,8 @@ def groups(lines):
     return out
 
 
-def read_text():
-    md = FILING.read_text(encoding="utf-8")
+def read_text(filing=FILING):
+    md = filing.read_text(encoding="utf-8")
     title = " ".join(quote_after(md, "**Working title**")).strip()
     sub = lambda s: s.replace("[JUDUL]", title)
     gs = groups(quote_after(md, "**Under *Uraian Desain Tata Letak Sirkuit Terpadu*:**"))
@@ -96,7 +98,7 @@ def read_text():
             break
         _, n, cap, f, _ = [c.strip() for c in ln.split("|")]
         extras.append((cap, ROOT / f.strip("`")))
-    assert len(extras) == len(extra_lines) == 17, (len(extras), len(extra_lines))
+    assert len(extras) == len(extra_lines) >= 1, (len(extras), len(extra_lines))
     for n, (cap, path) in enumerate(extras, 6):
         assert cap.startswith(f"GAMBAR {n}:") and extra_lines[n - 6].startswith(f"Gambar {n},"), n
         assert path.is_file(), path
@@ -347,14 +349,18 @@ def main():
         sys.exit(__doc__)
     srcdir, outdir = Path(sys.argv[1]), Path(sys.argv[2])
     tag = sys.argv[3] if len(sys.argv) > 3 else "chip8"
-    if tag not in ("chip8", "full14"):
-        sys.exit(f"tag {tag}: figures 1-5 are known for chip8 and full14 only")
-    if tag != "chip8":
+    if tag not in ("chip8", "full14", "chip24t"):
+        sys.exit(f"tag {tag}: figures 1-5 are known for chip8, full14 and chip24t only")
+    if tag == "full14":
         print("warning: the text and figures 6-22 in filing.md are chip8's", file=sys.stderr)
     outdir.mkdir(parents=True, exist_ok=True)
-    title, paras, specs, figs, extra_lines, extras = read_text()
+    title, paras, specs, figs, extra_lines, extras = read_text(
+        ROOT / "notes" / "filing24.md" if tag == "chip24t" else FILING)
 
-    if tag == "chip8":      # the padded chip; figures 3-5 are drawn for its core, core17
+    if tag == "chip24t":    # the second filing; figures 3-5 from tb/filing_diagrams24_ds.py
+        pics = [FIGDIR / "padring_chip24t_die_all.png", FIGDIR / "padring_chip24t_floorplan.png"]
+        d = "chip24t"
+    elif tag == "chip8":    # the padded chip; figures 3-5 are drawn for its core, core17
         pics = [FIGDIR / "padring_chip8_die_all.png", FIGDIR / "padring_chip8_floorplan_filing.png"]
         d = "core17"
     else:

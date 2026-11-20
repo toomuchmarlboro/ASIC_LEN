@@ -15,6 +15,15 @@ L="$ROOT/legacy/rtl"
 W="${WORK:-$ROOT/.sim/convert}"
 COMMIT="$(git -C "${TDM_UATR:-$HOME/UATR_TDM}" rev-parse HEAD 2>/dev/null || echo unknown)"
 
+# Second filing (2026-11-10): src/top_system.v and src/decimator.v are now
+# hand-maintained (rtl_change_review.md). Regenerating would silently drop the
+# decimators and the clock monitor, so refuse unless explicitly forced.
+if ! head -1 "$ROOT/src/top_system.v" | grep -q '^// DO NOT EDIT' && [ "${FORCE_REGEN:-0}" != 1 ]; then
+    echo "src/top_system.v is hand-maintained; not overwriting it." >&2
+    echo "Set FORCE_REGEN=1 only to rebuild the first-filing (96 kHz) design." >&2
+    exit 1
+fi
+
 mkdir -p "$W"; cd "$W"; rm -f *.vhd *.v *.cf
 
 patch -s -o t1.vhd "$L/top_system.vhd" "$ROOT/patches/0001-top-system-remove-pll.patch"

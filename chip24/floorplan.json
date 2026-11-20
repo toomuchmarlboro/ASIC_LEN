@@ -1,0 +1,291 @@
+{
+ "die": [
+  5724,
+  3104
+ ],
+ "core_area": [
+  242,
+  242,
+  5482,
+  2862
+ ],
+ "regions": {
+  "column": [
+   262,
+   262,
+   742,
+   2842
+  ],
+  "band": [
+   802,
+   2362,
+   5422,
+   2842
+  ]
+ },
+ "macros": [
+  {
+   "inst": "u_core.u_decim_a",
+   "cell": "decimator",
+   "x": 802,
+   "y": 262,
+   "w": 1500,
+   "h": 2000,
+   "orient": "R0",
+   "lane": "A"
+  },
+  {
+   "inst": "u_core.u_decim_b",
+   "cell": "decimator",
+   "x": 2362,
+   "y": 262,
+   "w": 1500,
+   "h": 2000,
+   "orient": "R0",
+   "lane": "B"
+  },
+  {
+   "inst": "u_core.u_decim_c",
+   "cell": "decimator",
+   "x": 3922,
+   "y": 262,
+   "w": 1500,
+   "h": 2000,
+   "orient": "R0",
+   "lane": "C"
+  }
+ ],
+ "fences": [
+  {
+   "block": "u_rx_a",
+   "x0": 802,
+   "y0": 2362,
+   "x1": 1177.5,
+   "y1": 2842,
+   "cell_area_um2": 14096,
+   "utilisation": 0.078
+  },
+  {
+   "block": "u_merge",
+   "x0": 1185.5,
+   "y0": 2362,
+   "x1": 1561.0,
+   "y1": 2842,
+   "cell_area_um2": 4415,
+   "utilisation": 0.024
+  },
+  {
+   "block": "u_i2c_master",
+   "x0": 1569.0,
+   "y0": 2362,
+   "x1": 1944.5,
+   "y1": 2842,
+   "cell_area_um2": 5846,
+   "utilisation": 0.032
+  },
+  {
+   "block": "u_adau_sequencer",
+   "x0": 1952.5,
+   "y0": 2362,
+   "x1": 2328.0,
+   "y1": 2842,
+   "cell_area_um2": 9666,
+   "utilisation": 0.054
+  },
+  {
+   "block": "u_rx_b",
+   "x0": 2336.0,
+   "y0": 2362,
+   "x1": 2831.713,
+   "y1": 2842,
+   "cell_area_um2": 14561,
+   "utilisation": 0.061
+  },
+  {
+   "block": "u_fmt",
+   "x0": 2839.713,
+   "y0": 2362,
+   "x1": 3384.287,
+   "y1": 2842,
+   "cell_area_um2": 32957,
+   "utilisation": 0.126
+  },
+  {
+   "block": "u_master",
+   "x0": 3392.287,
+   "y0": 2362,
+   "x1": 3888.0,
+   "y1": 2842,
+   "cell_area_um2": 611,
+   "utilisation": 0.003
+  },
+  {
+   "block": "u_rx_c",
+   "x0": 3896.0,
+   "y0": 2362,
+   "x1": 4194.8,
+   "y1": 2842,
+   "cell_area_um2": 13932,
+   "utilisation": 0.097
+  },
+  {
+   "block": "u_merge_c",
+   "x0": 4202.8,
+   "y0": 2362,
+   "x1": 4501.6,
+   "y1": 2842,
+   "cell_area_um2": 7207,
+   "utilisation": 0.05
+  },
+  {
+   "block": "u_i2c_master_2",
+   "x0": 4509.6,
+   "y0": 2362,
+   "x1": 4808.4,
+   "y1": 2842,
+   "cell_area_um2": 4245,
+   "utilisation": 0.03
+  },
+  {
+   "block": "u_adau_sequencer_2",
+   "x0": 4816.4,
+   "y0": 2362,
+   "x1": 5115.2,
+   "y1": 2842,
+   "cell_area_um2": 7358,
+   "utilisation": 0.051
+  },
+  {
+   "block": "u_clkmon",
+   "x0": 5123.2,
+   "y0": 2362,
+   "x1": 5422.0,
+   "y1": 2842,
+   "cell_area_um2": 1981,
+   "utilisation": 0.014
+  },
+  {
+   "block": "u_rmii_rx",
+   "x0": 262,
+   "y0": 262,
+   "x1": 742,
+   "y1": 398.832,
+   "cell_area_um2": 5485,
+   "utilisation": 0.084
+  },
+  {
+   "block": "u_rmii",
+   "x0": 262,
+   "y0": 406.832,
+   "x1": 742,
+   "y1": 543.663,
+   "cell_area_um2": 6271,
+   "utilisation": 0.095
+  },
+  {
+   "block": "u_udp_rx",
+   "x0": 262,
+   "y0": 551.663,
+   "x1": 742,
+   "y1": 688.495,
+   "cell_area_um2": 1315,
+   "utilisation": 0.02
+  },
+  {
+   "block": "u_arp",
+   "x0": 262,
+   "y0": 696.495,
+   "x1": 742,
+   "y1": 833.326,
+   "cell_area_um2": 6491,
+   "utilisation": 0.099
+  },
+  {
+   "block": "u_udp",
+   "x0": 262,
+   "y0": 841.326,
+   "x1": 742,
+   "y1": 978.158,
+   "cell_area_um2": 2147,
+   "utilisation": 0.033
+  },
+  {
+   "block": "glue",
+   "x0": 262,
+   "y0": 986.158,
+   "x1": 742,
+   "y1": 1122.989,
+   "cell_area_um2": 20971,
+   "utilisation": 0.319
+  },
+  {
+   "block": "u_fifo",
+   "x0": 262,
+   "y0": 1130.989,
+   "x1": 742,
+   "y1": 2842.0,
+   "cell_area_um2": 375135,
+   "utilisation": 0.457
+  }
+ ],
+ "sides": {
+  "N": [
+   "@vccd1",
+   "@vssd1",
+   "sdata_in_A@1552",
+   "i2c_scl",
+   "i2c_sda",
+   "adc_rst_n",
+   "sdata_in_B@2962",
+   "clk_24m576@3262",
+   "bclk_out",
+   "lrclk_out",
+   "@vddio",
+   "sdata_in_C@4672",
+   "@vssio"
+  ],
+  "W": [
+   "@vssd",
+   "rmii_tx_en",
+   "rmii_txd0",
+   "rmii_txd1",
+   "eth_mdc",
+   "eth_mdio",
+   "phy_rst_n",
+   "rmii_crs_dv",
+   "rmii_rxd0",
+   "rmii_rxd1",
+   "@vccd",
+   "rmii_ref_clk",
+   "clk_50m_board"
+  ],
+  "E": [
+   "@vddio",
+   "test_led",
+   "debug_led_tx",
+   "+connect",
+   "debug_led_rx",
+   "buffer_state",
+   "rst_n",
+   "en_15v",
+   "en_48v",
+   "i2c2_scl",
+   "i2c2_sda",
+   "clkmon_audio_ok",
+   "clkmon_rmii_ok",
+   "clkmon_board_ok",
+   "clkmon_rosc_div"
+  ],
+  "S": [
+   "@vssa",
+   "@vccd1@1452",
+   "@vssd1@1652",
+   "@vdda",
+   "@vccd1@2952",
+   "@vssd1@3212",
+   "@vssio",
+   "@vccd1@4572",
+   "@vssd1@4772"
+  ]
+ }
+}

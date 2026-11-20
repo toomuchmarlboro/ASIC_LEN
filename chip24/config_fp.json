@@ -1,0 +1,119 @@
+{
+  "DESIGN_NAME": "chip_top",
+  "VERILOG_FILES": [
+    "dir::chip_top.v",
+    "dir::../src/adau1978_sequencer.v",
+    "dir::../src/adau1978_sequencer_bus2.v",
+    "dir::../src/arp_responder.v",
+    "dir::../src/async_fifo.v",
+    "dir::../src/clk_monitor.v",
+    "dir::../src/crc32.v",
+    "dir::../src/i2c_master.v",
+    "dir::../src/packet_formatter.v",
+    "dir::../src/rmii_rx.v",
+    "dir::../src/rmii_tx.v",
+    "dir::../src/tdm16_merge.v",
+    "dir::../src/tdm8_master.v",
+    "dir::../src/tdm8_rx.v",
+    "dir::../src/top_system.v",
+    "dir::../src/udp_rx_core.v",
+    "dir::../src/udp_tx_core.v"
+  ],
+  "EXTRA_VERILOG_MODELS": [
+    "dir::pad_cells.v"
+  ],
+  "EXTRA_LEFS": [
+    "pdk_dir::libs.ref/sky130_fd_io/lef/sky130_ef_io.lef"
+  ],
+  "EXTRA_GDS_FILES": [
+    "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_fd_io.gds",
+    "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io.gds",
+    "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io__gpiov2_pad_wrapped.gds",
+    "pdk_dir::libs.ref/sky130_fd_io/gds/sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um.gds"
+  ],
+  "MACROS": {
+    "decimator": {
+      "gds": [
+        "/tmp/claude-10004/-mnt-Data1-Peoples-faiz836b-ASIC-LEN/13a655aa-e31c-4a0f-b5cd-c2c42ffe9577/scratchpad/placeholder.gds"
+      ],
+      "lef": [
+        "/tmp/claude-10004/-mnt-Data1-Peoples-faiz836b-ASIC-LEN/13a655aa-e31c-4a0f-b5cd-c2c42ffe9577/scratchpad/decim8l_fp.lef"
+      ],
+      "vh": [
+        "dir::../macros/decimator/decimator_bb.v"
+      ],
+      "instances": {}
+    }
+  },
+  "PDN_MACRO_CONNECTIONS": [
+    "u_core.u_decim_.* vccd1 vssd1 VPWR VGND"
+  ],
+  "VDD_NETS": [
+    "vccd1"
+  ],
+  "GND_NETS": [
+    "vssd1"
+  ],
+  "FP_PDN_CFG": "dir::pdn_cfg.tcl",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    9464,
+    5254
+  ],
+  "CORE_AREA": [
+    242,
+    242,
+    9222,
+    5012
+  ],
+  "CLOCK_PERIOD": 40,
+  "SYNTH_STRATEGY": "AREA 0",
+  "RUN_LINTER": false,
+  "PL_TARGET_DENSITY_PCT": 40,
+  "UATR_DRT_ANTENNA_MARGIN": 50,
+  "UATR_DRT_ANTENNA_PASSES": 8,
+  "ERROR_ON_MAGIC_DRC": false,
+  "ERROR_ON_KLAYOUT_DRC": false,
+  "ERROR_ON_LVS_ERROR": false,
+  "ERROR_ON_DISCONNECTED_PINS": false,
+  "ERROR_ON_ILLEGAL_OVERLAPS": false,
+  "ERROR_ON_PDN_VIOLATIONS": false,
+  "ERROR_ON_NL_ASSIGN_STATEMENTS": false,
+  "ERROR_ON_LONG_WIRE": false,
+  "EXTRA_LIBS": [
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__gpiov2_pad_wrapped_tt_tt_025C_1v80_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped3_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped3_pad_tt_025C_1v80_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vccd_lvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssd_lvc_clamped_pad_tt_025C_1v80_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vddio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssio_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vdda_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "pdk_dir::libs.ref/sky130_fd_io/lib/sky130_ef_io__vssa_hvc_clamped_pad_tt_025C_1v80_3v30_3v30.lib",
+    "dir::pad_stubs.lib"
+  ],
+  "PNR_SDC_FILE": "dir::chip.sdc",
+  "SIGNOFF_SDC_FILE": "dir::chip.sdc",
+  "CLOCK_PORT": [
+    "clk_24m576",
+    "rmii_ref_clk",
+    "clk_50m_board"
+  ],
+  "DESIGN_REPAIR_BUFFER_INPUT_PORTS": false,
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": false,
+  "DESIGN_REPAIR_REMOVE_BUFFERS": false,
+  "RSZ_DONT_TOUCH_RX": "ring_",
+  "FP_PDN_HORIZONTAL_HALO": 10,
+  "FP_PDN_VERTICAL_HALO": 10,
+  "UATR_FENCES": true,
+  "UATR_FENCE_PLAN": "dir::floorplan.json",
+  "GRT_ANTENNA_ITERS": 10,
+  "GRT_ANTENNA_MARGIN": 20,
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 400,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 400,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.25,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.2,
+  "RUN_POST_GRT_DESIGN_REPAIR": true
+}

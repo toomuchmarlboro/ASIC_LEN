@@ -468,3 +468,77 @@ has been asked is not recorded here.
 - **Not changed:** the design, `core17`'s routed netlist and the pin order.
   The 24-channel design is still simulation-only on hardware, and the uraian
   says so.
+
+## 2026-11-10 — Second filing: 24-channel decimation, clock monitor, new floorplan
+
+**Decision: owner** ("run 24 with decimator, with ring oscillator clock
+monitor, and a new layout/floorplan"; plan `rtl_change_review.md` version 2,
+approved "go"). A second DTLST filing that differs from `chip8` in function
+and floorplan. Deadline given: 2-3 days. AMS blocks (custom SRAM, POR, crystal
+amplifier, ADPLL) were offered and left out: no analog experience on the team
+and no time.
+
+- **RTL root is `src/`** (owner: "use newest converted to verilog").
+  `src/top_system.v` and `src/decimator.v` are hand-maintained from now on;
+  `synth/convert_vhdl.sh` refuses to overwrite them (`FORCE_REGEN=1` rebuilds
+  the first-filing design).
+- **Decimator as three 8-channel instances**, one macro placed three times
+  ([decim24.md](decim24.md)). Alternatives: 16 + 8 (the 16-channel macro did
+  not route in 4 h), one 24-channel instance with a second multiplier (new
+  scheduling logic, about 900k cells flat).
+- **8-channel netlist from GHDL on a scratch copy** of the VHDL, not by
+  hand-editing the converted 16-channel file (owner, after being shown the
+  roughly 150 edit sites).
+- **Gain fix, SH = C_COEF_BITS** (owner, "Fix: shift by 20"). The FPGA source
+  has a x4 gain (clips above about -12 dBFS); the ASIC does not. The FPGA's
+  decimated build still has it: worth fixing there too, separately.
+- **Clock monitor** ([clkmon.md](clkmon.md)): four new pins, all driven by the
+  ring-oscillator block (owner: keep all four).
+- **Brief conflict:** this build is not behaviourally equivalent to the FPGA
+  RTL. Equivalence is replaced by bit-exact checks of the decimator against a
+  16-channel conversion and an integer model, and by the full-chip tests.
+
+## 2026-11-13 — Decimator delay lines rebuilt as polyphase shift registers
+
+**Decision: owner** ("Go change", after being told that the decimator's
+register-array memory was the root of the chip's size, run time and timing
+problems). `src/decimator.v` is now hand-written; details and checks in
+[decim24.md](decim24.md).
+
+- **Why:** the VHDL's block-RAM delay lines become 45 kbit of flip-flops per
+  instance in standard cells, read through 24-bit 256:1 and 1368:1
+  multiplexers. The macro routed only at 30 % utilisation (2760 x 4150 um),
+  the chip was 9464 x 5254 um, and every full-chip run took 10 h or more with
+  timing failures from long clock and signal wires (runs chip24c to chip24g).
+- **What changed:** only the storage. Each channel keeps the two polyphase
+  halves of each stage's delay line in shift registers that turn during the
+  channel's burst, so every tap is read at a fixed place. Engines, schedule,
+  coefficients, rounding and saturation are as in the conversion.
+- **Equivalence:** every output word, `valid_out` and `saturated` identical,
+  cycle for cycle, to the GHDL conversion (RTL and the routed macro netlist),
+  and the existing reference-vector, 16-channel and full-chip tests pass.
+  This is a change to the hardware structure of a block that is not on the
+  FPGA (the 8-channel decimator never ran there), not to its behaviour.
+- **Also changed:** the delay lines are cleared by `rst`. The FPGA's block RAM
+  starts at zero; the conversion's arrays had no reset and powered up unknown.
+- **Alternatives not taken:** an SRAM macro (OpenRAM is third-party layout,
+  CLAUDE.md rule 2); dropping the decimator (the filing's main addition).
+
+
+## 2026-11-14 to 18 — Chip runs: hold margins, clock leaves, acceptance criterion
+
+- **Hold margins back to 0.25/0.2 ns, clock leaves pulled to their flops
+  (owner, 2026-11-14, choosing "Leaf fix, margins 0.25/0.2").** The 1.0 ns
+  margins of chip24q made the resizer add 36 883 hold buffers and detailed
+  routing stalled; the late clock leaves were the cause of the worst hold
+  failures. Run chip24r.
+- **Run chip24s and chip24t (owner, 2026-11-17).** chip24s with the
+  fencing, power-grid and via-stack fixes found in chip24r; chip24t started
+  before chip24s finished, adding the long-wire buffer upsizing.
+- **Acceptance criterion for the second-filing chip (owner): "working in
+  simulation, except antenna".** chip24t meets it: the routed netlist passes
+  the gate-level tests and LVS ties the layout to it; timing is met at the
+  typical corner. The slow- and fast-corner misses, the 8 Magic `met2.3b`
+  and the 1 antenna net are listed in [drc.md](drc.md) (R1-R3) and not
+  fixed, per CLAUDE.md ("relax the constraint rather than fix the design").
+  R1 (the `met2.3b`) is waiting for the owner to accept it as W1 was.

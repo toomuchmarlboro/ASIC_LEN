@@ -21,10 +21,12 @@ command line, except:
 import os
 import shutil
 import sys
+from decimal import Decimal
+from typing import List, Optional
 
 from openlane.config import Variable
 from openlane.flows import Flow
-from openlane.common import get_script_dir
+from openlane.common import Path, get_script_dir
 from openlane.steps import Step
 from openlane.steps.odb import OdbpyStep
 from openlane.steps.openroad import DetailedRouting, GlobalPlacement, GlobalPlacementSkipIO, OpenROADStep, RepairAntennas
@@ -97,19 +99,52 @@ FENCES = Variable(
 )
 
 
+# Second filing (2026-11-10): with the decimator macros in the core, the
+# fences must stay out of the macros' area. None keeps the whole core.
+FENCE_AREA = Variable(
+    "UATR_FENCE_AREA",
+    Optional[List[Decimal]],
+    "Rectangle x0 y0 x1 y1 to slice the fences from, instead of the whole core.",
+    default=None,
+    units="µm",
+)
+
+
+FENCE_PLAN = Variable(
+    "UATR_FENCE_PLAN",
+    Optional[Path],
+    "floorplan.json whose 'fences' list gives every block's fence (chip24/floorplan.py).",
+    default=None,
+)
+
+FENCE_LAYOUT = Variable(
+    "UATR_FENCE_LAYOUT",
+    Optional[str],
+    "Fence slicing plan in flow/fences.py: slices (first filing) or bands (second).",
+    default=None,
+)
+
+
 @Step.factory.register()
 class CreateFences(OdbpyStep):
     """One placement region per RTL block, sliced from the core; flow/fences.py."""
 
     id = "UATR.CreateFences"
     name = "Fence each block"
-    config_vars = [FENCES]
+    config_vars = [FENCES, FENCE_AREA, FENCE_LAYOUT, FENCE_PLAN]
 
     def get_script_path(self):
         return os.path.join(HERE, "fences.py")
 
     def get_subcommand(self):
-        return ["create", "--report", os.path.join(self.step_dir, "fences.json")]
+        cmd = ["create", "--report", os.path.join(self.step_dir, "fences.json")]
+        area = self.config.get("UATR_FENCE_AREA")
+        if area:
+            cmd += ["--area", ",".join(str(v) for v in area)]
+        cmd += ["--layout", self.config.get("UATR_FENCE_LAYOUT") or "slices"]
+        if self.config.get("UATR_FENCE_PLAN"):
+            cmd += ["--plan", str(self.config["UATR_FENCE_PLAN"])]
+        return cmd
 
     def run(self, state_in, **kwargs):
         if not self.config["UATR_FENCES"]:

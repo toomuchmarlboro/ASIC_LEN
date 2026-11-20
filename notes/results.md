@@ -204,6 +204,29 @@ From `runs/full14/final/metrics.json`; record in [runs.md](runs.md).
 It supersedes `full13` (same pin order; hold +0.003 ns, and `bclk_out`'s
 output buffer pulled into a fence over 1 mm from its pin).
 
+## Second filing: decimators, clock monitor, I/O ring — run `chip24t` (2026-11-18)
+
+Three hard decimator macros (`decimpoly1`, 1500 x 2000 um each), the flat
+standard-cell logic in fenced blocks, and the ring-oscillator clock monitor,
+in the I/O ring ([floorplan24.md](floorplan24.md), [decim24.md](decim24.md),
+[clkmon.md](clkmon.md)). From `chip24/runs/chip24t/`; record in
+[runs.md](runs.md), checks and open items in [drc.md](drc.md).
+
+| | |
+| --- | --- |
+| Die | 5 724 × 3 104 µm, **17.767 mm²** (core 13.724 mm²) |
+| Pads | 49: 33 signal, 16 supply (4 `vccd1`/`vssd1` pairs and the I/O supplies) |
+| Macros | 3 × `decimpoly1`, 3.0 mm² each; 245 272 cells each (fill excluded) |
+| Cells, chip level | 140 187 (fill excluded): 12 021 flip-flops, 26 894 logic, 26 045 timing-repair buffers, 2 485 clock buffers and inverters, 63 497 taps, 8 946 antenna diodes |
+| Clocks | 24.576 MHz audio, 50 MHz RMII, 50 MHz board; ring oscillator declared at 25 ns |
+| Timing, typical corner (`nom_tt`) | setup **+5.808 ns**, hold **+0.020 ns**; no violations |
+| Timing, other corners | `min_tt` met; setup fails at ss (worst -6.18 ns), hold at ss (I/O only), `max_tt` and ff (worst -0.30 ns): [drc.md](drc.md) R3 |
+| Power | chip level **193.9 mW**, `nom_tt`, default activity; each decimator macro 66.0 mW in its own run, so about **392 mW** in all. The pads' consumption is not modelled |
+| DRC | KLayout (full GDSII) **0**; Magic 8 ours (`met2.3b`, [drc.md](drc.md) R1) + 7 in the pad abstracts (as W1) |
+| XOR / LVS / power grid | **0 / 0 / 0** |
+| Antenna | 1 net (1.40 times the limit), deferred: [drc.md](drc.md) R2 |
+| Gate level | `tb/run_chip24_gate.sh` tests 1-4 pass on the routed netlist, zero delay, macros as `src/decimator.v` (`.sim/chip24t_gate.log`) |
+
 ## Chip with an I/O ring — run `chip8`, core `core17` (the filed layout, 2026-11-09)
 
 The 24-channel core in an I/O ring of SkyWater's pad cells

@@ -1,10 +1,13 @@
-// DO NOT EDIT. Regenerate with synth/convert_vhdl.sh; see notes/conversion.md.
-// Generated from legacy/rtl/top_system.vhd with patches/0001..0006 and 0010 applied,
-// by `ghdl --synth --std=08 --latches --out=verilog top_system`, which converts
-// the whole hierarchy in one pass so the top's generic values are applied.
-// Source: UATR_TDM commit c1fc108c68fad7cef11b884a3e889c5dd4281cc6, vendored in legacy/rtl.
-// GHDL 6.0.0 (mcode). Module names are the VHDL entity names; GHDL's
-// architecture/generic suffixes are stripped.
+// Hand-maintained from the conversion at git 91b9b47 (second filing, 2026-11-10).
+// Not regenerated: synth/convert_vhdl.sh refuses to overwrite this file.
+// That conversion was legacy/rtl/top_system.vhd with patches/0001..0006 and 0010
+// applied, by `ghdl --synth --std=08 --latches --out=verilog top_system`,
+// from UATR_TDM commit c1fc108c68fad7cef11b884a3e889c5dd4281cc6 (GHDL 6.0.0).
+// Hand edits, each marked [2nd filing] below (rtl_change_review.md, notes/decim24.md,
+// notes/clkmon.md):
+//   - three 8-channel decimators (u_decim_a/b/c, one per TDM line) between the
+//     tdm16_merge outputs and packet_formatter: 24 channels at 24 kHz;
+//   - clk_monitor (u_clkmon) and its four output ports clkmon_*.
 
 module top_system
   (input  clk_24m576,
@@ -43,7 +46,12 @@ module top_system
    input  eth_mdio_i,
    output eth_mdio_o,
    output eth_mdio_oe,
-   output buffer_state);
+   output buffer_state,
+   // [2nd filing] clock monitor, all four driven by u_clkmon
+   output clkmon_audio_ok,
+   output clkmon_rmii_ok,
+   output clkmon_board_ok,
+   output clkmon_rosc_div);
   wire clk_18m;
   wire pll_locked;
   wire sys_rst;
@@ -76,6 +84,9 @@ module top_system
   wire [191:0] ch_data_c_int;
   wire [383:0] merge_c_out;
   wire [575:0] fmt_data;
+  // [2nd filing] decimator outputs, see u_decim_a/b/c
+  wire [191:0] dec_a_out, dec_b_out, dec_c_out;
+  wire dec_a_valid, dec_b_valid, dec_c_valid;
   wire fmt_valid;
   wire packet_ready_int;
   wire fifo_wr_en_int;
@@ -726,9 +737,12 @@ module top_system
   /*# top_asic.vhd:443:12 */
   assign merge_c_out = u_merge_c_n537; // (signal)
   /*# top_asic.vhd:446:12 */
-  assign fmt_data = n543; // (signal)
+  // [2nd filing] decimated: was n543 = {tdm16_out_int, merge_c_out[383:192]}
+assign fmt_data = {dec_a_out, dec_b_out, dec_c_out};
   /*# top_asic.vhd:447:12 */
-  assign fmt_valid = tdm16_val_int; // (signal)
+  // [2nd filing] the three decimators share reset and strobe and run in
+// lockstep, so u_decim_a's valid_out marks all three outputs.
+assign fmt_valid = dec_a_valid;
   /*# top_asic.vhd:450:12 */
   assign packet_ready_int = u_fmt_n546; // (signal)
   /*# top_asic.vhd:451:12 */
@@ -1448,6 +1462,48 @@ module top_system
   /*# top_asic.vhd:1488:32 */
   assign n543 = {tdm16_out_int, n542};
   /*# top_asic.vhd:1492:5 */
+  // [2nd filing] 96 kHz -> 24 kHz, 8 channels per instance, one per TDM line.
+  // Inputs are the same slices patch 0010 fed to the formatter: A = ch 1-8,
+  // B = ch 9-16 (tdm16_out_int), C = ch 17-24 (merge_c_out[383:192]), all on
+  // tdm16_val_int, which also times line C (notes/channels24.md).
+  // saturated is left open, as it was unread in the FPGA source.
+  decimator u_decim_a (
+    .clk(clk_18m),
+    .rst(sys_rst_a),
+    .data_in(tdm16_out_int[383:192]),
+    .valid_in(tdm16_val_int),
+    .data_out(dec_a_out),
+    .valid_out(dec_a_valid),
+    .saturated());
+  decimator u_decim_b (
+    .clk(clk_18m),
+    .rst(sys_rst_a),
+    .data_in(tdm16_out_int[191:0]),
+    .valid_in(tdm16_val_int),
+    .data_out(dec_b_out),
+    .valid_out(dec_b_valid),
+    .saturated());
+  decimator u_decim_c (
+    .clk(clk_18m),
+    .rst(sys_rst_a),
+    .data_in(merge_c_out[383:192]),
+    .valid_in(tdm16_val_int),
+    .data_out(dec_c_out),
+    .valid_out(dec_c_valid),
+    .saturated());
+
+  // [2nd filing] ring oscillator and loss-of-clock monitor. Reset and ring
+  // enable are the rst_n pin itself, so it runs whatever the clocks do.
+  clk_monitor u_clkmon (
+    .rst_n(rst_n),
+    .clk_audio(clk_24m576),
+    .clk_rmii(rmii_ref_clk),
+    .clk_board(clk_50m_board),
+    .audio_ok(clkmon_audio_ok),
+    .rmii_ok(clkmon_rmii_ok),
+    .board_ok(clkmon_board_ok),
+    .rosc_div(clkmon_rosc_div));
+
   packet_formatter u_fmt (
     .clk_18m(clk_18m),
     .rst(sys_rst_a),
